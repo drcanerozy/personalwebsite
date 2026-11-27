@@ -2078,16 +2078,49 @@ def render_article_markdown_body(text, asset_prefix="../"):
     html = []
     in_ul = False
     in_ol = False
+    in_table = False
+    table_rows = []
     in_callout = False
     callout_type = "note"
     callout_title = ""
     callout_lines = []
 
+    def format_inline(s):
+        s = re.sub(r"\*\*(.*?)\*\*", r'<strong class="text-slate-900 font-semibold">\1</strong>', s)
+        s = re.sub(r"(?<!\*)\*(?!\*)([^*]+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", s)
+        s = re.sub(r"_(.*?)_", r"<em>\1</em>", s)
+        s = re.sub(r"\[(.*?)\]\((.*?)\)", r'<a href="\2" class="text-academic-700 font-medium underline hover:text-academic-900">\1</a>', s)
+        return s
+
+    def flush_table():
+        nonlocal in_table, table_rows
+        if not in_table or not table_rows:
+            in_table = False
+            table_rows = []
+            return ""
+        parsed = []
+        for row in table_rows:
+            cells = [c.strip() for c in row.strip().strip("|").split("|")]
+            parsed.append(cells)
+        header = parsed[0]
+        body_start = 1
+        if len(parsed) > 1 and all(re.match(r"^:?-{2,}:?$", c) for c in parsed[1]):
+            body_start = 2
+        th_html = "".join(f'<th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-academic-900 bg-slate-100 border-b border-slate-200">{format_inline(c)}</th>' for c in header)
+        tr_html = []
+        for idx, r in enumerate(parsed[body_start:]):
+            bg = "bg-white" if idx % 2 == 0 else "bg-slate-50/70"
+            tds = "".join(f'<td class="px-4 py-3 text-sm text-slate-700 border-b border-slate-100 align-top leading-relaxed">{format_inline(c)}</td>' for c in r)
+            tr_html.append(f'<tr class="{bg} hover:bg-amber-50/40 transition">{tds}</tr>')
+        in_table = False
+        table_rows = []
+        return f'<div class="my-6 overflow-x-auto rounded-xl border border-slate-200 shadow-xs"><table class="w-full border-collapse text-left font-sans"><thead><tr>{th_html}</tr></thead><tbody>{"".join(tr_html)}</tbody></table></div>'
+
     def flush_callout():
         nonlocal in_callout, callout_lines, callout_type, callout_title
         if not in_callout:
             return ""
-        content = "<br>".join(callout_lines)
+        content = "<br>".join(format_inline(cl) for cl in callout_lines)
         
         border_color = "border-amber-500 bg-amber-50/70 text-amber-950"
         icon = "fa-triangle-exclamation text-amber-600"
@@ -2111,6 +2144,17 @@ def render_article_markdown_body(text, asset_prefix="../"):
 
     for l in lines:
         ls = l.strip()
+
+        # Markdown Tables: | col1 | col2 |
+        if ls.startswith("|") and ls.endswith("|") and ls.count("|") >= 2:
+            if in_ul: html.append("</ul>"); in_ul = False
+            if in_ol: html.append("</ol>"); in_ol = False
+            if in_callout: html.append(flush_callout())
+            in_table = True
+            table_rows.append(ls)
+            continue
+        elif in_table:
+            html.append(flush_table())
 
         # Obsidian Callouts: > [!warning] Title
         if ls.startswith("> [!"):
@@ -2149,18 +2193,14 @@ def render_article_markdown_body(text, asset_prefix="../"):
         elif ls.startswith("> "):
             if in_ul: html.append("</ul>"); in_ul = False
             if in_ol: html.append("</ol>"); in_ol = False
-            c = ls[2:]
-            c = re.sub(r"\*\*(.*?)\*\*", r'<strong class="text-slate-900 font-semibold">\1</strong>', c)
+            c = format_inline(ls[2:])
             html.append(f'<blockquote class="border-l-4 border-slate-300 pl-4 py-1.5 my-4 italic text-slate-700 font-serif">{c}</blockquote>')
         elif ls.startswith("- ") or ls.startswith("* "):
             if in_ol: html.append("</ol>"); in_ol = False
             if not in_ul:
                 html.append('<ul class="list-disc list-inside space-y-2 text-base text-slate-700 my-4 leading-relaxed font-sans pl-2">')
                 in_ul = True
-            c = ls[2:]
-            c = re.sub(r"\*\*(.*?)\*\*", r'<strong class="text-slate-900 font-semibold">\1</strong>', c)
-            c = re.sub(r"_(.*?)_", r"<em>\1</em>", c)
-            c = re.sub(r"\[(.*?)\]\((.*?)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer" class="text-academic-700 font-medium underline hover:text-academic-900">\1</a>', c)
+            c = format_inline(ls[2:])
             html.append(f"  <li>{c}</li>")
         elif re.match(r"^\d+\.\s+[A-ZÇĞİÖŞÜ]", ls) and len(ls) < 130 and not in_ol:
             if in_ul: html.append("</ul>"); in_ul = False
@@ -2170,10 +2210,7 @@ def render_article_markdown_body(text, asset_prefix="../"):
             if not in_ol:
                 html.append('<ol class="list-decimal list-inside space-y-2 text-base text-slate-700 my-4 leading-relaxed font-sans pl-2">')
                 in_ol = True
-            c = re.sub(r"^\d+\.\s", "", ls)
-            c = re.sub(r"\*\*(.*?)\*\*", r'<strong class="text-slate-900 font-semibold">\1</strong>', c)
-            c = re.sub(r"_(.*?)_", r"<em>\1</em>", c)
-            c = re.sub(r"\[(.*?)\]\((.*?)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer" class="text-academic-700 font-medium underline hover:text-academic-900">\1</a>', c)
+            c = format_inline(re.sub(r"^\d+\.\s", "", ls))
             html.append(f"  <li>{c}</li>")
         elif re.match(r"^!\[(.*?)\]\((.*?)\)$", ls):
             if in_ul: html.append("</ul>"); in_ul = False
@@ -2188,9 +2225,7 @@ def render_article_markdown_body(text, asset_prefix="../"):
         elif ls:
             if in_ul: html.append("</ul>"); in_ul = False
             if in_ol: html.append("</ol>"); in_ol = False
-            c = re.sub(r"\*\*(.*?)\*\*", r'<strong class="text-slate-900 font-semibold">\1</strong>', ls)
-            c = re.sub(r"_(.*?)_", r"<em>\1</em>", c)
-            c = re.sub(r"\[(.*?)\]\((.*?)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer" class="text-academic-700 font-medium underline hover:text-academic-900">\1</a>', c)
+            c = format_inline(ls)
             html.append(f'<p class="text-base sm:text-lg text-slate-800 my-4 leading-relaxed font-sans">{c}</p>')
         else:
             if in_ul: html.append("</ul>"); in_ul = False
@@ -2198,6 +2233,7 @@ def render_article_markdown_body(text, asset_prefix="../"):
 
     if in_ul: html.append("</ul>")
     if in_ol: html.append("</ol>")
+    if in_table: html.append(flush_table())
     if in_callout: html.append(flush_callout())
     return "\n".join(html)
 
