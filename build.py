@@ -689,11 +689,18 @@ def generate_html(lang="tr"):
             btn_style = "bg-amber-100 hover:bg-[#FF6719] text-amber-900 hover:text-white"
         
         if a_img:
+            webp_src = ""
+            if not a_img.startswith("http"):
+                base_no_ext = os.path.splitext(a_img)[0]
+                webp_src = f'<source srcset="{base_no_ext}.webp" type="image/webp">'
             img_block = f"""
-                    <div class="h-44 sm:h-48 w-full overflow-hidden relative bg-slate-100 border-b border-slate-100">
-                        <img src="{a_img}" alt="{a_title}" loading="lazy" width="600" height="340" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <a href="{a_url}" {target_attr} class="block h-44 sm:h-48 w-full overflow-hidden relative bg-slate-100 border-b border-slate-100">
+                        <picture>
+                            {webp_src}
+                            <img src="{a_img}" alt="{a_title}" loading="lazy" decoding="async" width="600" height="340" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </picture>
                         <span class="absolute top-3 left-3 text-[11px] font-bold bg-white/95 backdrop-blur-md text-amber-900 border border-amber-200/80 px-2.5 py-0.5 rounded-full shadow-sm">{a_badge}</span>
-                    </div>"""
+                    </a>"""
             content_padding = "p-6"
             meta_header = f'<div class="text-xs text-slate-400 font-mono mb-2 flex items-center"><i class="fa-regular fa-calendar mr-1.5 text-slate-400"></i>{a_date}</div>'
         else:
@@ -714,7 +721,7 @@ def generate_html(lang="tr"):
                         <div class="{content_padding}">
                             {meta_header}
                             <h3 class="font-serif font-bold text-lg text-academic-900 group-hover:text-amber-700 transition leading-snug">
-                                <a href="{a_url}" {target_attr}>
+                                <a href="{a_url}" {target_attr} class="block">
                                     {a_title}
                                 </a>
                             </h3>
@@ -2395,14 +2402,19 @@ def generate_articles_list_html(articles, lang="tr"):
         if cover_image:
             if cover_image.startswith("http"):
                 cover_src = cover_image
+                webp_source = ""
             else:
                 clean_path = cover_image.lstrip("/")
                 cover_src = f"{asset_prefix}{clean_path}"
+                webp_source = f'<source srcset="{asset_prefix}{os.path.splitext(clean_path)[0]}.webp" type="image/webp">'
             img_html = f"""
-                <div class="h-48 w-full overflow-hidden bg-slate-100 relative">
-                    <img src="{cover_src}" alt="{title}" loading="lazy" width="600" height="340" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <a href="{art_href}" class="block h-48 w-full overflow-hidden bg-slate-100 relative">
+                    <picture>
+                        {webp_source}
+                        <img src="{cover_src}" alt="{title}" loading="lazy" decoding="async" width="600" height="340" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </picture>
                     <span class="absolute top-3 left-3 text-[11px] font-bold bg-white/95 backdrop-blur-md text-amber-900 border border-amber-200/80 px-2.5 py-0.5 rounded-full shadow-sm">{badge}</span>
-                </div>"""
+                </a>"""
         else:
             img_html = f"""
                 <div class="h-28 w-full bg-gradient-to-r from-academic-700 to-academic-900 flex items-center px-6">
@@ -2421,7 +2433,7 @@ def generate_articles_list_html(articles, lang="tr"):
                             <span class="flex items-center text-amber-700 font-medium"><i class="fa-regular fa-clock mr-1 text-amber-600"></i>{read_time}</span>
                         </div>
                         <h2 class="font-serif font-bold text-lg text-academic-900 group-hover:text-amber-700 transition leading-snug">
-                            <a href="{art_href}">
+                            <a href="{art_href}" class="block">
                                 {title}
                             </a>
                         </h2>
@@ -2721,13 +2733,18 @@ def generate_single_article_html(article, lang="tr", all_articles=None):
         if cover_image.startswith("http"):
             full_cover_url = cover_image
             cover_img_src = cover_image
+            cover_webp_src = ""
         else:
             clean_path = cover_image.lstrip("/")
             full_cover_url = f"https://canerozy.com/{clean_path}"
             cover_img_src = f"{asset_prefix}{clean_path}"
+            cover_webp_src = f'<source srcset="{asset_prefix}{os.path.splitext(clean_path)[0]}.webp" type="image/webp">'
         cover_html = f"""
         <div class="my-8 rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-100">
-            <img src="{cover_img_src}" alt="{title}" width="1200" height="630" class="w-full h-auto max-h-[500px] object-cover">
+            <picture>
+                {cover_webp_src}
+                <img src="{cover_img_src}" alt="{title}" width="1200" height="630" decoding="async" fetchpriority="high" class="w-full h-auto max-h-[500px] object-cover">
+            </picture>
         </div>"""
     else:
         full_cover_url = "https://canerozy.com/assets/images/profil.jpg"
@@ -2752,7 +2769,7 @@ def generate_single_article_html(article, lang="tr", all_articles=None):
         translation_prop = f'"translationOfWork": {{ "@id": "https://canerozy.com/yazilar/{tr_slug}.html#article" }},'
 
     ui_text = {
-        "back_to_list": "← Tüm Yazılara Dön" if is_tr else "← Back to All Articles",
+        "back_to_list": "Tüm Yazılara Dön" if is_tr else "Back to All Articles",
         "home": "Ana Sayfa" if is_tr else "Home",
         "author_name": "Dr. Caner ÖZYILDIRIM",
         "author_role": "Akdeniz Üniversitesi Beslenme ve Diyetetik Bölümü" if is_tr else "Department of Nutrition & Dietetics • Akdeniz University",
@@ -2767,7 +2784,7 @@ def generate_single_article_html(article, lang="tr", all_articles=None):
         "bottom_submit_btn": "Abone Ol" if is_tr else "Subscribe",
         "bottom_spam_note": "Spam yok, dilediğiniz an tek tıkla ayrılabilirsiniz." if is_tr else "No spam. Unsubscribe anytime with one click.",
         "bottom_discuss": "Bu yazıyı Substack üzerinde tartışın / yorum bırakın" if is_tr else "Discuss this article / leave a comment on Substack",
-        "bottom_view_all": "← Tüm Yazılarıma Göz At" if is_tr else "← View All Articles",
+        "bottom_view_all": "Tüm Yazılarıma Göz At" if is_tr else "View All Articles",
         "footer_rights": "Bütün Hakları Saklıdır." if is_tr else "All Rights Reserved.",
         "header_substack_btn": "Substack'te Abone Ol" if is_tr else "Subscribe on Substack",
         "in_article_cta_title": "Yazıyı Faydalı Buldunuz mu?" if is_tr else "Enjoyed this Article?",
