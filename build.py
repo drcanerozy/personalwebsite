@@ -301,7 +301,7 @@ def generate_html(lang="tr"):
     
     # UI Texts
     ui = {
-        "title": "Dr. Caner ÖZYILDIRIM | Beslenme ve Diyetetik Akademisyeni" if is_tr else "Dr. Caner ÖZYILDIRIM | Nutrition & Dietetics Academic",
+        "title": "Dr. Caner Özyıldırım | Beslenme ve Diyetetik Akademisyeni" if is_tr else "Dr. Caner Özyıldırım | Nutrition & Dietetics Academic",
         "role_subtitle": "Beslenme ve Diyetetik Akademisyeni" if is_tr else "Nutrition & Dietetics Academic",
         "institution": "Akdeniz Üniversitesi Sağlık Bilimleri Fakültesi" if is_tr else "Akdeniz University Faculty of Health Sciences",
         "department": "Beslenme ve Diyetetik Bölümü • Antalya, Türkiye" if is_tr else "Department of Nutrition and Dietetics • Antalya, Turkey",
@@ -809,7 +809,7 @@ def generate_html(lang="tr"):
     bibtex_js_obj += "        }"
 
     page_url = "https://canerozy.com/" if is_tr else "https://canerozy.com/en/"
-    meta_desc = bio_data.get('meta_description', 'Dr. Caner ÖZYILDIRIM - Akdeniz Üniversitesi Beslenme ve Diyetetik Bölümü. Beslenme Örüntüleri, Obezite, Biyoistatistik, Veri Görselleştirme ve Yapay Zeka.' if is_tr else 'Dr. Caner ÖZYILDIRIM - Akdeniz University Department of Nutrition and Dietetics. Dietary Patterns, Obesity, Biostatistics, Data Visualization, and Artificial Intelligence.')
+    meta_desc = bio_data.get('meta_description', 'Dr. Caner Özyıldırım - Akdeniz Üniversitesi Beslenme ve Diyetetik Bölümü. Beslenme Örüntüleri, Obezite, Biyoistatistik, Veri Görselleştirme ve Yapay Zeka.' if is_tr else 'Dr. Caner Özyıldırım - Akdeniz University Department of Nutrition and Dietetics. Dietary Patterns, Obesity, Biostatistics, Data Visualization, and Artificial Intelligence.')
     schema_job = "Beslenme ve Diyetetik Akademisyeni" if is_tr else "Nutrition & Dietetics Academic"
     schema_inst = "Akdeniz Üniversitesi" if is_tr else "Akdeniz University"
     schema_alumni = "Ankara Üniversitesi Sağlık Bilimleri Enstitüsü" if is_tr else "Ankara University Graduate School of Health Sciences"
@@ -833,7 +833,7 @@ def generate_html(lang="tr"):
     <meta property="og:title" content="{ui['title']}">
     <meta property="og:description" content="{meta_desc}">
     <meta property="og:image" content="https://canerozy.com/assets/images/profil.jpg">
-    <meta property="og:site_name" content="Dr. Caner ÖZYILDIRIM">
+    <meta property="og:site_name" content="Dr. Caner Özyıldırım">
     <meta property="og:locale" content="{'tr_TR' if is_tr else 'en_US'}">
 
     <!-- Twitter Cards -->
@@ -855,6 +855,7 @@ def generate_html(lang="tr"):
           "@id": "https://canerozy.com/#website",
           "url": "https://canerozy.com/",
           "name": "Dr. Caner Özyıldırım",
+          "alternateName": ["Dr. Caner ÖZYILDIRIM", "Caner Özyıldırım", "canerozy.com"],
           "description": "{meta_desc}",
           "inLanguage": "{'tr' if is_tr else 'en'}",
           "publisher": {{ "@id": "https://canerozy.com/#person" }}
@@ -862,7 +863,9 @@ def generate_html(lang="tr"):
         {{
           "@type": "Person",
           "@id": "https://canerozy.com/#person",
-          "name": "Dr. Caner ÖZYILDIRIM",
+          "name": "Dr. Caner Özyıldırım",
+          "honorificPrefix": "Dr.",
+          "alternateName": ["Dr. Caner ÖZYILDIRIM", "Caner Özyıldırım"],
           "jobTitle": "{schema_job}",
           "url": "https://canerozy.com",
           "image": "https://canerozy.com/assets/images/profil.jpg",
@@ -1781,13 +1784,18 @@ def render_markdown_body(text):
     if in_ol: html.append("</ol>")
     return "\n".join(html)
 
-def format_page_title(title, suffix="Caner Özyıldırım", max_len=65):
+def format_page_title(title, suffix="Dr. Caner Özyıldırım", max_len=75):
     full = f"{title} | {suffix}"
     if len(full) <= max_len:
         return full
-    if len(title) <= max_len:
-        return title
-    return title[:max_len-3].rstrip() + "..."
+    sep = f" | {suffix}"
+    avail = max_len - len(sep) - 3
+    if avail >= 20:
+        trimmed = title[:avail].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        if not trimmed:
+            trimmed = title[:avail].rstrip()
+        return f"{trimmed}...{sep}"
+    return f"{title[:max_len - 3].rstrip()}..."
 
 def generate_single_course_html(course, lang="tr"):
     is_tr = (lang == "tr")
@@ -1874,8 +1882,8 @@ def generate_single_course_html(course, lang="tr"):
     course_url = f"https://canerozy.com/dersler/{tr_slug}" if is_tr else f"https://canerozy.com/en/courses/{en_slug}"
     tr_url = f"https://canerozy.com/dersler/{tr_slug}"
     en_url = f"https://canerozy.com/en/courses/{en_slug}"
-    course_desc = summary if summary else f"{title} - Dr. Caner ÖZYILDIRIM"
-    page_title = format_page_title(title, suffix="Caner Özyıldırım", max_len=65)
+    course_desc = summary if summary else f"{title} - Dr. Caner Özyıldırım"
+    page_title = format_page_title(title, suffix="Dr. Caner Özyıldırım", max_len=75)
 
     html = f"""<!DOCTYPE html>
 <html lang="{'tr' if is_tr else 'en'}" class="scroll-smooth">
@@ -1890,6 +1898,7 @@ def generate_single_course_html(course, lang="tr"):
     <link rel="alternate" hreflang="x-default" href="{tr_url}">
     <link rel="alternate" type="application/rss+xml" title="{'Dr. Caner Özyıldırım — Bilimsel Yazılar' if is_tr else 'Dr. Caner Özyıldırım — Scientific Articles'}" href="{'https://canerozy.com/yazilar/feed.xml' if is_tr else 'https://canerozy.com/en/articles/feed.xml'}">
     <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Dr. Caner Özyıldırım">
     <meta property="og:title" content="{page_title}">
     <meta property="og:description" content="{course_desc}">
     <meta property="og:url" content="{course_url}">
@@ -1918,7 +1927,10 @@ def generate_single_course_html(course, lang="tr"):
           "instructor": {{
             "@type": "Person",
             "@id": "https://canerozy.com/#person",
-            "name": "Dr. Caner ÖZYILDIRIM"
+            "name": "Dr. Caner Özyıldırım",
+            "honorificPrefix": "Dr.",
+            "jobTitle": "{'Beslenme ve Diyetetik Akademisyeni' if is_tr else 'Nutrition & Dietetics Academic'}",
+            "url": "https://canerozy.com/"
           }}
         }},
         {{
@@ -2248,7 +2260,7 @@ def generate_rss_feed(articles, lang="tr"):
 
 def generate_articles_list_html(articles, lang="tr"):
     is_tr = (lang == "tr")
-    page_title = "Bilimsel Yazılar ve Analizler | Caner Özyıldırım" if is_tr else "Scientific Articles & Essays | Caner Özyıldırım"
+    page_title = "Bilimsel Yazılar ve Analizler | Dr. Caner Özyıldırım" if is_tr else "Scientific Articles & Essays | Dr. Caner Özyıldırım"
     meta_desc = "Beslenme örüntüleri, obezite farmakoterapisi, GLP-1 inkretinleri ve klinik metabolizma üzerine kanıta dayalı bilimsel makaleler ve analizler." if is_tr else "Evidence-based scientific reviews on metabolism, incretin pharmacotherapy (GLP-1), obesity etiology, and clinical nutrition by Dr. Caner Özyıldırım."
     
     canonical_url = "https://canerozy.com/yazilar/" if is_tr else "https://canerozy.com/en/articles/"
@@ -2430,6 +2442,7 @@ def generate_articles_list_html(articles, lang="tr"):
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dr. Caner Özyıldırım">
     <meta property="og:title" content="{page_title}">
     <meta property="og:description" content="{meta_desc}">
     <meta property="og:url" content="{canonical_url}">
@@ -2726,7 +2739,7 @@ def generate_single_article_html(article, lang="tr", all_articles=None):
         "in_article_cta_btn": "Ücretsiz Abone Ol" if is_tr else "Subscribe Free"
     }
 
-    page_title = format_page_title(title, suffix="Caner Özyıldırım", max_len=65)
+    page_title = format_page_title(title, suffix="Dr. Caner Özyıldırım", max_len=75)
 
     # Compute 3 related articles for internal linking cluster
     related_list = get_related_articles(article, all_articles, count=3)
@@ -2784,12 +2797,13 @@ def generate_single_article_html(article, lang="tr", all_articles=None):
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Dr. Caner Özyıldırım">
     <meta property="og:title" content="{page_title}">
     <meta property="og:description" content="{summary}">
     <meta property="og:url" content="{canonical_url}">
     <meta property="og:image" content="{full_cover_url}">
     <meta property="article:published_time" content="{date_str}">
-    <meta property="article:author" content="Dr. Caner ÖZYILDIRIM">
+    <meta property="article:author" content="Dr. Caner Özyıldırım">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -2818,11 +2832,28 @@ def generate_single_article_html(article, lang="tr", all_articles=None):
             "width": 1200,
             "height": 630
           }},
-          "author": {{ "@id": "https://canerozy.com/#person" }},
+          "author": {{
+            "@type": "Person",
+            "@id": "https://canerozy.com/#person",
+            "name": "Dr. Caner Özyıldırım",
+            "honorificPrefix": "Dr.",
+            "jobTitle": "{'Beslenme ve Diyetetik Akademisyeni' if is_tr else 'Nutrition & Dietetics Academic'}",
+            "url": "https://canerozy.com/",
+            "worksFor": {{
+              "@type": "EducationalOrganization",
+              "name": "{'Akdeniz Üniversitesi' if is_tr else 'Akdeniz University'}",
+              "url": "https://www.akdeniz.edu.tr"
+            }},
+            "sameAs": [
+              "https://scholar.google.com/citations?user=AEqyhhgAAAAJ&hl=tr",
+              "https://orcid.org/0000-0001-8227-9575",
+              "https://avesis.akdeniz.edu.tr/canerozyildirim"
+            ]
+          }},
           "publisher": {{
             "@type": "Person",
             "@id": "https://canerozy.com/#person",
-            "name": "Dr. Caner ÖZYILDIRIM",
+            "name": "Dr. Caner Özyıldırım",
             "logo": {{ "@type": "ImageObject", "url": "https://canerozy.com/assets/images/profil.jpg" }}
           }},
           "isPartOf": {{ "@id": "https://canerozy.com/#website" }},
