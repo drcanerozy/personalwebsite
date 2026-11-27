@@ -2546,10 +2546,6 @@ def generate_articles_list_html(articles, lang="tr"):
             
             <div class="flex items-center space-x-3">
                 <a href="{home_url}" class="hidden sm:inline text-xs font-semibold text-slate-600 hover:text-academic-700 transition">{ui_texts['home']}</a>
-                <a href="{rss_url}" target="_blank" class="text-xs font-semibold text-amber-800 hover:text-amber-900 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 transition flex items-center space-x-1" title="{ui_texts['rss_btn']}">
-                    <i class="fa-solid fa-rss text-orange-500"></i>
-                    <span class="hidden sm:inline">RSS</span>
-                </a>
                 <a href="{switch_lang_url}" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-md border border-slate-300 transition" title="{'Switch to English' if is_tr else 'Türkçe versiyona geç'}">
                     <i class="fa-solid fa-globe mr-1 text-slate-500"></i>
                     <span>{switch_lang_label}</span>
@@ -2634,7 +2630,6 @@ def generate_articles_list_html(articles, lang="tr"):
             <p>© 2026 Dr. Caner ÖZYILDIRIM. {ui_texts['footer_rights']}</p>
             <p class="text-slate-500">
                 <a href="{home_url}" class="hover:text-slate-300 transition">{ui_texts['home']}</a> •
-                <a href="{rss_url}" class="hover:text-slate-300 transition">RSS</a> •
                 <a href="https://scholar.google.com/citations?user=AEqyhhgAAAAJ&hl=tr" target="_blank" class="hover:text-slate-300 transition">Google Scholar</a> •
                 <a href="https://orcid.org/0000-0001-8227-9575" target="_blank" class="hover:text-slate-300 transition">ORCID</a>
             </p>
