@@ -103,11 +103,11 @@ Bu ilaçları kullanan ya da kullanmayı düşünen birine bugüne kadar "Çık�
 
 Kaynaklar
 
-Mozaffarian, D., et al. (2025). Nutritional priorities to support GLP-1 therapy for obesity: A joint Advisory from ACLM, ASN, OMA, and TOS. Obesity, 33(8), 1475–1503.
+Mozaffarian, D., et al. (2025). Nutritional priorities to support GLP-1 therapy for obesity: A joint Advisory from ACLM, ASN, OMA, and TOS. Obesity, 33(8), 1475–1503. https://doi.org/10.1002/oby.24336
 
 Quimbayo-Cifuentes, A. F., et al. (2026). Post-discontinuation weight regain and sarcopenic obesity: Clinical implications of GLP-1 withdrawal. Cureus, 18(2), e104259.
 
-Spreckley, M., & Brown, A. (2026). Nutrition Strategies for Next-Generation Incretin Therapies: A Systematic Scoping Review. Obesity Reviews, 27, e70079.
+Spreckley, M., Ruggiero, C. F., & Brown, A. (2026). Nutrition Strategies for Next-Generation Incretin Therapies: A Systematic Scoping Review. Obesity Reviews, 27(6), e70079.
 
 West, S., Scragg, J., Aveyard, P., et al. (2026). Weight regain after cessation of medication for weight management: systematic review and meta-analysis. BMJ, 392, e085304.
 

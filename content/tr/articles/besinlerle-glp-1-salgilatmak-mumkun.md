@@ -164,7 +164,7 @@ Mozaffarian, D., et al. (2025). Nutritional priorities to support GLP-1 therapy 
 
 Sievenpiper, J. L., et al. (2026). Nutritional and lifestyle supportive care recommendations for management of obesity with GLP-1-based therapies: An expert consensus statement. Obesity Pillars, 17, 100228.
 
-Barrea, L., et al. (2025). A multidisciplinary perspective on semaglutide treatment and medical nutrition therapy in obesity management. Current Obesity Reports, 14, 73.
+Barrea, L., Annunziata, G., Verde, L., Galasso, M., Savastano, S., Colao, A., & Muscogiuri, G. (2025). A multidisciplinary perspective on semaglutide treatment and medical nutrition therapy in obesity management. Current Obesity Reports, 14, 73.
 
 Wharton, S., et al. (2022). Managing the gastrointestinal side effects of GLP-1 receptor agonists in obesity: recommendations for clinical practice. Postgraduate Medicine, 134(1), 14–19.
 
