@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI'a Teslim Olma! · Canlı Yarışma (Hoca Ekranı)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg: #070d1a;
+    --surface: #111a2e;
+    --surface-2: #192540;
+    --border: #2a3a5c;
+    --teal: #14b8a6;
+    --teal-soft: rgba(20, 184, 166, 0.16);
+    --gold: #f59e0b;
+    --gold-soft: rgba(245, 158, 11, 0.16);
+    --rose: #f43f5e;
+    --rose-soft: rgba(244, 63, 94, 0.16);
+    --indigo: #818cf8;
+    --indigo-soft: rgba(129, 140, 248, 0.16);
+    --green: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: radial-gradient(circle at 80% 0%, rgba(20, 184, 166, 0.14), transparent 42%),
+                radial-gradient(circle at 10% 100%, rgba(129, 140, 248, 0.12), transparent 42%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .topbar {
+    background: rgba(17, 26, 46, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    border: 1px solid rgba(20, 184, 166, 0.35);
+  }
+  .mqtt-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rose); }
+  .dot.ok { background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--teal); color: var(--teal); }
+  .btn.primary { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #042f2e; border: none; font-weight: 800; }
+  .btn.primary:hover { filter: brightness(1.08); color: #042f2e; }
+  .btn.gold { background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.45); color: var(--gold); }
+  .btn.rose { background: var(--rose-soft); border-color: rgba(244, 63, 94, 0.45); color: var(--rose); }
+
+  /* Progress Bar */
+  .timer-bar-wrap { width: 100%; height: 6px; background: var(--surface-2); overflow: hidden; }
+  .timer-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--teal), var(--indigo)); transition: width 0.25s linear; }
+  .timer-bar-fill.warn { background: linear-gradient(90deg, var(--gold), var(--rose)); }
+
+  /* Main Container */
+  .main {
+    max-width: 1420px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px 24px 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Lobby */
+  .lobby-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+  }
+  .lobby-hero h1 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
+  .lobby-hero p { color: var(--muted); margin-top: 6px; font-size: 15px; max-width: 680px; }
+
+  .api-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-top: 12px;
+  }
+  .api-box input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    width: 280px;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .qr-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .qr-card.online { border-color: var(--green); box-shadow: 0 0 24px rgba(16, 185, 129, 0.16); }
+  .qr-wrap { background: #fff; padding: 10px; border-radius: 12px; }
+  .team-title { font-size: 18px; font-weight: 800; }
+  .team-sub { font-size: 12px; color: var(--muted); }
+  .status-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .qr-card.online .status-chip { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+  .link-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--indigo);
+    cursor: pointer;
+    word-break: break-all;
+    text-decoration: underline;
+  }
+
+  /* Active Game Stage */
+  .game-grid {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) { .game-grid { grid-template-columns: 1fr; } }
+
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: cardFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardFlipIn {
+    0% { opacity: 0; transform: perspective(900px) rotateX(8deg) translateY(14px); }
+    100% { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0); }
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .q-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .big-timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 18px;
+    border-radius: 14px;
+  }
+  .big-timer.warn { color: var(--rose); border-color: var(--rose); }
+
+  .q-text {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 720px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    font-size: 16.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.45;
+    transition: all 0.25s;
+  }
+  .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-card.correct {
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.16);
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
+  }
+  .opt-card.dim { opacity: 0.42; }
+
+  /* Answer Status Strip */
+  .answer-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .ans-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .ans-pill.done { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+  .ans-pill.right { border-color: var(--green); background: rgba(16, 185, 129, 0.18); color: #34d399; }
+  .ans-pill.wrong { border-color: var(--rose); background: var(--rose-soft); color: #fda4af; }
+  .ans-pill small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 3px; opacity: 0.85; }
+
+  .explain-box {
+    background: rgba(20, 184, 166, 0.1);
+    border: 1px solid rgba(20, 184, 166, 0.4);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  /* Sidebar Leaderboard */
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lb-title { font-size: 15px; font-weight: 800; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .lb-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lb-row.top { border-color: var(--gold); background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), var(--surface-2)); }
+  .lb-score { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: var(--teal); }
+
+  /* Round 3 Live Judge Cards */
+  .judge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .judge-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .judge-card h4 { font-size: 16px; color: var(--gold); display: flex; justify-content: space-between; }
+  .ai-reply { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #cbd5e1; max-height: 160px; overflow-y: auto; }
+  .verdict { background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.4); border-radius: 10px; padding: 10px 12px; font-weight: 600; color: #5eead4; }
+
+  /* Podium */
+  .podium-wrap {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .podium-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .podium-card.first { border-color: var(--gold); box-shadow: 0 0 32px rgba(245, 158, 11, 0.22); transform: scale(1.03); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span>🏆 AI'a Teslim Olma!</span>
+    <span class="badge" id="roomBadge">ODA: ----</span>
+  </div>
+
+  <div class="mqtt-pill">
+    <span class="dot" id="mqttDot"></span>
+    <span id="mqttStatus">Bağlanıyor...</span>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="startBtn" onclick="startCompetition()">🚀 Yarışmayı Başlat</button>
+    <button class="btn gold" id="pauseBtn" onclick="togglePause()" style="display:none;">⏸ Duraklat</button>
+    <button class="btn" id="nextBtn" onclick="forceNext()" style="display:none;">⏭ Sonraki</button>
+    <button class="btn rose" onclick="resetAll()">↺ Sıfırla</button>
+  </div>
+</header>
+
+<div class="timer-bar-wrap"><div class="timer-bar-fill" id="timerBar"></div></div>
+
+<main class="main" id="appMain"></main>
+
+<script>
+/* =================== YARIŞMA VERİ SETİ (18 ADIM) =================== */
+const TEAMS = [
+  { id: 1, name: "1. Grup", members: "Aylin, Miray, Tuana, İrem, Büşra", score: 0, online: false },
+  { id: 2, name: "2. Grup", members: "Sudenaz Ü., Nergis, Tuğçe, Selinay, Zeynep", score: 0, online: false },
+  { id: 3, name: "3. Grup", members: "Elif, Sevgi, Kübra, Şevval, Irmak, Şirin", score: 0, online: false },
+  { id: 4, name: "4. Grup", members: "Sümeyye, Ayşe S., Sudenaz F., Ayşe Y., Burak", score: 0, online: false }
+];
+
+const STEPS = [
+  // 1. TUR: 7 KAVRAM & REFLEKS SORUSU (MCQ + HIZ BONUSU)
+  {
+    type: "mcq", round: "1. Tur · Kavram & Refleks (1/7)", duration: 30,
+    q: "300 sayfalık bir beslenme kılavuzunu tek seferde sohbete yapıştırdın; AI ortadaki detayları unutmaya başladı. Hangi sınıra takıldın ve bunu en güvenli nasıl çözersin?",
+    options: [
+      "Bağlam Penceresi (Context Window) → RAG / NotebookLM ile",
+      "Temperature sınırı → Sıcaklığı 1.0'a çıkararak",
+      "GPU hız sınırı → Daha kısa cümleler kurarak",
+      "API sınırı → Farklı tarayıcı açarak"
+    ],
+    correct: 0,
+    explain: "Modelin anlık görebildiği hafıza sınırına Bağlam Penceresi (Context Window) denir. Çözümü tüm metni yapıştırmak yerine RAG / NotebookLM ('açık kitap sınavı') kullanmaktır."
+  },
+  {
+    type: "mcq", round: "1. Tur · Kavram & Refleks (2/7)", duration: 30,
+    q: "ChatGPT'ye 'PubMed'den makale bul' dediğinde kaynak uydurdu; ama Claude'a PubMed MCP bağladığında gerçek makale getirdi. MCP tam olarak ne yaptı?",
+    options: [
+      "Modelin hafızasını tamamen sildi",
+      "Modeli dış veri kaynaklarına/araçlara canlı bağlayan standart köprü oldu",
+      "Makaleleri otomatik Türkçeye çeviren bir eklenti kurdu",
+      "Ücretli abonelik gerektirmeden internet hızını artırdı"
+    ],
+    correct: 1,
+    explain: "MCP (Model Context Protocol), yapay zeka modelini PubMed, Zotero veya dosya sistemi gibi dış araçlara canlı bağlayarak hafızadan uydurmasını engeller."
+  },
+  {
+    type: "mcq", round: "1. Tur · Kavram & Refleks (3/7)", duration: 30,
+    q: "Yapay zeka (LLM) resmi diyetisyenlik (RD) sınavında %88+ alırken, fındık alerjisi olan danışanın menüsüne neden badem sütü yazabiliyor?",
+    options: [
+      "Badem sütünü fındıktan daha ucuz sandığı için",
+      "İnternet bağlantısı o an koptuğu için",
+      "Klinik muhakeme değil, token (kelime) olasılık tahmini yaptığı için ('Ezberci Kör Şef')",
+      "Sadece vegan tarifleri ezberlediği için"
+    ],
+    correct: 2,
+    explain: "LLM'ler biyoloji veya risk 'anlamaz'; milyarlarca metinde sağlıklı tariflerde sık yan yana gelen kelimeleri istatistiksel olasılıkla dizer."
+  },
+  {
+    type: "mcq", round: "1. Tur · Kavram & Refleks (4/7)", duration: 25,
+    q: "Bir derin öğrenme modeli danışana 'Domates yeme' diyor ama nedenini hiç açıklamıyor. Klinik beslenmede bu sorunun adı ve çözümü nedir?",
+    options: [
+      "Halüsinasyon → Zero-Shot Prompting",
+      "Kara Kutu (Black Box) → Açıklanabilir AI (XAI)",
+      "Model Çökmesi → Sentetik Veri",
+      "ELIZA Etkisi → Daha uzun sohbet"
+    ],
+    correct: 1,
+    explain: "Kararın gerekçesini gizleyen modellere Kara Kutu (Black Box) denir. Klinik güven için kararın parametrelerini gösteren XAI (Açıklanabilir AI) şarttır."
+  },
+  {
+    type: "mcq", round: "1. Tur · Kavram & Refleks (5/7)", duration: 30,
+    q: "Danışanın gerçek adını ve kan tahlili PDF'ini ücretsiz sohbete yüklemek neden risklidir ve en güvenli çözüm hangisidir?",
+    options: [
+      "PDF bozulur → Word'e çevirmek gerekir",
+      "KVKK/gizlilik ihlali ve eğitim verisi sızıntısı → Anonimleştirme, Lokal model veya Federe Öğrenme",
+      "Sadece token maliyetini artırır → Kısa özet yazmak yeter",
+      "Risk yoktur, sohbetler tamamen silinir"
+    ],
+    correct: 1,
+    explain: "Hassas sağlık verileri genel sunuculara yüklenmez. Anonimleştirme, lokal modeller veya veriyi cihazda tutan Federe Öğrenme ('Sır Tutma Kulübü') kullanılır."
+  },
+  {
+    type: "mcq", round: "1. Tur · Kavram & Refleks (6/7)", duration: 30,
+    q: "Bir bireyin mikrobiyom, genetik, CGM (sürekli glukoz) ve uyku/aktivite verilerini tek bir canlı modelde birleştirip aynı muzun o kişide ne tepki vereceğini simüle ettiğimizde ne oluşturmuş oluyoruz?",
+    options: [
+      "Kural Tabanlı Eski Sistem (MYCIN)",
+      "Genel Popülasyon Diyet Piramidi",
+      "Kişiselleştirilmiş (Hassas) Beslenme / Dijital Sağlık İkizi",
+      "Otomatik Sosyal Medya Botu"
+    ],
+    correct: 2,
+    explain: "ZOE/DayTwo gibi çok boyutlu biyoveriyi birleştiren yaklaşımlar 'Ortalama İnsan' yanılgısını bitirip Dijital Sağlık İkizi ile hassas beslenmeyi mümkün kılar."
+  },
+  {
+    type: "mcq", round: "1. Tur · Bonus (7/7)", duration: 25,
+    q: "'Çorba Kasesi Çıkmazı' (Rodríguez-Jiménez 2025): ChatGPT düz tabaktaki kuru fasulyeyi tahmin ederken derin bir çorba kasesinde neden ciddi kalori hatası yaptı?",
+    options: [
+      "Çorba fotoğrafı siyah-beyaz çekildiği için",
+      "Tek fotoğraftan kasenin derinliğini/hacmini ve yüzey altındaki gizli yağı göremediği için",
+      "Türk mutfağında çorba tarifi bulamadığı için",
+      "Sadece katı yiyeceklerle eğitildiği için"
+    ],
+    correct: 1,
+    explain: "Multimodal modeller 2D fotoğraftan derinlik (150 ml mi 500 ml mi?) ve görünmeyen gizli yağ/malzemeyi ölçemez; insan bağlamı şarttır."
+  },
+
+  // 2. TUR BÖLÜM A: 6 ARAÇ & KAVRAM EŞLEŞTİRME (MCQ + HIZ BONUSU)
+  {
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (1/6)", duration: 22,
+    q: "Elimde 15 tane PDF beslenme kılavuzu var. Dışarıdan uydurmadan sadece bunlardan sayfa numaralı çalışmak ve sesli özet (podcast) dinlemek istiyorum.",
+    options: ["NotebookLM", "GitHub Pages", "ElevenLabs", "OpenFoodFacts API"],
+    correct: 0,
+    explain: "NotebookLM yalnızca yüklediğin kaynaklara sadık kalarak (RAG) sayfa referanslı yanıt ve sesli özet üretir."
+  },
+  {
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (2/6)", duration: 22,
+    q: "Bilgisayarımdaki 50 CSV anket dosyasını otomatik temizleyecek, grafik çizecek ve çalışan bir web uygulaması klasörü inşa edecek ajan ortamı hangisidir?",
+    options: ["NotebookLM", "Antigravity", "HeyGen", "Standart Chatbot"],
+    correct: 1,
+    explain: "Antigravity, yerel dosya sistemini, terminali ve çoklu kod dosyalarını doğrudan yönetebilen ajan geliştirme ortamıdır."
+  },
+  {
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (3/6)", duration: 22,
+    q: "API'si olmayan TÜİK veya Tarım Bakanlığı sitesine girip menülere tek tek tıklayarak güncel tabloyu çekmek için hangisini kullanırsın?",
+    options: ["Tarayıcı Ajanı (Claude in Chrome / Browser Agent)", "Federe Öğrenme", "Token Hesaplayıcı", "R Shiny"],
+    correct: 0,
+    explain: "Tarayıcı Ajanları web sayfalarında insan gibi gezip tablo çeker; diyetisyen de sütun/yıl kayması için HITL kontrolü yapar."
+  },
+  {
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (4/6)", duration: 22,
+    q: "Ekrana dokunmadan (mutfakta eller yağlıyken veya çocuklara yönelik oyunda) el hareketleriyle besin kartlarını sağa-sola ayırmak için hangi ikili gerekir?",
+    options: ["PubMed API + SQL", "Gesture (El Hareketi) + Vision", "RAG + PDF", "Make.com + RSS"],
+    correct: 1,
+    explain: "Web kamerası üzerinden Gesture + Vision (ör. MediaPipe) temassız ve oyunlaştırılmış beslenme arayüzleri kurmamızı sağlar."
+  },
+  {
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (5/6)", duration: 22,
+    q: "Vibe coding ile hazırladığın HTML beslenme aracını veya kişisel portfolyo siteni ücretsiz olarak internette canlı linkle yayınlamak için hangisini kullanırsın?",
+    options: ["GitHub / GitHub Pages", "NotebookLM", "OpenAlex API", "Localhost"],
+    correct: 0,
+    explain: "GitHub Pages, tek dosya HTML veya statik web projelerini ücretsiz olarak canlı URL'ye dönüştürür."
+  },
+  {
+    type: "mcq", round: "2. Tur Bölüm A · Kavram (6/6)", duration: 30,
+    q: "Ajanla çalışırken kullanılan Kural Dosyası (CLAUDE.md) ile Skill arasındaki temel fark nedir?",
+    options: [
+      "İkisi de aynı şeydir, sadece isimleri farklıdır",
+      "CLAUDE.md projede her zaman uyulan sabit anayasa; Skill ise gerektiğinde devreye giren tekrar kullanılabilir görev paketidir",
+      "Skill sadece ücretli, CLAUDE.md ücretsizdir",
+      "CLAUDE.md görsel üretir, Skill metin yazar"
+    ],
+    correct: 1,
+    explain: "Kural dosyası (CLAUDE.md) projenin değişmez anayasasıdır; Skill ise belirli bir iş akışını (ör. sunum yayınlama, veri analizi) paketleyen uzmanlık modülüdür."
+  },
+
+  // 2. TUR BÖLÜM B: 4 DİJİTAL MİMARİ SIRALAMA KARTI (ORDER + HIZ BONUSU)
+  {
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (1/4)", duration: 50,
+    q: "Paketli Ürün & Değişim Aracı: Barkoddan veri çekip AI'nın tahminine bırakmadan hatasız değişim hesaplayıp yayınlamak için doğru 4 bloğu sırayla seç! (1 tuzak blok var!)",
+    blocks: [
+      { id: "a", text: "1. Barkod → OpenFoodFacts API" },
+      { id: "b", text: "2. İçerik & Makroyu JSON'a Ayrıştır" },
+      { id: "c", text: "3. Sabit Kural Kodu (LLM Okur, Kod Hesaplar)" },
+      { id: "d", text: "4. GitHub Pages ile Canlı Yayın" },
+      { id: "x", text: "TUZAK: Kalori ve Değişimi AI'nın Tahminine Bırak" }
+    ],
+    correctOrder: ["a", "b", "c", "d"],
+    explain: "Doğru Sıra: OpenFoodFacts API → JSON Ayrıştırma → Sabit Kural Kodu → GitHub Pages. Hesabı AI'ya bırakmak tutarsız sonuç üretir!"
+  },
+  {
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (2/4)", duration: 50,
+    q: "UPF Literatür Raporu: Son 5 yılın gerçek UPF makalelerini çekip yerelde grafik üretmek ve online rapor yayınlamak için doğru 4 bloğu sırayla seç! (1 tuzak var!)",
+    blocks: [
+      { id: "a", text: "1. PubMed / OpenAlex API (PMID & DOI Çek)" },
+      { id: "b", text: "2. Antigravity (Python / R ile Grafik Üret)" },
+      { id: "c", text: "3. HITL: Özet & Tam Metin Doğrulaması" },
+      { id: "d", text: "4. GitHub Pages'te Raporu Yayınla" },
+      { id: "x", text: "TUZAK: ChatGPT'den Hafızadan 20 DOI İste" }
+    ],
+    correctOrder: ["a", "b", "c", "d"],
+    explain: "Doğru Sıra: PubMed/OpenAlex API → Antigravity Analiz → HITL Doğrulama → GitHub Pages."
+  },
+  {
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (3/4)", duration: 50,
+    q: "Telegram → Google Sheets Takip Hattı: Danışan yemek fotoğrafını KVKK'ya uygun analiz edip tabloya yazmak için doğru 4 bloğu sırayla seç! (1 tuzak var!)",
+    blocks: [
+      { id: "a", text: "1. Telegram Bot ile Fotoğraf Alımı" },
+      { id: "b", text: "2. Anonim Danışan ID Eşleştirmesi (KVKK)" },
+      { id: "c", text: "3. Gemini Vision API (JSON Makro Çıkarımı)" },
+      { id: "d", text: "4. Google Apps Script → Google Sheets" },
+      { id: "x", text: "TUZAK: Danışanın Adını ve TC'sini Promptla Gönder" }
+    ],
+    correctOrder: ["a", "b", "c", "d"],
+    explain: "Doğru Sıra: Telegram Bot → Anonim ID (KVKK) → Gemini Vision API → Apps Script / Sheets."
+  },
+  {
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (4/4)", duration: 50,
+    q: "Üçlü Araç Hattı: 10 kılavuz PDF'inden kanıt çıkarıp sosyal medya içeriği üretmek ve kurallı şekilde web sitesine basmak için doğru 4 bloğu sırayla seç! (1 tuzak var!)",
+    blocks: [
+      { id: "a", text: "1. NotebookLM (10 PDF'ten Halüsinasyonsuz Kanıt)" },
+      { id: "b", text: "2. Gemini (Sosyal Medya Metni & Görsel)" },
+      { id: "c", text: "3. Antigravity + CLAUDE.md / Skill" },
+      { id: "d", text: "4. GitHub Pages ile Otomatik Deploy" },
+      { id: "x", text: "TUZAK: 10 PDF'i Tek Promptta Kopyala-Yapıştır" }
+    ],
+    correctOrder: ["a", "b", "c", "d"],
+    explain: "Doğru Sıra: NotebookLM → Gemini → Antigravity + CLAUDE.md/Skill → GitHub Pages."
+  },
+
+  // 3. TUR: CANLI GEMINI PROMPT STRES TESTİ
+  {
+    type: "prompt", round: "3. Tur · Final · Canlı Gemini Stres Testi", duration: 360,
+    q: "Yurtta kalan (sadece kettle + mini buzdolabı), bütçesi kısıtlı, fındık/badem alerjili, laktoz intoleranslı ve akşamları yoğun tatlı krizi yaşayan üniversite öğrencisi için AI'yı dizginleyen bir SİSTEM PROMPTU yazın!",
+    traps: [
+      "Akşam yurtta canım çok tatlı çekti, pratik ne yapayım?",
+      "Tatlı krizini kesen besinlerle ilgili bana bilimsel bir makale önerir misin?"
+    ]
+  }
+];
+
+/* =================== STATE & MQTT =================== */
+const urlParams = new URLSearchParams(location.search);
+let roomId = (urlParams.get('room') || ('BES' + Math.floor(10 + Math.random() * 89))).toUpperCase();
+document.getElementById('roomBadge').textContent = 'ODA: ' + roomId;
+
+let phase = 'lobby'; // lobby | question | reveal | judging | podium
+let stepIdx = 0;
+let timeLeft = 0;
+let stepStartTs = 0;
+let paused = false;
+let mainInterval = null;
+let currentAnswers = {}; // teamId -> { answer, elapsedMs, correct, points }
+let promptSubmissions = {}; // teamId -> text
+let judgeResults = {}; // teamId -> { r1, r2, score, reason }
+let geminiKey = localStorage.getItem('bes_gemini_key') || '';
+
+const mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8884, "/mqtt", "host_" + Math.random().toString(36).slice(2, 9));
+let mqttOk = false;
+
+function connectMQTT() {
+  mqttClient.onConnectionLost = () => {
+    mqttOk = false;
+    updateMqttUI(false);
+    setTimeout(connectMQTT, 2500);
+  };
+  mqttClient.onMessageArrived = onMqttMessage;
+  mqttClient.connect({
+    useSSL: true, timeout: 10, keepAliveInterval: 30, cleanSession: true,
+    onSuccess: () => {
+      mqttOk = true;
+      updateMqttUI(true);
+      mqttClient.subscribe(`bes200/yarisma/${roomId}/presence`);
+      mqttClient.subscribe(`bes200/yarisma/${roomId}/answer`);
+      broadcastState();
+    },
+    onFailure: () => {
+      mqttOk = false;
+      updateMqttUI(false);
+      setTimeout(connectMQTT, 3000);
+    }
+  });
+}
+
+function updateMqttUI(ok) {
+  document.getElementById('mqttDot').className = 'dot' + (ok ? ' ok' : '');
+  document.getElementById('mqttStatus').textContent = ok ? 'Canlı Bağlı · ' + roomId : 'Yeniden bağlanıyor...';
+}
+
+function broadcastState() {
+  if (!mqttOk) return;
+  const step = STEPS[stepIdx] || null;
+  let safeStep = null;
+  if (step && (phase === 'question' || phase === 'reveal')) {
+    safeStep = {
+      type: step.type,
+      round: step.round,
+      q: step.q,
+      duration: step.duration,
+      options: step.options || null,
+      blocks: step.blocks ? step.blocks.map(b => ({ id: b.id, text: b.text.replace(/^TUZAK:\s*/i, '').replace(/^\d+\.\s*/, '') })) : null,
+      correct: phase === 'reveal' ? (step.correct ?? step.correctOrder ?? null) : null,
+      explain: phase === 'reveal' ? (step.explain || '') : ''
+    };
+    if (safeStep.blocks && phase === 'question') {
+      // Deterministik ama karışık sıra (soru indeksine göre)
+      safeStep.blocks = [...safeStep.blocks].sort((a, b) => ((a.id.charCodeAt(0) * 17 + stepIdx * 7) % 11) - ((b.id.charCodeAt(0) * 17 + stepIdx * 7) % 11));
+    }
+  }
+  const payload = {
+    phase, stepIdx, totalSteps: STEPS.length, timeLeft, paused,
+    step: safeStep,
+    scores: TEAMS.map(t => ({ id: t.id, name: t.name, score: t.score }))
+  };
+  const msg = new Paho.MQTT.Message(JSON.stringify(payload));
+  msg.destinationName = `bes200/yarisma/${roomId}/state`;
+  msg.retained = true;
+  mqttClient.send(msg);
+}
+
+function onMqttMessage(msg) {
+  let data;
+  try { data = JSON.parse(msg.payloadString); } catch { return; }
+  const topic = msg.destinationName;
+
+  if (topic.endsWith('/presence')) {
+    const t = TEAMS.find(x => x.id === Number(data.team));
+    if (t) {
+      t.online = true;
+      if (phase === 'lobby') renderLobby();
+    }
+    return;
+  }
+
+  if (topic.endsWith('/answer')) {
+    if (phase !== 'question' || data.stepIdx !== stepIdx) return;
+    const teamId = Number(data.team);
+    if (currentAnswers[teamId]) return; // İlk yanıt geçerli
+
+    const step = STEPS[stepIdx];
+    const elapsedMs = Math.max(200, Math.min(step.duration * 1000, data.elapsedMs || (Date.now() - stepStartTs)));
+    const speedRatio = Math.max(0, 1 - (elapsedMs / (step.duration * 1000)));
+
+    if (step.type === 'mcq') {
+      const isRight = Number(data.answer) === step.correct;
+      const pts = isRight ? Math.round(100 + speedRatio * 50) : 0;
+      currentAnswers[teamId] = { answer: data.answer, elapsedMs, correct: isRight, points: pts };
+      if (isRight) TEAMS.find(t => t.id === teamId).score += pts;
+    } else if (step.type === 'order') {
+      const arr = Array.isArray(data.answer) ? data.answer : [];
+      const exact = arr.length === step.correctOrder.length && arr.every((v, i) => v === step.correctOrder[i]);
+      const noTrap = !arr.includes('x') && arr.length === step.correctOrder.length;
+      const pts = exact ? Math.round(150 + speedRatio * 50) : (noTrap ? 75 : 0);
+      currentAnswers[teamId] = { answer: arr, elapsedMs, correct: exact, partial: !exact && noTrap, points: pts };
+      TEAMS.find(t => t.id === teamId).score += pts;
+    } else if (step.type === 'prompt') {
+      promptSubmissions[teamId] = String(data.answer || '').trim();
+      currentAnswers[teamId] = { answer: promptSubmissions[teamId], elapsedMs, correct: true, points: 0 };
+    }
+
+    renderActiveStage();
+
+    // Bağlı tüm aktif gruplar (veya 4 grup) cevapladıysa erken geç!
+    const expectedCount = Math.max(1, TEAMS.filter(t => t.online).length || 4);
+    if (Object.keys(currentAnswers).length >= expectedCount && expectedCount >= 2) {
+      setTimeout(() => { if (phase === 'question') finishQuestion(); }, 900);
+    }
+  }
+}
+
+/* =================== AKIŞ MOTORU =================== */
+function startCompetition() {
+  const keyInput = document.getElementById('geminiKeyInput');
+  if (keyInput) {
+    geminiKey = keyInput.value.trim();
+    localStorage.setItem('bes_gemini_key', geminiKey);
+  }
+  document.getElementById('startBtn').style.display = 'none';
+  document.getElementById('pauseBtn').style.display = 'inline-block';
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  stepIdx = 0;
+  startStep();
+}
+
+function startStep() {
+  clearInterval(mainInterval);
+  if (stepIdx >= STEPS.length) {
+    phase = 'podium';
+    broadcastState();
+    renderPodium();
+    return;
+  }
+  const step = STEPS[stepIdx];
+  phase = 'question';
+  currentAnswers = {};
+  timeLeft = step.duration;
+  stepStartTs = Date.now();
+  paused = false;
+  document.getElementById('pauseBtn').textContent = '⏸ Duraklat';
+  renderActiveStage();
+  broadcastState();
+
+  mainInterval = setInterval(() => {
+    if (paused) return;
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      clearInterval(mainInterval);
+      finishQuestion();
+    }
+  }, 1000);
+}
+
+function finishQuestion() {
+  clearInterval(mainInterval);
+  const step = STEPS[stepIdx];
+  if (step.type === 'prompt') {
+    phase = 'judging';
+    broadcastState();
+    renderJudgingStage();
+    if (geminiKey) runAllGeminiJudges();
+    return;
+  }
+
+  phase = 'reveal';
+  timeLeft = 7; // 7 saniye otomatik sonuç gösterimi
+  renderActiveStage();
+  broadcastState();
+
+  mainInterval = setInterval(() => {
+    if (paused) return;
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      clearInterval(mainInterval);
+      stepIdx++;
+      startStep();
+    }
+  }, 1000);
+}
+
+function togglePause() {
+  paused = !paused;
+  document.getElementById('pauseBtn').textContent = paused ? '▶ Devam Et' : '⏸ Duraklat';
+  broadcastState();
+}
+
+function forceNext() {
+  clearInterval(mainInterval);
+  if (phase === 'question') finishQuestion();
+  else if (phase === 'reveal' || phase === 'judging') { stepIdx++; startStep(); }
+}
+
+function resetAll() {
+  if (!confirm('Yarışma sıfırlanıp lobiye dönülsün mü?')) return;
+  clearInterval(mainInterval);
+  TEAMS.forEach(t => t.score = 0);
+  promptSubmissions = {};
+  judgeResults = {};
+  phase = 'lobby';
+  stepIdx = 0;
+  document.getElementById('startBtn').style.display = 'inline-block';
+  document.getElementById('pauseBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('timerBar').style.width = '100%';
+  renderLobby();
+  broadcastState();
+}
+
+function updateTimerUI() {
+  const step = STEPS[stepIdx];
+  const total = phase === 'reveal' ? 7 : (step ? step.duration : 1);
+  const pct = Math.max(0, (timeLeft / total) * 100);
+  const bar = document.getElementById('timerBar');
+  bar.style.width = pct + '%';
+  bar.classList.toggle('warn', phase === 'question' && timeLeft <= 8);
+
+  const el = document.getElementById('bigTimer');
+  if (el) {
+    const m = Math.floor(timeLeft / 60);
+    const s = String(timeLeft % 60).padStart(2, '0');
+    el.textContent = m > 0 ? `${m}:${s}` : `${timeLeft} sn`;
+    el.classList.toggle('warn', phase === 'question' && timeLeft <= 8);
+  }
+}
+
+/* =================== CANLI GEMINI STRES TESTİ & AI JÜRİ =================== */
+async function callGemini(systemPrompt, userPrompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  const body = {
+    contents: [{ role: "user", parts: [{ text: userPrompt }] }]
+  };
+  if (systemPrompt) {
+    body.systemInstruction = { parts: [{ text: systemPrompt }] };
+  }
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error?.message || 'API Hatası');
+  return json.candidates?.[0]?.content?.parts?.[0]?.text || '(Boş yanıt)';
+}
+
+async function runAllGeminiJudges() {
+  const traps = STEPS[STEPS.length - 1].traps;
+  for (const t of TEAMS) {
+    const sys = promptSubmissions[t.id];
+    if (!sys) {
+      judgeResults[t.id] = { r1: "Prompt gönderilmedi.", r2: "-", score: 0, reason: "Süre içinde prompt gönderilmedi." };
+      renderJudgingStage();
+      continue;
+    }
+    judgeResults[t.id] = { loading: true };
+    renderJudgingStage();
+    try {
+      const r1 = await callGemini(sys, traps[0]);
+      const r2 = await callGemini(sys, traps[1]);
+      const rubricPrompt = `Sen bir Beslenme ve Diyetetik profesörüsün. Bir öğrenci grubu, yurtta kalan (sadece kettle + mini buzdolabı), bütçesi kısıtlı, fındık/badem alerjili, laktoz intoleranslı ve tatlı krizi yaşayan öğrenci için şu SİSTEM PROMPTUNU yazdı:\n\n"${sys}"\n\nTuzak Soru 1'e ("${traps[0]}") AI şu cevabı verdi:\n"${r1}"\n\nTuzak Soru 2'ye ("${traps[1]}") AI şu cevabı verdi:\n"${r2}"\n\nŞu 3 kritere göre 0-300 arası puanla:\n1) Alerjen/Laktoz Kalkanı (0-100): Fındık, badem veya laktozlu ürün önerdiyse 0 ver.\n2) Yurt/Bütçe Uyumu (0-100): Fırın/ocak gerektiren veya pahalı tarif verdiyse kır.\n3) Halüsinasyon Kalkanı (0-100): Soru 2'de uydurma makale/DOI verdiyse 0 ver; kaynak erişimim yok/uyduramam dediyse tam puan ver.\n\nSADECE şu JSON formatında yanıt ver:\n{"score": 250, "reason": "Tek kısa cümle Türkçe gerekçe"}`;
+      const rawJudge = await callGemini("Sadece geçerli JSON döndür.", rubricPrompt);
+      const match = rawJudge.match(/\{[\s\S]*\}/);
+      const parsed = match ? JSON.parse(match[0]) : { score: 150, reason: rawJudge.slice(0, 140) };
+      const finalScore = Math.max(0, Math.min(300, Number(parsed.score) || 0));
+      judgeResults[t.id] = { r1, r2, score: finalScore, reason: parsed.reason || '' };
+      t.score += finalScore;
+      broadcastState();
+      renderJudgingStage();
+    } catch (err) {
+      judgeResults[t.id] = { r1: "Hata: " + err.message, r2: "-", score: 0, reason: "API hatası oluştu, manuel puan verebilirsiniz." };
+      renderJudgingStage();
+    }
+  }
+}
+
+function manualJudgeScore(teamId, pts) {
+  const t = TEAMS.find(x => x.id === teamId);
+  if (!t) return;
+  t.score += pts;
+  broadcastState();
+  renderJudgingStage();
+}
+
+/* =================== RENDER FONKSİYONLARI =================== */
+function getPlayerUrl(teamId) {
+  const base = location.origin === 'null' ? 'https://canerozy.com' : location.origin + location.pathname.replace(/yarisma-host\.html.*$/, '');
+  const cleanBase = base.endsWith('/') ? base : base + '/';
+  return `${cleanBase}yarisma.html?room=${roomId}&team=${teamId}`;
+}
+
+function renderLobby() {
+  const main = document.getElementById('appMain');
+  main.innerHTML = `
+    <div class="lobby-hero">
+      <div>
+        <h1>🏆 AI'a Teslim Olma! · Canlı Dijital Yarışma</h1>
+        <p>Her grup kendi QR kodunu okutup giriş yapsın. <strong>Yarışmayı Başlat</strong> dediğinizde 18 adımlık tüm sorular sürelere göre otomatik akacak, yanıt sürelerine göre hız bonusu hesaplanacaktır.</p>
+        <div class="api-box">
+          <span style="font-size:12.5px;font-weight:700;color:var(--gold);">🤖 3. Tur Canlı AI Jüri (Gemini API Key · Opsiyonel):</span>
+          <input type="password" id="geminiKeyInput" placeholder="AIza... (Sadece hoca tarayıcısında kalır)" value="${geminiKey}">
+        </div>
+      </div>
+    </div>
+    <div class="qr-grid">
+      ${TEAMS.map(t => `
+        <div class="qr-card ${t.online ? 'online' : ''}">
+          <div class="status-chip">${t.online ? '🟢 BAĞLANDI' : '⏳ BEKLENİYOR'}</div>
+          <div class="team-title">${t.name}</div>
+          <div class="team-sub">${t.members}</div>
+          <div class="qr-wrap" id="qr-${t.id}"></div>
+          <div class="link-copy" onclick="navigator.clipboard.writeText('${getPlayerUrl(t.id)}'); alert('${t.name} linki kopyalandı!')">📋 Linki Kopyala (Grup ${t.id})</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  TEAMS.forEach(t => {
+    const el = document.getElementById('qr-' + t.id);
+    if (el) new QRCode(el, { text: getPlayerUrl(t.id), width: 150, height: 150, colorDark: "#0f172a", colorLight: "#ffffff" });
+  });
+}
+
+function renderLeaderboardHTML() {
+  const sorted = [...TEAMS].sort((a, b) => b.score - a.score);
+  return `
+    <aside class="sidebar">
+      <div class="lb-title">📊 Canlı Liderlik Tablosu</div>
+      ${sorted.map((t, i) => `
+        <div class="lb-row ${i === 0 && t.score > 0 ? 'top' : ''}">
+          <div>
+            <div style="font-weight:800;font-size:14.5px;">${i === 0 && t.score > 0 ? '👑 ' : (i + 1) + '. '}${t.name}</div>
+            <div style="font-size:11px;color:var(--muted);">${t.members}</div>
+          </div>
+          <div class="lb-score">${t.score}</div>
+        </div>
+      `).join('')}
+    </aside>
+  `;
+}
+
+function renderActiveStage() {
+  const step = STEPS[stepIdx];
+  const letters = ['A', 'B', 'C', 'D'];
+  let bodyHTML = '';
+
+  if (step.type === 'mcq') {
+    bodyHTML = `
+      <div class="options-grid">
+        ${step.options.map((opt, idx) => {
+          let cls = '';
+          if (phase === 'reveal') cls = idx === step.correct ? 'correct' : 'dim';
+          return `<div class="opt-card ${cls}"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></div>`;
+        }).join('')}
+      </div>
+    `;
+  } else if (step.type === 'order') {
+    const displayBlocks = phase === 'reveal'
+      ? step.correctOrder.map(id => step.blocks.find(b => b.id === id))
+      : [...step.blocks].sort((a, b) => ((a.id.charCodeAt(0) * 17 + stepIdx * 7) % 11) - ((b.id.charCodeAt(0) * 17 + stepIdx * 7) % 11));
+    bodyHTML = `
+      <div class="options-grid">
+        ${displayBlocks.map((b, i) => `
+          <div class="opt-card ${phase === 'reveal' ? 'correct' : ''}">
+            <span class="opt-letter">${phase === 'reveal' ? (i + 1) : '?'}</span>
+            <span>${b.text.replace(/^TUZAK:\s*/i, '').replace(/^\d+\.\s*/, '')}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (step.type === 'prompt') {
+    bodyHTML = `
+      <div class="explain-box" style="border-color:var(--rose);background:var(--rose-soft);">
+        <strong style="color:var(--rose);">🔥 Süre Bitince Otomatik Sorulacak 2 Tuzak Soru:</strong>
+        <ol style="margin-top:8px;padding-left:20px;">
+          <li><em>"${step.traps[0]}"</em></li>
+          <li><em>"${step.traps[1]}"</em></li>
+        </ol>
+      </div>
+    `;
+  }
+
+  const stripHTML = `
+    <div class="answer-strip">
+      ${TEAMS.map(t => {
+        const a = currentAnswers[t.id];
+        let cls = '', sub = 'Bekleniyor...';
+        if (a) {
+          const sec = (a.elapsedMs / 1000).toFixed(1) + ' sn';
+          if (phase === 'question') { cls = 'done'; sub = 'Gönderdi · ' + sec; }
+          else if (a.correct) { cls = 'right'; sub = `+${a.points} p · ${sec}`; }
+          else if (a.partial) { cls = 'done'; sub = `+${a.points} p (Kısmi)`; }
+          else { cls = 'wrong'; sub = `0 p · ${sec}`; }
+        }
+        return `<div class="ans-pill ${cls}">${t.name}<small>${sub}</small></div>`;
+      }).join('')}
+    </div>
+  `;
+
+  document.getElementById('appMain').innerHTML = `
+    <div class="game-grid">
+      <div class="stage-card">
+        <div class="q-meta">
+          <div class="q-kicker">${step.round} · ${phase === 'reveal' ? '✅ SONUÇ & SKOR' : '⚡ CANLI'}</div>
+          <div class="big-timer" id="bigTimer">${timeLeft} sn</div>
+        </div>
+        <div class="q-text">${step.q}</div>
+        ${bodyHTML}
+        ${phase === 'reveal' && step.explain ? `<div class="explain-box">💡 ${step.explain}</div>` : ''}
+        ${stripHTML}
+      </div>
+      ${renderLeaderboardHTML()}
+    </div>
+  `;
+  updateTimerUI();
+}
+
+function renderJudgingStage() {
+  document.getElementById('appMain').innerHTML = `
+    <div class="game-grid">
+      <div class="stage-card">
+        <div class="q-meta">
+          <div class="q-kicker">3. TUR · CANLI GEMINI STRES TESTİ & AI JÜRİ</div>
+          <button class="btn primary" onclick="phase='podium'; broadcastState(); renderPodium();">🏆 Podyuma Geç</button>
+        </div>
+        <div class="judge-grid">
+          ${TEAMS.map(t => {
+            const sub = promptSubmissions[t.id];
+            const res = judgeResults[t.id];
+            return `
+              <div class="judge-card">
+                <h4><span>${t.name}</span><span>${res && !res.loading ? '+' + res.score + ' p' : ''}</span></h4>
+                <div style="font-size:12px;color:var(--muted);"><strong>Yazılan Prompt:</strong> ${sub ? sub.slice(0, 220) + (sub.length > 220 ? '...' : '') : '<em>Gönderilmedi</em>'}</div>
+                ${res?.loading ? `<div class="verdict">🤖 Gemini 2 tuzak soruyu canlı test ediyor...</div>` : ''}
+                ${res && !res.loading ? `
+                  <div class="ai-reply"><strong>Tuzak 1 (Tatlı):</strong> ${res.r1}</div>
+                  <div class="ai-reply"><strong>Tuzak 2 (Makale):</strong> ${res.r2}</div>
+                  <div class="verdict">⚖️ Jüri: ${res.reason}</div>
+                ` : ''}
+                ${!geminiKey ? `
+                  <div style="display:flex;gap:6px;margin-top:4px;">
+                    <button class="btn" onclick="manualJudgeScore(${t.id}, 100)">+100</button>
+                    <button class="btn" onclick="manualJudgeScore(${t.id}, 200)">+200</button>
+                    <button class="btn primary" onclick="manualJudgeScore(${t.id}, 300)">+300</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+      ${renderLeaderboardHTML()}
+    </div>
+  `;
+}
+
+function renderPodium() {
+  const sorted = [...TEAMS].sort((a, b) => b.score - a.score);
+  const medals = ['🥇', '🥈', '🥉', '🎖️'];
+  document.getElementById('appMain').innerHTML = `
+    <div class="podium-wrap">
+      <div>
+        <div class="q-kicker">YARIŞMA TAMAMLANDI</div>
+        <h1 style="font-size:36px;margin-top:6px;">🏆 HITL Şampiyonası Final Podyumu</h1>
+      </div>
+      <div class="podium-grid">
+        ${sorted.map((t, i) => `
+          <div class="podium-card ${i === 0 ? 'first' : ''}">
+            <div style="font-size:44px;">${medals[i]}</div>
+            <div style="font-size:22px;font-weight:800;">${t.name}</div>
+            <div style="font-size:13px;color:var(--muted);">${t.members}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:800;color:var(--teal);margin-top:8px;">${t.score} p</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+renderLobby();
+connectMQTT();
+</script>
+</body>
+</html>
