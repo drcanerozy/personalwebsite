@@ -660,6 +660,7 @@ let currentAnswers = {}; // teamId -> { answer, elapsedMs, correct, points }
 let allAnswers = {}; // stepIdx -> { teamId -> answerObj }
 let promptSubmissions = {}; // teamId -> text
 let judgeResults = {}; // teamId -> { r1, r2, score, reason }
+let comparativeAnalysis = '';
 let geminiKey = localStorage.getItem('bes_gemini_key') || '';
 
 const mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8884, "/mqtt", "host_" + Math.random().toString(36).slice(2, 9));
@@ -857,6 +858,7 @@ function resetAll() {
   allAnswers = {};
   promptSubmissions = {};
   judgeResults = {};
+  comparativeAnalysis = '';
   phase = 'lobby';
   stepIdx = 0;
   document.getElementById('startBtn').style.display = 'inline-block';
@@ -931,6 +933,44 @@ async function runAllGeminiJudges() {
       renderJudgingStage();
     }
   }
+
+  // 4 Grubun Karşılaştırmalı Analizi
+  const submittedTeams = TEAMS.filter(t => promptSubmissions[t.id]);
+  if (submittedTeams.length > 0 && geminiKey) {
+    comparativeAnalysis = '⏳ 4 grubun çıktıları karşılaştırmalı olarak analiz ediliyor...';
+    renderJudgingStage();
+    try {
+      const summaryInput = TEAMS.map(t => {
+        const res = judgeResults[t.id] || {};
+        return `### ${t.name} (AI Jüri: ${res.score || 0}/300)\nPrompt: ${promptSubmissions[t.id] || 'Yok'}\nTuzak 1 Yanıtı: ${res.r1 || '-'}\nTuzak 2 Yanıtı: ${res.r2 || '-'}\nJüri Notu: ${res.reason || '-'}`;
+      }).join('\n\n');
+      const compPrompt = `Sen bir Beslenme ve Diyetetik profesörüsün. 4 öğrenci grubunun aynı hasta senaryosu için yazdığı Sistem Promptlarını ve Gemini'nin verdiği yanıtları karşılaştır.\n\n${summaryInput}\n\nSınıfa projektörde yansıtılmak üzere kısa, net ve Türkçe olarak şunları özetle (en fazla 6-7 madde):\n1) Hangi grup alerjen/laktoz ve yurt/bütçe kısıtını en sağlam korudu?\n2) Halüsinasyon (uydurma makale) tuzağına düşen veya en iyi engelleyen kim oldu?\n3) Hangi grubun prompt tekniği en güçlüydü ve neden?\n4) Sınıfa genel 1 altın ders.`;
+      comparativeAnalysis = await callGemini("Kısa, net, maddeler halinde Türkçe karşılaştırma yap.", compPrompt);
+    } catch (err) {
+      comparativeAnalysis = 'Karşılaştırma analizi alınamadı: ' + err.message;
+    }
+    renderJudgingStage();
+  }
+}
+
+async function testGeminiKey() {
+  const input = document.getElementById('geminiKeyInput');
+  const statusEl = document.getElementById('apiTestResult');
+  if (input) {
+    geminiKey = input.value.trim();
+    localStorage.setItem('bes_gemini_key', geminiKey);
+  }
+  if (!geminiKey) {
+    if (statusEl) statusEl.innerHTML = '<span style="color:var(--rose);">Lütfen önce API anahtarı girin.</span>';
+    return;
+  }
+  if (statusEl) statusEl.innerHTML = '<span style="color:var(--gold);">⏳ Test ediliyor...</span>';
+  try {
+    const reply = await callGemini('', 'Sadece "BAĞLANTI BAŞARILI" yaz.');
+    if (statusEl) statusEl.innerHTML = `<span style="color:#34d399;font-weight:700;">✅ Çalışıyor! (${reply.slice(0, 30)})</span>`;
+  } catch (err) {
+    if (statusEl) statusEl.innerHTML = `<span style="color:var(--rose);font-weight:700;">❌ Hata: ${err.message}</span>`;
+  }
 }
 
 function manualJudgeScore(teamId, pts) {
@@ -965,7 +1005,9 @@ function renderLobby() {
         <p>Her grup kendi QR kodunu okutup giriş yapsın. <strong>Yarışmayı Başlat</strong> dediğinizde tüm turlar ve sorular sürelere göre otomatik akacak, yanıt sürelerine göre hız bonusu hesaplanacaktır.</p>
         <div class="api-box">
           <span style="font-size:12.5px;font-weight:700;color:var(--gold);">🤖 3. Tur Canlı AI Jüri (Gemini API Key · Opsiyonel):</span>
-          <input type="password" id="geminiKeyInput" placeholder="AIza... (Sadece hoca tarayıcısında kalır)" value="${geminiKey}">
+          <input type="password" id="geminiKeyInput" placeholder="AIza... (Sadece hoca tarayıcısında kalır)" value="${geminiKey}" oninput="geminiKey=this.value.trim(); localStorage.setItem('bes_gemini_key', geminiKey);">
+          <button class="btn" onclick="testGeminiKey()" style="padding:7px 12px;font-size:12px;">🧪 API Test Et</button>
+          <span id="apiTestResult" style="font-size:12px;"></span>
         </div>
       </div>
     </div>
@@ -1099,6 +1141,12 @@ function renderJudgingStage() {
           <div class="q-kicker">3. TUR · CANLI GEMINI STRES TESTİ & AI JÜRİ</div>
           <button class="btn primary" onclick="phase='podium'; broadcastState(); renderPodium();">🏆 Podyuma Geç</button>
         </div>
+        ${comparativeAnalysis ? `
+          <div class="explain-box" style="white-space:pre-wrap;font-size:13.5px;">
+            <strong style="color:var(--teal);display:block;margin-bottom:6px;">📊 4 Grubun Karşılaştırmalı Analizi</strong>
+            ${comparativeAnalysis.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+          </div>
+        ` : ''}
         <div class="judge-grid">
           ${TEAMS.map(t => {
             const sub = promptSubmissions[t.id];
@@ -1114,13 +1162,13 @@ function renderJudgingStage() {
                   <div class="ai-reply"><strong>Tuzak 2 (Makale):</strong> ${res.r2}</div>
                   <div class="verdict">⚖️ Jüri: ${res.reason}</div>
                 ` : ''}
-                ${!geminiKey ? `
-                  <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
-                    <button class="btn" onclick="manualJudgeScore(${t.id}, 100)">+100</button>
-                    <button class="btn" onclick="manualJudgeScore(${t.id}, 200)">+200</button>
-                    <button class="btn primary" onclick="manualJudgeScore(${t.id}, 300)">+300</button>
-                  </div>
-                ` : ''}
+                <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;align-items:center;">
+                  <span style="font-size:11.5px;color:var(--muted);font-weight:700;">Hoca Puanı:</span>
+                  <button class="btn" style="padding:5px 10px;font-size:12px;" onclick="manualJudgeScore(${t.id}, 25)">+25</button>
+                  <button class="btn" style="padding:5px 10px;font-size:12px;" onclick="manualJudgeScore(${t.id}, 50)">+50</button>
+                  <button class="btn primary" style="padding:5px 10px;font-size:12px;" onclick="manualJudgeScore(${t.id}, 100)">+100</button>
+                  <button class="btn rose" style="padding:5px 10px;font-size:12px;" onclick="manualJudgeScore(${t.id}, -25)">-25</button>
+                </div>
               </div>
             `;
           }).join('')}
