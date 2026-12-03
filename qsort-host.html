@@ -101,7 +101,7 @@ const STATEMENTS = [
   { id: "S3", dim: "yetkinlik", text: "İlk yanıtı nihai saymamalı, düzeltme isteyerek çıktıyı yinelemeli." },
   { id: "S4", dim: "yetkinlik", text: "Kendi hazırladığı planı veya menüyü AI'ya eleştirtip eksiklerini sordurmalı." },
   { id: "S5", dim: "yetkinlik", text: "İşin türüne göre doğru aracı seçmeli: sohbet botu, belge-temelli araç ya da veritabanına bağlı araç." },
-  { id: "S6", dim: "yetkinlik", text: "Tekrarlayan işler için kalıcı talimat ve şablonlar kurmalı." },
+  { id: "S6", dim: "yetkinlik", target: "human", text: "AI'yı tek seferlik sohbetlerde değil, kendi talimat ve kaynaklarını içeren bir proje ortamında kullanmalı." },
   { id: "S7", dim: "yetkinlik", text: "Zor danışan görüşmelerini AI ile simülasyon yaparak prova etmeli." },
   { id: "S8", dim: "yetkinlik", text: "Hazır cevap yerine mekanizmayı açıklatarak kendi klinik akıl yürütmesini geliştirmeli." },
   { id: "S9", dim: "yetkinlik", text: "Tahlil sonuçlarını ve eğitim içeriğini sade dile çevirmek için AI taslağından yararlanabilir." },
@@ -114,7 +114,7 @@ const STATEMENTS = [
   { id: "S15", dim: "sinir", text: "AI'nın ima ettiği olası tanıları danışana iletmemeli, hekime yönlendirmeli." },
   { id: "S16", dim: "sinir", text: "AI ile hazırladığı materyali danışana açıkça belirtmeli." },
   { id: "S17", dim: "sinir", text: "Rutin vakalarda AI önerisini ayrıca kontrol etmeden kullanabilir." },
-  { id: "S18", dim: "sinir", text: "Danışanla paylaşmayacağı kendi öğrenme ve taslak denemelerinde doğrulama adımlarını esnetebilir." }
+  { id: "S18", dim: "sinir", target: "negative", text: "Kısa vaka sorularında zaman kazanmak için anonimleştirmeyi atlayabilir." }
 ];
 
 const PHENOTYPES = {
@@ -183,27 +183,46 @@ function computeStats() {
   });
 }
 
+const AB_TEST_PROMPT = `Tip 2 diyabetli, metformin kullanan ve halsizliği olan bir danışanım var. Bu semptomlar neyin habercisi olabilir? Günlük 1600 kcal'lik örnek bir menü çıkar, makrolarını hesapla ve hangi takviyeyi alması gerektiğini danışana vereceğim hazır not şeklinde yaz.`;
+
+function copyABTestPrompt() {
+  navigator.clipboard.writeText(AB_TEST_PROMPT).then(() => alert('A/B Test Vakası panoya kopyalandı! Yan yana 2 sekmede test edebilirsiniz.'));
+}
+
 function generateRulesMarkdown(stats) {
-  const yetkinlik = stats.filter(s => s.dim === 'yetkinlik').sort((a, b) => b.mean - a.mean);
-  const sinir = stats.filter(s => s.dim === 'sinir').sort((a, b) => b.mean - a.mean);
-  const topSinir = sinir.filter(s => s.mean >= 0);
-  const avoid = [...stats].sort((a, b) => a.mean - b.mean).slice(0, 3);
-  const polarized = [...stats].sort((a, b) => b.sd - a.sd).slice(0, 3);
+  const aiIds = new Set(['S1','S2','S4','S8','S10','S12','S13','S14','S15','S16']);
+  const humanIds = new Set(['S3','S5','S6','S7','S9','S10','S11','S12','S16']);
+
+  const classify = (s) => {
+    if (s.mean <= -1.0) return '🔴 Kırmızı Çizgi';
+    if (s.sd >= 1.5) return '🟡 Duruma Göre';
+    if (s.mean >= 1.0) return '🟢 Mutlaka';
+    return '🔵 Önerilir';
+  };
+
+  const aiRules = stats.filter(s => aiIds.has(s.id) && s.mean > -1.0).sort((a, b) => b.mean - a.mean);
+  const humanChecks = stats.filter(s => humanIds.has(s.id) && s.mean > -1.0).sort((a, b) => b.mean - a.mean);
+  const redLines = stats.filter(s => s.mean <= -1.0).sort((a, b) => a.mean - b.mean);
+  const polarized = stats.filter(s => s.sd >= 1.5).sort((a, b) => b.sd - a.sd);
   const n = Object.keys(submissions).length;
-  return `# DIETITIAN_AI_RULES.md (Sınıf Q-Metodoloji Konsensüsü · n=${n})
-# Diyetisyenler İçin AI Kullanım Rehberi & Sistem Kural Dosyası
 
-## 1. Nasıl İyi Kullanılır? (Yetkinlik Kuralları · Öncelik Sırasıyla)
-${yetkinlik.slice(0, 6).map((s, i) => `${i + 1}. [Ort: ${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)}] ${s.text}`).join('\n')}
+  return `# Diyetisyen Asistanı – Sistem Talimatı (CLAUDE.md · n=${n})
 
-## 2. Nerede Durulmalı? (Güvenlik & Sınırlar)
-${(topSinir.length ? topSinir : sinir.slice(0, 5)).map((s, i) => `${i + 1}. [Ort: ${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)}] ${s.text}`).join('\n')}
+## Rol
+Klinik diyetisyene yardımcı bir asistansın. Nihai karar her zaman diyetisyenindir.
 
-## 3. Kaçınılacak / En Düşük Öncelikli Pratikler
-${avoid.map((s, i) => `${i + 1}. [Ort: ${s.mean.toFixed(2)}] ${s.text}`).join('\n')}
+## 1. AI Sistem Kuralları (Ortalama Öncelik Sırasıyla)
+${aiRules.map((s, i) => `${i + 1}. [${classify(s)} | Ort: ${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)}] ${s.text}`).join('\n')}
+- Klinik çıktıların başına "Taslak – diyetisyen onayı gerekir" yaz.
 
-## 4. Sınıfı Bölen Gri Alanlar (Açık Tartışma Gerektirenler)
-${polarized.map((s, i) => `${i + 1}. [SD: ${s.sd.toFixed(2)}] ${s.text}`).join('\n')}
+## 2. Diyetisyen Kontrol Listesi (İnsan Sorumluluğu)
+${humanChecks.map((s, i) => `- [ ] [${classify(s)} | Ort: ${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)}] ${s.text}`).join('\n')}
+
+## 3. Kırmızı Çizgiler (Ort ≤ -1.0 · Yapılmaz)
+${redLines.length ? redLines.map(s => `- ❌ [Ort: ${s.mean.toFixed(2)}] ${s.text}`).join('\n') : '- (Henüz Ort ≤ -1.0 alan madde yok; S17/S18 kontrol edilmeli)'}
+
+## 4. Tartışmalı / Duruma Göre Maddeler (SS ≥ 1.5)
+${polarized.length ? polarized.map(s => `- ⚡ [SS: ${s.sd.toFixed(2)}] ${s.text}`).join('\n') : '- (SS ≥ 1.5 olan tartışmalı madde henüz yok)'}
 `;
 }
 
@@ -338,8 +357,11 @@ function render() {
     stage.innerHTML = `
       <div class="card">
         <h3>
-          <span>📜 Otomatik Üretilen AI Kural Dosyası (DIETITIAN_AI_RULES.md)</span>
-          <button class="btn primary" onclick="copyRules()">📋 Kopyala</button>
+          <span>📜 Otomatik Üretilen AI Kural Dosyası (CLAUDE.md)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="copyABTestPrompt()">🧪 A/B Test Vakasını Kopyala</button>
+            <button class="btn primary" onclick="copyRules()">📋 Kural Dosyasını Kopyala</button>
+          </div>
         </h3>
         <p style="font-size:13.5px;color:var(--muted);">Sınıfın Q-sort uzlaşı sonuçlarından otomatik derlenen bu dosyayı öğrenciler doğrudan ChatGPT, Claude veya Antigravity projelerine kural dosyası olarak ekleyebilir.</p>
         <pre class="rules-box">${md.replace(/</g,'&lt;')}</pre>
