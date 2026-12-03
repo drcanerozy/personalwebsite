@@ -123,8 +123,12 @@ function setDot(ok) {
 
 let userName = '';
 let selectedId = null;
-let placements = {}; // S1 -> "-3" .. "3"
+let placements = JSON.parse(localStorage.getItem('qsort_placements_' + roomId) || '{}'); // S1 -> "-3" .. "3"
 let submittedResult = null;
+
+function savePlacements() {
+  localStorage.setItem('qsort_placements_' + roomId, JSON.stringify(placements));
+}
 
 function countInCol(c) {
   return Object.values(placements).filter(v => v === c).length;
@@ -135,17 +139,35 @@ function selectStmt(id) {
   render();
 }
 
+function unplaceStmt(e, id) {
+  if (e) e.stopPropagation();
+  delete placements[id];
+  if (selectedId === id) selectedId = null;
+  savePlacements();
+  render();
+}
+
+function clearAllPlacements() {
+  if (!confirm('Tüm seçimler temizlensin mi?')) return;
+  placements = {};
+  selectedId = null;
+  savePlacements();
+  render();
+}
+
 function assignCol(col) {
   if (!selectedId) return;
   if (placements[selectedId] === col) {
     delete placements[selectedId];
     selectedId = null;
+    savePlacements();
     render();
     return;
   }
   if (countInCol(col) >= QUOTAS[col]) return;
   placements[selectedId] = col;
   selectedId = null;
+  savePlacements();
   render();
 }
 
@@ -223,10 +245,14 @@ function render() {
 
   app.innerHTML = `
     <div class="card">
-      <h2 style="font-size:18px;">Diyetisyenler İçin AI İlkeleri · Q-Sort (${placedCount}/18)</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="font-size:18px;">Diyetisyenler İçin AI İlkeleri · Q-Sort (${placedCount}/18)</h2>
+        ${placedCount > 0 ? `<button onclick="clearAllPlacements()" style="background:var(--surface-2);border:1px solid var(--border);color:var(--rose);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">↺ Temizle</button>` : ''}
+      </div>
       <p style="font-size:13px;color:var(--muted);line-height:1.5;">
         1) Aşağıdan bir maddeye dokunun.<br>
-        2) Üstteki <strong>-3 (En Önemsiz / Katılmıyorum)</strong> ile <strong>+3 (En Kritik / Katılıyorum)</strong> arasındaki boş bir kutuya dokunun.
+        2) Üstteki <strong>-3</strong> ile <strong>+3</strong> arasındaki boş bir kutuya dokunun.<br>
+        3) Geri almak için maddenin sağındaki <strong>✕</strong> etiketine dokunun.
       </p>
       <input id="nameInput" placeholder="Adınız veya Rumuzunuz (isteğe bağlı)" value="${userName}" oninput="userName=this.value">
     </div>
@@ -250,7 +276,7 @@ function render() {
         return `
           <div class="stmt ${selectedId === s.id ? 'selected' : ''} ${col ? 'placed' : ''}" onclick="selectStmt('${s.id}')">
             <div><strong>${s.id}.</strong> ${s.text}</div>
-            <span class="score-tag ${tagCls}">${col ? (Number(col) > 0 ? '+' + col : col) : 'Seç'}</span>
+            <span class="score-tag ${tagCls}" ${col ? `onclick="unplaceStmt(event, '${s.id}')"` : ''}>${col ? (Number(col) > 0 ? '+' + col : col) + ' ✕' : 'Seç'}</span>
           </div>
         `;
       }).join('')}
