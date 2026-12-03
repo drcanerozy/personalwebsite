@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Q-Sort · Diyetisyenler İçin AI İlkeleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+<style>
+  :root {
+    --bg: #070b14; --surface: #0f172a; --surface-2: #162238; --border: #23334f;
+    --text: #f8fafc; --muted: #94a3b8; --teal: #14b8a6; --teal-soft: rgba(20,184,166,0.16);
+    --gold: #f59e0b; --rose: #f43f5e; --green: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; }
+  .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; font-size: 13px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); display: inline-block; margin-right: 6px; }
+  .dot.ok { background: var(--green); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  input, textarea {
+    width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--teal); }
+  .btn {
+    width: 100%; border: none; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 15px;
+    background: var(--teal); color: #042f2e; cursor: pointer;
+  }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .cols-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; position: sticky; top: 8px; z-index: 20; background: var(--bg); padding: 6px 0; }
+  .col-btn {
+    background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 8px 2px; text-align: center; cursor: pointer; color: var(--text); font-family: 'JetBrains Mono', monospace;
+  }
+  .col-btn.full { opacity: 0.45; }
+  .col-btn.target { border-color: var(--teal); background: var(--teal-soft); }
+  .col-btn strong { display: block; font-size: 14px; }
+  .col-btn small { font-size: 10px; color: var(--muted); }
+  .stmt {
+    background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px; font-size: 13.5px; line-height: 1.45; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start;
+  }
+  .stmt.selected { border-color: var(--gold); background: rgba(245, 158, 11, 0.14); }
+  .stmt.placed { border-color: var(--teal); }
+  .score-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; padding: 3px 8px;
+    border-radius: 8px; background: var(--bg); color: var(--muted); flex-shrink: 0;
+  }
+  .score-tag.pos { color: #34d399; }
+  .score-tag.neg { color: #fda4af; }
+  .pyramid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
+  .pyr-col { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+  .pyr-head { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; }
+  .pyr-cell {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 2px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  }
+  .axis-row { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+  .bar-bg { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><span class="dot" id="dot"></span><strong id="statusTxt">Bağlanıyor...</strong></div>
+    <span style="font-family:'JetBrains Mono',monospace;color:var(--teal);font-weight:700;" id="roomLabel">ODA: ----</span>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const STATEMENTS = [
+  { id: "S1", dim: "control", text: "Yapay zeka destekli bir beslenme planında hata çıkarsa, hatayı AI yapmış olsa bile etik ve hukuki sorumluluk tamamen diyetisyene aittir." },
+  { id: "S2", dim: "control", text: "Yeni mezun diyetisyenler yapay zeka kullanmadan önce en az 1 yıl tüm değişim ve kalori hesaplarını tamamen elle yapmalıdır." },
+  { id: "S3", dim: "control", text: "Yapay zekanın önerdiği bir beslenme stratejisinin arkasındaki klinik gerekçeyi anlayamıyorsam, o öneriyi danışana asla uygulamamalıyım." },
+  { id: "S4", dim: "control", text: "Yapay zeka yalnızca besin ve öğün önerisi sunmalı; takviye (suplement) ve ilaç-besin etkileşimi konularında kesinlikle yorum yapmamalıdır." },
+  { id: "S5", dim: "human", text: "Danışanın motivasyonunu artıran takip mesajlarını ve empatik geri bildirimleri yapay zekaya yazdırmak mesleki samimiyeti zedeler." },
+  { id: "S6", dim: "human", text: "Diyetisyen son kontrolü yapıp onayladığı sürece, hazırlanan menü veya eğitim materyalinde yapay zeka kullanıldığını danışana söylemeye gerek yoktur." },
+  { id: "S7", dim: "human", text: "Maddi imkanı olmayan bireylerin ücretsiz bir yapay zeka beslenme asistanına erişmesi, hiç diyetisyen desteği alamamalarından daha iyidir." },
+  { id: "S8", dim: "human", text: "Danışanın karmaşık kan tahlili sonuçlarını sade Türkçeyle anlaşılır bir özete çevirmek için yapay zekadan yararlanmak hasta uyumunu artırır." },
+  { id: "S9", dim: "data", text: "Danışanın kimlik bilgileri tamamen silinse bile, beslenme günlüğü ve sağlık verileri hiçbir koşulda bulut tabanlı yapay zeka sistemlerine yüklenmemelidir." },
+  { id: "S10", dim: "data", text: "Mikrobiyom, genetik ve sürekli glukoz verilerini birleştiren yapay zeka modelleri, klasik besin değişim listelerinden daha isabetli kişiselleştirme sağlar." },
+  { id: "S11", dim: "data", text: "Kültürel yemek alışkanlıkları ve yerel mutfak reçeteleri konusunda yapay zeka çıktıları diyetisyenin süzgecinden geçmeden güvenilir kabul edilemez." },
+  { id: "S12", dim: "data", text: "Bir besinin veya tarifin fotoğrafından yapay zeka ile kalori ve makro tahmini yapmak, danışanın porsiyon tahmini yapmasından daha pratik ve sürdürülebilirdir." },
+  { id: "S13", dim: "workflow", text: "Rutin 24 saatlik besin tüketim kaydı alma ve ön değerlendirme sürecini yapay zeka sohbet botlarına devretmek diyetisyene klinik düşünme için zaman kazandırır." },
+  { id: "S14", dim: "workflow", text: "Yapay zekanın ürettiği görsel kartlar, infografikler ve sesli özetler, klasik yazılı diyet listelerinden daha yüksek danışan uyumu sağlar." },
+  { id: "S15", dim: "workflow", text: "Matematiksel kalori, makro ve değişim hesaplamaları kesinlikle yapay zekanın dil tahminine bırakılmamalı, sabit formüllü yazılımlarla yapılmalıdır." },
+  { id: "S16", dim: "workflow", text: "Güncel bilimsel makaleleri tarayıp özetlemede yapay zeka kullanmayan bir diyetisyen, mesleki güncelliğini korumakta zorlanır." },
+  { id: "S17", dim: "workflow", text: "Yapay zeka araçlarına tam hakimiyet ve istem (prompt) mühendisliği, gelecekte diyetisyenlik müfredatında en az klinik beslenme kadar temel bir ders olmalıdır." }
+];
+
+const QUOTAS = { "-3": 1, "-2": 2, "-1": 3, "0": 5, "1": 3, "2": 2, "3": 1 };
+const COLS = ["-3", "-2", "-1", "0", "1", "2", "3"];
+const PHENOTYPES = {
+  guardian: { title: "🛡️ Klinik Muhafız", desc: "Klinik kontrol, veri mahremiyeti ve mesleki sorumlulukta tavizsizsiniz. Yapay zekayı sıkı kurallarla sınırlandırmayı savunuyorsunuz." },
+  pioneer: { title: "⚡ Dijital Öncü", desc: "Kişiselleştirme, iş akışı hızı ve müfredat dönüşümünü sahipleniyorsunuz. Rutin süreçleri yapay zekaya devretmeye açıksınız." },
+  bridge: { title: "🤝 Empatik Köprücü", desc: "Teknolojiyi hasta erişimi ve anlaşılır iletişim için kullanmayı destekliyor, ancak insani empati ve samimiyeti devretmiyorsunuz." },
+  auditor: { title: "⚖️ Pragmatik Denetçi", desc: "Doğrulanabilir alanlarda yapay zeka hızından yararlanıyor, matematiksel hesap ve kültürel uyum gibi riskli alanlarda sabit kural arıyorsunuz." }
+};
+
+const roomId = (new URLSearchParams(location.search).get('room') || 'TEST1').toUpperCase();
+document.getElementById('roomLabel').textContent = 'ODA: ' + roomId;
+
+let mqttOk = false;
+const client = new Paho.MQTT.Client("broker.hivemq.com", 8884, "/mqtt", "qp_" + Math.random().toString(36).slice(2, 9));
+client.onConnectionLost = () => { setDot(false); setTimeout(connect, 2500); };
+function connect() {
+  client.connect({
+    useSSL: true, timeout: 10, keepAliveInterval: 30, cleanSession: true,
+    onSuccess: () => setDot(true),
+    onFailure: () => { setDot(false); setTimeout(connect, 3000); }
+  });
+}
+function setDot(ok) {
+  mqttOk = ok;
+  document.getElementById('dot').className = 'dot' + (ok ? ' ok' : '');
+  document.getElementById('statusTxt').textContent = ok ? 'Canlı Bağlı' : 'Yeniden bağlanıyor...';
+}
+
+let userName = '';
+let selectedId = null;
+let placements = {}; // S1 -> "-3" .. "3"
+let submittedResult = null;
+
+function countInCol(c) {
+  return Object.values(placements).filter(v => v === c).length;
+}
+
+function selectStmt(id) {
+  selectedId = selectedId === id ? null : id;
+  render();
+}
+
+function assignCol(col) {
+  if (!selectedId) return;
+  if (placements[selectedId] === col) {
+    delete placements[selectedId];
+    selectedId = null;
+    render();
+    return;
+  }
+  if (countInCol(col) >= QUOTAS[col]) return;
+  placements[selectedId] = col;
+  selectedId = null;
+  render();
+}
+
+function submitSort() {
+  const nameInput = document.getElementById('nameInput')?.value.trim();
+  userName = nameInput || ('Öğrenci-' + Math.floor(100 + Math.random() * 899));
+  const plusReason = (document.getElementById('plusReason')?.value || '').trim();
+  const minusReason = (document.getElementById('minusReason')?.value || '').trim();
+
+  const sort = {};
+  STATEMENTS.forEach(s => sort[s.id] = Number(placements[s.id] || 0));
+  const sum = (ids) => ids.reduce((a, k) => a + (sort[k] || 0), 0);
+  const axes = {
+    control: sum(['S1','S2','S3','S4']),
+    human: sum(['S5','S7','S8']) - sort.S6,
+    data: sum(['S9','S11']) - sort.S10,
+    workflow: sum(['S13','S14','S16','S17'])
+  };
+  const phenotype = axes.control >= 4 ? 'guardian' : axes.workflow >= 4 ? 'pioneer' : axes.human >= 3 ? 'bridge' : 'auditor';
+
+  submittedResult = {
+    id: 'p_' + Math.random().toString(36).slice(2, 10),
+    name: userName, sort, plusReason, minusReason, phenotype, axes, ts: Date.now()
+  };
+
+  if (mqttOk) {
+    const msg = new Paho.MQTT.Message(JSON.stringify(submittedResult));
+    msg.destinationName = `bes200/qsort/${roomId}/submit`;
+    client.send(msg);
+  }
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+
+  if (submittedResult) {
+    const ph = PHENOTYPES[submittedResult.phenotype];
+    const normPct = (v) => Math.max(8, Math.min(100, Math.round(((v + 8) / 16) * 100)));
+    app.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;color:var(--teal);font-weight:800;">PROFİL FENOTİPİNİZ</div>
+        <h2 style="font-size:26px;">${ph.title}</h2>
+        <p style="font-size:14px;color:var(--muted);line-height:1.55;">${ph.desc}</p>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">4 Eksenli Yaklaşım Profiliniz</strong>
+        <div class="axis-row"><span>Klinik Kontrol & Sorumluluk</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.control)}%"></div></div></div>
+        <div class="axis-row"><span>İnsani Etik & Erişim</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.human)}%"></div></div></div>
+        <div class="axis-row"><span>Veri Mahremiyeti & Yerel Kontrol</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.data)}%"></div></div></div>
+        <div class="axis-row"><span>İş Akışı & Dijital Dönüşüm</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.workflow)}%"></div></div></div>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">Kendi Q-Piramidiniz</strong>
+        <div class="pyramid">
+          ${COLS.map(c => {
+            const ids = STATEMENTS.filter(s => placements[s.id] === c).map(s => s.id);
+            return `
+              <div class="pyr-col">
+                <div class="pyr-head" style="color:${Number(c)>0?'#34d399':Number(c)<0?'#fda4af':'var(--muted)'}">${Number(c)>0?'+'+c:c}</div>
+                ${ids.map(id => `<div class="pyr-cell">${id}</div>`).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const placedCount = Object.keys(placements).length;
+  const allPlaced = placedCount === STATEMENTS.length;
+  const plus3Id = Object.entries(placements).find(([,v]) => v === "3")?.[0];
+  const minus3Id = Object.entries(placements).find(([,v]) => v === "-3")?.[0];
+
+  app.innerHTML = `
+    <div class="card">
+      <h2 style="font-size:18px;">Diyetisyenler İçin AI İlkeleri · Q-Sort (${placedCount}/17)</h2>
+      <p style="font-size:13px;color:var(--muted);line-height:1.5;">
+        1) Aşağıdan bir maddeye dokunun.<br>
+        2) Üstteki <strong>-3 (En Önemsiz / Katılmıyorum)</strong> ile <strong>+3 (En Kritik / Katılıyorum)</strong> arasındaki boş bir kutuya dokunun.
+      </p>
+      <input id="nameInput" placeholder="Adınız veya Rumuzunuz (isteğe bağlı)" value="${userName}" oninput="userName=this.value">
+    </div>
+
+    <div class="cols-bar">
+      ${COLS.map(c => {
+        const used = countInCol(c), max = QUOTAS[c], full = used >= max;
+        return `
+          <button class="col-btn ${full ? 'full' : ''} ${selectedId && !full ? 'target' : ''}" onclick="assignCol('${c}')">
+            <strong>${Number(c) > 0 ? '+' + c : c}</strong>
+            <small>${used}/${max}</small>
+          </button>
+        `;
+      }).join('')}
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${STATEMENTS.map(s => {
+        const col = placements[s.id];
+        const tagCls = col ? (Number(col) > 0 ? 'pos' : Number(col) < 0 ? 'neg' : '') : '';
+        return `
+          <div class="stmt ${selectedId === s.id ? 'selected' : ''} ${col ? 'placed' : ''}" onclick="selectStmt('${s.id}')">
+            <div><strong>${s.id}.</strong> ${s.text}</div>
+            <span class="score-tag ${tagCls}">${col ? (Number(col) > 0 ? '+' + col : col) : 'Seç'}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    ${allPlaced ? `
+      <div class="card">
+        <strong style="font-size:14px;">Son Adım: Kısa Gerekçeleriniz</strong>
+        <textarea id="plusReason" rows="2" placeholder="+3 seçtiğiniz (${plus3Id}) neden sizin için en kritik ilke?"></textarea>
+        <textarea id="minusReason" rows="2" placeholder="-3 seçtiğiniz (${minus3Id}) neden en önemsiz / katılmadığınız madde?"></textarea>
+        <button class="btn" onclick="submitSort()">🚀 Piramidi Gönder & Fenotipimi Gör</button>
+      </div>
+    ` : `<button class="btn" disabled>Devam etmek için tüm 17 maddeyi yerleştirin (${placedCount}/17)</button>`}
+  `;
+}
+
+render();
+connect();
+</script>
+</body>
+</html>

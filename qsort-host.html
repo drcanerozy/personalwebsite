@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diyetisyenler İçin AI · Q-Metodoloji Paneli</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg: #070b14; --surface: #0f172a; --surface-2: #162238; --border: #23334f;
+    --text: #f8fafc; --muted: #94a3b8; --teal: #14b8a6; --teal-soft: rgba(20,184,166,0.14);
+    --gold: #f59e0b; --rose: #f43f5e; --green: #10b981; --indigo: #818cf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; padding: 14px 24px;
+    background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+  }
+  .brand { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  .badge { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--teal-soft); color: var(--teal); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(20,184,166,0.35); }
+  .mqtt-pill { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rose); }
+  .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .btn.active, .btn.primary { background: var(--teal); color: #042f2e; border-color: var(--teal); font-weight: 700; }
+  .main { max-width: 1320px; margin: 0 auto; padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+  .hero {
+    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+  }
+  @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
+  .qr-box { background: #fff; padding: 10px; border-radius: 12px; width: fit-content; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .card h3 { font-size: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .item-row { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
+  .stat-pill { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--bg); color: var(--teal); font-weight: 700; }
+  .stat-pill.warn { color: var(--gold); }
+  .stat-pill.neg { color: #fda4af; }
+  .pheno-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .pheno-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .bar-bg { height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+  pre.rules-box {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #e2e8f0;
+    white-space: pre-wrap; max-height: 460px; overflow-y: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span>🧬 Q-Metodoloji · Diyetisyenler İçin AI İlkeleri</span>
+    <span class="badge" id="roomBadge">ODA: ----</span>
+    <span class="badge" id="countBadge">0 Katılımcı</span>
+  </div>
+  <div class="mqtt-pill"><span class="dot" id="mqttDot"></span><span id="mqttStatus">Bağlanıyor...</span></div>
+  <div class="tabs">
+    <button class="btn active" id="tab-consensus" onclick="setTab('consensus')">📊 Uzlaşı & Ayrışma</button>
+    <button class="btn" id="tab-profiles" onclick="setTab('profiles')">🧬 Profiller & Fenotipler</button>
+    <button class="btn" id="tab-rules" onclick="setTab('rules')">📜 Kural Dosyası & Veri</button>
+    <button class="btn" onclick="addDemoData()">🧪 Örnek Veri Testi</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="hero">
+    <div>
+      <h1 style="font-size:22px;margin-bottom:8px;">Öğrenci Q-Sort Katılım Ekranı</h1>
+      <p style="color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:12px;">
+        Öğrenciler QR kodu okutup <strong>17 maddeyi</strong> kendi önceliklerine göre <strong>-3 ile +3</strong> arasındaki piramide yerleştirir.
+        Gönderim sonrası her öğrenci kendi <strong>Q-Piramidini</strong> ve <strong>Profil Fenotipini</strong> görür; bu ekranda ise sınıfın uzlaşı ve kutuplaşma haritası canlı oluşur.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn primary" onclick="copyStudentLink()">📋 Öğrenci Linkini Kopyala</button>
+        <button class="btn" onclick="downloadCSV()">📥 Q-Matrisini CSV İndir</button>
+      </div>
+    </div>
+    <div class="qr-box" id="qrWrap"></div>
+  </section>
+
+  <div id="stage"></div>
+</main>
+
+<script>
+const STATEMENTS = [
+  { id: "S1", dim: "control", text: "Yapay zeka destekli bir beslenme planında hata çıkarsa, hatayı AI yapmış olsa bile etik ve hukuki sorumluluk tamamen diyetisyene aittir." },
+  { id: "S2", dim: "control", text: "Yeni mezun diyetisyenler yapay zeka kullanmadan önce en az 1 yıl tüm değişim ve kalori hesaplarını tamamen elle yapmalıdır." },
+  { id: "S3", dim: "control", text: "Yapay zekanın önerdiği bir beslenme stratejisinin arkasındaki klinik gerekçeyi anlayamıyorsam, o öneriyi danışana asla uygulamamalıyım." },
+  { id: "S4", dim: "control", text: "Yapay zeka yalnızca besin ve öğün önerisi sunmalı; takviye (suplement) ve ilaç-besin etkileşimi konularında kesinlikle yorum yapmamalıdır." },
+  { id: "S5", dim: "human", text: "Danışanın motivasyonunu artıran takip mesajlarını ve empatik geri bildirimleri yapay zekaya yazdırmak mesleki samimiyeti zedeler." },
+  { id: "S6", dim: "human", text: "Diyetisyen son kontrolü yapıp onayladığı sürece, hazırlanan menü veya eğitim materyalinde yapay zeka kullanıldığını danışana söylemeye gerek yoktur." },
+  { id: "S7", dim: "human", text: "Maddi imkanı olmayan bireylerin ücretsiz bir yapay zeka beslenme asistanına erişmesi, hiç diyetisyen desteği alamamalarından daha iyidir." },
+  { id: "S8", dim: "human", text: "Danışanın karmaşık kan tahlili sonuçlarını sade Türkçeyle anlaşılır bir özete çevirmek için yapay zekadan yararlanmak hasta uyumunu artırır." },
+  { id: "S9", dim: "data", text: "Danışanın kimlik bilgileri tamamen silinse bile, beslenme günlüğü ve sağlık verileri hiçbir koşulda bulut tabanlı yapay zeka sistemlerine yüklenmemelidir." },
+  { id: "S10", dim: "data", text: "Mikrobiyom, genetik ve sürekli glukoz verilerini birleştiren yapay zeka modelleri, klasik besin değişim listelerinden daha isabetli kişiselleştirme sağlar." },
+  { id: "S11", dim: "data", text: "Kültürel yemek alışkanlıkları ve yerel mutfak reçeteleri konusunda yapay zeka çıktıları diyetisyenin süzgecinden geçmeden güvenilir kabul edilemez." },
+  { id: "S12", dim: "data", text: "Bir besinin veya tarifin fotoğrafından yapay zeka ile kalori ve makro tahmini yapmak, danışanın porsiyon tahmini yapmasından daha pratik ve sürdürülebilirdir." },
+  { id: "S13", dim: "workflow", text: "Rutin 24 saatlik besin tüketim kaydı alma ve ön değerlendirme sürecini yapay zeka sohbet botlarına devretmek diyetisyene klinik düşünme için zaman kazandırır." },
+  { id: "S14", dim: "workflow", text: "Yapay zekanın ürettiği görsel kartlar, infografikler ve sesli özetler, klasik yazılı diyet listelerinden daha yüksek danışan uyumu sağlar." },
+  { id: "S15", dim: "workflow", text: "Matematiksel kalori, makro ve değişim hesaplamaları kesinlikle yapay zekanın dil tahminine bırakılmamalı, sabit formüllü yazılımlarla yapılmalıdır." },
+  { id: "S16", dim: "workflow", text: "Güncel bilimsel makaleleri tarayıp özetlemede yapay zeka kullanmayan bir diyetisyen, mesleki güncelliğini korumakta zorlanır." },
+  { id: "S17", dim: "workflow", text: "Yapay zeka araçlarına tam hakimiyet ve istem (prompt) mühendisliği, gelecekte diyetisyenlik müfredatında en az klinik beslenme kadar temel bir ders olmalıdır." }
+];
+
+const PHENOTYPES = {
+  guardian: { title: "🛡️ Klinik Muhafız", desc: "Klinik kontrol, veri mahremiyeti ve mesleki sorumlulukta tavizsiz. AI'yı sıkı kurallarla sınırlandırır." },
+  pioneer: { title: "⚡ Dijital Öncü", desc: "Kişiselleştirme, iş akışı hızı ve müfredat dönüşümünü sahiplenir. Rutin işleri AI'ya devretmeye açıktır." },
+  bridge: { title: "🤝 Empatik Köprücü", desc: "Teknolojiyi hasta erişimi ve anlaşılır iletişim için kullanır; ancak insani empati ve samimiyeti devretmez." },
+  auditor: { title: "⚖️ Pragmatik Denetçi", desc: "Doğrulanabilir alanlarda AI hızından yararlanır; hesaplama ve kültürel uyum gibi riskli alanlarda sabit kural ister." }
+};
+
+const urlParams = new URLSearchParams(location.search);
+const roomId = (urlParams.get('room') || ('QS' + Math.floor(10 + Math.random() * 89))).toUpperCase();
+document.getElementById('roomBadge').textContent = 'ODA: ' + roomId;
+
+let submissions = {}; // participantId -> { name, sort: {S1: val...}, plusReason, minusReason, phenotype, axes, ts }
+let activeTab = 'consensus';
+
+function getStudentUrl() {
+  const base = location.origin === 'null' ? 'https://canerozy.com' : location.origin + location.pathname.replace(/qsort-host\.html.*$/, '');
+  return (base.endsWith('/') ? base : base + '/') + `qsort.html?room=${roomId}`;
+}
+
+function copyStudentLink() {
+  navigator.clipboard.writeText(getStudentUrl()).then(() => alert('Öğrenci Q-Sort linki kopyalandı!'));
+}
+
+new QRCode(document.getElementById('qrWrap'), { text: getStudentUrl(), width: 132, height: 132, colorDark: "#0f172a", colorLight: "#ffffff" });
+
+const mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8884, "/mqtt", "qhost_" + Math.random().toString(36).slice(2, 9));
+function connectMQTT() {
+  mqttClient.onConnectionLost = () => { setMqtt(false); setTimeout(connectMQTT, 2500); };
+  mqttClient.onMessageArrived = (msg) => {
+    try {
+      const data = JSON.parse(msg.payloadString);
+      if (data && data.id && data.sort) {
+        submissions[data.id] = data;
+        render();
+      }
+    } catch {}
+  };
+  mqttClient.connect({
+    useSSL: true, timeout: 10, keepAliveInterval: 30, cleanSession: true,
+    onSuccess: () => { setMqtt(true); mqttClient.subscribe(`bes200/qsort/${roomId}/submit`); },
+    onFailure: () => { setMqtt(false); setTimeout(connectMQTT, 3000); }
+  });
+}
+function setMqtt(ok) {
+  document.getElementById('mqttDot').className = 'dot' + (ok ? ' ok' : '');
+  document.getElementById('mqttStatus').textContent = ok ? 'Canlı Bağlı · ' + roomId : 'Yeniden bağlanıyor...';
+}
+
+function setTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tabs .btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  render();
+}
+
+function computeStats() {
+  const list = Object.values(submissions);
+  const n = list.length;
+  return STATEMENTS.map(st => {
+    const vals = list.map(s => Number(s.sort[st.id] ?? 0));
+    const mean = n ? vals.reduce((a, b) => a + b, 0) / n : 0;
+    const sd = n > 1 ? Math.sqrt(vals.reduce((a, v) => a + (v - mean) ** 2, 0) / n) : 0;
+    return { ...st, mean, sd, min: n ? Math.min(...vals) : 0, max: n ? Math.max(...vals) : 0, n };
+  });
+}
+
+function generateRulesMarkdown(stats) {
+  const topPlus = [...stats].sort((a, b) => b.mean - a.mean).slice(0, 5);
+  const topMinus = [...stats].sort((a, b) => a.mean - b.mean).slice(0, 4);
+  const polarized = [...stats].sort((a, b) => b.sd - a.sd).slice(0, 3);
+  const n = Object.keys(submissions).length;
+  return `# DIETITIAN_AI_RULES.md (Sınıf Q-Metodoloji Konsensüsü · n=${n})
+# Bu kural dosyası, Beslenme ve Diyetetik öğrencilerinin Q-Sort önceliklendirmesiyle oluşturulmuştur.
+
+## 1. Kırmızı Çizgiler (AI'nın Asla İhlal Etmemesi Gereken İlkeler)
+${topPlus.map((s, i) => `${i + 1}. [Ort: +${s.mean.toFixed(2)}] ${s.text}`).join('\n')}
+
+## 2. Sınırlandırılan / İkincil Görülen Alanlar
+${topMinus.map((s, i) => `${i + 1}. [Ort: ${s.mean.toFixed(2)}] ${s.text}`).join('\n')}
+
+## 3. İnsan Denetimi (HITL) Gerektiren Tartışmalı Gri Alanlar
+# Aşağıdaki konularda diyetisyen duruma göre açık onay vermeden AI inisiyatif almamalıdır:
+${polarized.map((s, i) => `${i + 1}. [SD: ${s.sd.toFixed(2)}] ${s.text}`).join('\n')}
+`;
+}
+
+function copyRules() {
+  const txt = generateRulesMarkdown(computeStats());
+  navigator.clipboard.writeText(txt).then(() => alert('DIETITIAN_AI_RULES.md panoya kopyalandı!'));
+}
+
+function downloadCSV() {
+  const list = Object.values(submissions);
+  if (!list.length) { alert('Henüz veri yok.'); return; }
+  const header = ['Katilimci', 'Fenotip', ...STATEMENTS.map(s => s.id), 'Plus3_Gerekce', 'Minus3_Gerekce'].join(',');
+  const rows = list.map(p => [
+    `"${(p.name || '').replace(/"/g, '""')}"`,
+    `"${p.phenotype || ''}"`,
+    ...STATEMENTS.map(s => p.sort[s.id] ?? 0),
+    `"${(p.plusReason || '').replace(/"/g, '""')}"`,
+    `"${(p.minusReason || '').replace(/"/g, '""')}"`
+  ].join(','));
+  const blob = new Blob(['\uFEFF' + [header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bes200_qsort_${roomId}.csv`;
+  a.click();
+}
+
+function addDemoData() {
+  const demos = [
+    { name: "Örnek Öğrenci 1", sort: { S1:3,S2:1,S3:2,S4:2,S5:1,S6:-3,S7:-1,S8:0,S9:1,S10:0,S11:0,S12:-2,S13:-1,S14:0,S15:1,S16:-1,S17:-2 }, plusReason: "Son imza diyetisyende.", minusReason: "Şeffaflık şart." },
+    { name: "Örnek Öğrenci 2", sort: { S1:2,S2:-2,S3:1,S4:0,S5:-1,S6:-1,S7:2,S8:3,S9:-3,S10:1,S11:0,S12:1,S13:2,S14:1,S15:0,S16:0,S17:-1 }, plusReason: "Hasta anlamalı.", minusReason: "Anonim veri kullanılabilir." },
+    { name: "Örnek Öğrenci 3", sort: { S1:2,S2:0,S3:1,S4:-1,S5:2,S6:-2,S7:1,S8:1,S9:0,S10:3,S11:0,S12:-1,S13:0,S14:2,S15:1,S16:-2,S17:-3 }, plusReason: "Kişiselleştirme gelecek.", minusReason: "Temel klinik daha önemli." },
+    { name: "Örnek Öğrenci 4", sort: { S1:1,S2:-3,S3:2,S4:1,S5:-2,S6:0,S7:0,S8:1,S9:-1,S10:0,S11:2,S12:1,S13:3,S14:0,S15:2,S16:0,S17:-1 }, plusReason: "Klinik düşünmeye zaman açar.", minusReason: "Elle hesap devri bitti." }
+  ];
+  demos.forEach((d, idx) => {
+    const id = 'demo_' + idx;
+    const score = (ids) => ids.reduce((a, k) => a + (d.sort[k] || 0), 0);
+    const axes = {
+      control: score(['S1','S2','S3','S4']),
+      human: score(['S5','S7','S8']) - (d.sort.S6 || 0),
+      data: score(['S9','S11']) - (d.sort.S10 || 0),
+      workflow: score(['S13','S14','S16','S17'])
+    };
+    const pheno = axes.control >= 4 ? 'guardian' : axes.workflow >= 4 ? 'pioneer' : axes.human >= 3 ? 'bridge' : 'auditor';
+    submissions[id] = { id, ...d, phenotype: pheno, axes, ts: Date.now() };
+  });
+  render();
+}
+
+function render() {
+  const list = Object.values(submissions);
+  document.getElementById('countBadge').textContent = list.length + ' Katılımcı';
+  const stage = document.getElementById('stage');
+  const stats = computeStats();
+
+  if (activeTab === 'consensus') {
+    if (!list.length) {
+      stage.innerHTML = `<div class="card" style="text-align:center;padding:42px;"><p style="color:var(--muted);">Henüz gönderim yok. Öğrenciler QR kodu okutunca uzlaşı ve ayrışma noktaları burada canlı belirecek.</p></div>`;
+      return;
+    }
+    const topPlus = [...stats].sort((a, b) => b.mean - a.mean).slice(0, 5);
+    const topMinus = [...stats].sort((a, b) => a.mean - b.mean).slice(0, 5);
+    const topPolar = [...stats].sort((a, b) => b.sd - a.sd).slice(0, 5);
+
+    stage.innerHTML = `
+      <div class="grid-3">
+        <div class="card">
+          <h3>🟢 En Yüksek Uzlaşı (+)</h3>
+          ${topPlus.map(s => `<div class="item-row"><span class="stat-pill">Ort: ${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)}</span> <strong>${s.id}:</strong> ${s.text}</div>`).join('')}
+        </div>
+        <div class="card">
+          <h3>🔴 En Düşük Öncelik (-)</h3>
+          ${topMinus.map(s => `<div class="item-row"><span class="stat-pill neg">Ort: ${s.mean.toFixed(2)}</span> <strong>${s.id}:</strong> ${s.text}</div>`).join('')}
+        </div>
+        <div class="card">
+          <h3>⚡ Sınıfı İkiye Bölenler (Yüksek SD)</h3>
+          ${topPolar.map(s => `<div class="item-row"><span class="stat-pill warn">SD: ${s.sd.toFixed(2)} (${s.min}..${s.max})</span> <strong>${s.id}:</strong> ${s.text}</div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <h3>📋 Tüm 17 Maddenin Canlı İstatistikleri</h3>
+        <table>
+          <thead><tr><th>Kod</th><th>İfade</th><th>Ortalama</th><th>Std. Sapma</th><th>Min / Max</th></tr></thead>
+          <tbody>
+            ${[...stats].sort((a,b) => b.mean - a.mean).map(s => `
+              <tr>
+                <td><strong>${s.id}</strong></td>
+                <td>${s.text}</td>
+                <td><span class="stat-pill ${s.mean < 0 ? 'neg' : ''}">${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)}</span></td>
+                <td><span class="stat-pill warn">${s.sd.toFixed(2)}</span></td>
+                <td>${s.min} / ${s.max}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (activeTab === 'profiles') {
+    const counts = { guardian: 0, pioneer: 0, bridge: 0, auditor: 0 };
+    list.forEach(p => { if (counts[p.phenotype] !== undefined) counts[p.phenotype]++; });
+    stage.innerHTML = `
+      <div class="pheno-grid">
+        ${Object.entries(PHENOTYPES).map(([k, v]) => `
+          <div class="pheno-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:15px;">${v.title}</strong>
+              <span class="stat-pill">${counts[k]} kişi</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.45;">${v.desc}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="pheno-grid">
+        ${list.map(p => {
+          const ph = PHENOTYPES[p.phenotype] || PHENOTYPES.auditor;
+          const plusId = Object.entries(p.sort).find(([,v]) => v === 3)?.[0] || '-';
+          const minusId = Object.entries(p.sort).find(([,v]) => v === -3)?.[0] || '-';
+          return `
+            <div class="pheno-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>${p.name}</strong>
+                <span class="stat-pill">${ph.title}</span>
+              </div>
+              <div style="font-size:12px;color:#34d399;"><strong>+3 (${plusId}):</strong> ${p.plusReason || '—'}</div>
+              <div style="font-size:12px;color:#fda4af;"><strong>-3 (${minusId}):</strong> ${p.minusReason || '—'}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (activeTab === 'rules') {
+    const md = generateRulesMarkdown(stats);
+    stage.innerHTML = `
+      <div class="card">
+        <h3>
+          <span>📜 Otomatik Üretilen AI Kural Dosyası (DIETITIAN_AI_RULES.md)</span>
+          <button class="btn primary" onclick="copyRules()">📋 Kopyala</button>
+        </h3>
+        <p style="font-size:13.5px;color:var(--muted);">Sınıfın Q-sort uzlaşı sonuçlarından otomatik derlenen bu dosyayı öğrenciler doğrudan ChatGPT, Claude veya Antigravity projelerine kural dosyası olarak ekleyebilir.</p>
+        <pre class="rules-box">${md.replace(/</g,'&lt;')}</pre>
+      </div>
+    `;
+  }
+}
+
+render();
+connectMQTT();
+</script>
+</body>
+</html>
