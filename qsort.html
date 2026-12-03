@@ -73,32 +73,33 @@
 
 <script>
 const STATEMENTS = [
-  { id: "S1", dim: "control", text: "Yapay zeka destekli bir beslenme planında hata çıkarsa, hatayı AI yapmış olsa bile etik ve hukuki sorumluluk tamamen diyetisyene aittir." },
-  { id: "S2", dim: "control", text: "Yeni mezun diyetisyenler yapay zeka kullanmadan önce en az 1 yıl tüm değişim ve kalori hesaplarını tamamen elle yapmalıdır." },
-  { id: "S3", dim: "control", text: "Yapay zekanın önerdiği bir beslenme stratejisinin arkasındaki klinik gerekçeyi anlayamıyorsam, o öneriyi danışana asla uygulamamalıyım." },
-  { id: "S4", dim: "control", text: "Yapay zeka yalnızca besin ve öğün önerisi sunmalı; takviye (suplement) ve ilaç-besin etkileşimi konularında kesinlikle yorum yapmamalıdır." },
-  { id: "S5", dim: "human", text: "Danışanın motivasyonunu artıran takip mesajlarını ve empatik geri bildirimleri yapay zekaya yazdırmak mesleki samimiyeti zedeler." },
-  { id: "S6", dim: "human", text: "Diyetisyen son kontrolü yapıp onayladığı sürece, hazırlanan menü veya eğitim materyalinde yapay zeka kullanıldığını danışana söylemeye gerek yoktur." },
-  { id: "S7", dim: "human", text: "Maddi imkanı olmayan bireylerin ücretsiz bir yapay zeka beslenme asistanına erişmesi, hiç diyetisyen desteği alamamalarından daha iyidir." },
-  { id: "S8", dim: "human", text: "Danışanın karmaşık kan tahlili sonuçlarını sade Türkçeyle anlaşılır bir özete çevirmek için yapay zekadan yararlanmak hasta uyumunu artırır." },
-  { id: "S9", dim: "data", text: "Danışanın kimlik bilgileri tamamen silinse bile, beslenme günlüğü ve sağlık verileri hiçbir koşulda bulut tabanlı yapay zeka sistemlerine yüklenmemelidir." },
-  { id: "S10", dim: "data", text: "Mikrobiyom, genetik ve sürekli glukoz verilerini birleştiren yapay zeka modelleri, klasik besin değişim listelerinden daha isabetli kişiselleştirme sağlar." },
-  { id: "S11", dim: "data", text: "Kültürel yemek alışkanlıkları ve yerel mutfak reçeteleri konusunda yapay zeka çıktıları diyetisyenin süzgecinden geçmeden güvenilir kabul edilemez." },
-  { id: "S12", dim: "data", text: "Bir besinin veya tarifin fotoğrafından yapay zeka ile kalori ve makro tahmini yapmak, danışanın porsiyon tahmini yapmasından daha pratik ve sürdürülebilirdir." },
-  { id: "S13", dim: "workflow", text: "Rutin 24 saatlik besin tüketim kaydı alma ve ön değerlendirme sürecini yapay zeka sohbet botlarına devretmek diyetisyene klinik düşünme için zaman kazandırır." },
-  { id: "S14", dim: "workflow", text: "Yapay zekanın ürettiği görsel kartlar, infografikler ve sesli özetler, klasik yazılı diyet listelerinden daha yüksek danışan uyumu sağlar." },
-  { id: "S15", dim: "workflow", text: "Matematiksel kalori, makro ve değişim hesaplamaları kesinlikle yapay zekanın dil tahminine bırakılmamalı, sabit formüllü yazılımlarla yapılmalıdır." },
-  { id: "S16", dim: "workflow", text: "Güncel bilimsel makaleleri tarayıp özetlemede yapay zeka kullanmayan bir diyetisyen, mesleki güncelliğini korumakta zorlanır." },
-  { id: "S17", dim: "workflow", text: "Yapay zeka araçlarına tam hakimiyet ve istem (prompt) mühendisliği, gelecekte diyetisyenlik müfredatında en az klinik beslenme kadar temel bir ders olmalıdır." }
+  { id: "S1", dim: "yetkinlik", text: "AI'ya görev verirken rolü, amacı ve istenen çıktı formatını açıkça tanımlamalı." },
+  { id: "S2", dim: "yetkinlik", text: "Klinik soruda danışanın alerji, eşlik eden hastalık ve bütçe kısıtlarını en başta vermeli." },
+  { id: "S3", dim: "yetkinlik", text: "İlk yanıtı nihai saymamalı, düzeltme isteyerek çıktıyı yinelemeli." },
+  { id: "S4", dim: "yetkinlik", text: "Kendi hazırladığı planı veya menüyü AI'ya eleştirtip eksiklerini sordurmalı." },
+  { id: "S5", dim: "yetkinlik", text: "İşin türüne göre doğru aracı seçmeli: sohbet botu, belge-temelli araç ya da veritabanına bağlı araç." },
+  { id: "S6", dim: "yetkinlik", text: "Tekrarlayan işler için kalıcı talimat ve şablonlar kurmalı." },
+  { id: "S7", dim: "yetkinlik", text: "Zor danışan görüşmelerini AI ile simülasyon yaparak prova etmeli." },
+  { id: "S8", dim: "yetkinlik", text: "Hazır cevap yerine mekanizmayı açıklatarak kendi klinik akıl yürütmesini geliştirmeli." },
+  { id: "S9", dim: "yetkinlik", text: "Tahlil sonuçlarını ve eğitim içeriğini sade dile çevirmek için AI taslağından yararlanabilir." },
+  { id: "S10", dim: "sinir", text: "Danışan verisini AI'ya girmeden önce kimlik bilgilerini çıkarmalı." },
+  { id: "S11", dim: "sinir", text: "Hassas hasta belgelerini bulut tabanlı sohbetlere yüklememeli." },
+  { id: "S12", dim: "sinir", text: "AI'nın ürettiği her klinik çıktı, danışana ulaşmadan önce diyetisyenin onayından geçmeli." },
+  { id: "S13", dim: "sinir", text: "Kalori ve makro hesaplarını AI'ya değil, sabit formüllü yazılıma yaptırmalı." },
+  { id: "S14", dim: "sinir", text: "Takviye ve ilaç-besin etkileşiminde AI yanıtını birincil kaynaktan doğrulamalı." },
+  { id: "S15", dim: "sinir", text: "AI'nın ima ettiği olası tanıları danışana iletmemeli, hekime yönlendirmeli." },
+  { id: "S16", dim: "sinir", text: "AI ile hazırladığı materyali danışana açıkça belirtmeli." },
+  { id: "S17", dim: "sinir", text: "Rutin vakalarda AI önerisini ayrıca kontrol etmeden kullanabilir." },
+  { id: "S18", dim: "sinir", text: "Danışanla paylaşmayacağı kendi öğrenme ve taslak denemelerinde doğrulama adımlarını esnetebilir." }
 ];
 
-const QUOTAS = { "-3": 1, "-2": 2, "-1": 3, "0": 5, "1": 3, "2": 2, "3": 1 };
+const QUOTAS = { "-3": 1, "-2": 2, "-1": 3, "0": 6, "1": 3, "2": 2, "3": 1 };
 const COLS = ["-3", "-2", "-1", "0", "1", "2", "3"];
 const PHENOTYPES = {
-  guardian: { title: "🛡️ Klinik Muhafız", desc: "Klinik kontrol, veri mahremiyeti ve mesleki sorumlulukta tavizsizsiniz. Yapay zekayı sıkı kurallarla sınırlandırmayı savunuyorsunuz." },
-  pioneer: { title: "⚡ Dijital Öncü", desc: "Kişiselleştirme, iş akışı hızı ve müfredat dönüşümünü sahipleniyorsunuz. Rutin süreçleri yapay zekaya devretmeye açıksınız." },
-  bridge: { title: "🤝 Empatik Köprücü", desc: "Teknolojiyi hasta erişimi ve anlaşılır iletişim için kullanmayı destekliyor, ancak insani empati ve samimiyeti devretmiyorsunuz." },
-  auditor: { title: "⚖️ Pragmatik Denetçi", desc: "Doğrulanabilir alanlarda yapay zeka hızından yararlanıyor, matematiksel hesap ve kültürel uyum gibi riskli alanlarda sabit kural arıyorsunuz." }
+  guardian: { title: "🛡️ Güvenlik Odaklı Denetçi", desc: "Veri mahremiyeti, insan onayı (HITL) ve mesleki sınırları en üste koyuyorsunuz. AI'yı sıkı denetim altında kullanmayı savunuyorsunuz." },
+  pioneer: { title: "⚡ İteratif AI Ustası", desc: "Rol/kısıt tanımlama, AI'ya planını eleştirtme, simülasyon ve kalıcı şablonlarla yüksek verimlilik hedefliyorsunuz." },
+  bridge: { title: "🤝 İletişim & Eğitim Odaklı", desc: "Mekanizma açıklama, sadeleştirme, şeffaflık ve danışan görüşmesi provası gibi iletişim boyutlarını önceliklendiriyorsunuz." },
+  auditor: { title: "⚖️ Dengeli Klinik Hibrit", desc: "Hem yetkinlik araçlarını aktif kullanıyor hem de hesaplama, etkileşim ve tanı sınırlarında taviz vermiyorsunuz." }
 };
 
 const roomId = (new URLSearchParams(location.search).get('room') || 'TEST1').toUpperCase();
@@ -158,12 +159,12 @@ function submitSort() {
   STATEMENTS.forEach(s => sort[s.id] = Number(placements[s.id] || 0));
   const sum = (ids) => ids.reduce((a, k) => a + (sort[k] || 0), 0);
   const axes = {
-    control: sum(['S1','S2','S3','S4']),
-    human: sum(['S5','S7','S8']) - sort.S6,
-    data: sum(['S9','S11']) - sort.S10,
-    workflow: sum(['S13','S14','S16','S17'])
+    yetkinlik: sum(['S1','S2','S3','S4','S5','S6']),
+    sinir: sum(['S10','S11','S12','S13','S14','S15']),
+    iletisim: sum(['S7','S8','S9','S16']),
+    esneklik: sum(['S17','S18'])
   };
-  const phenotype = axes.control >= 4 ? 'guardian' : axes.workflow >= 4 ? 'pioneer' : axes.human >= 3 ? 'bridge' : 'auditor';
+  const phenotype = axes.sinir >= 5 ? 'guardian' : axes.yetkinlik >= 5 ? 'pioneer' : axes.iletisim >= 3 ? 'bridge' : 'auditor';
 
   submittedResult = {
     id: 'p_' + Math.random().toString(36).slice(2, 10),
@@ -192,10 +193,10 @@ function render() {
       </div>
       <div class="card">
         <strong style="font-size:14px;">4 Eksenli Yaklaşım Profiliniz</strong>
-        <div class="axis-row"><span>Klinik Kontrol & Sorumluluk</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.control)}%"></div></div></div>
-        <div class="axis-row"><span>İnsani Etik & Erişim</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.human)}%"></div></div></div>
-        <div class="axis-row"><span>Veri Mahremiyeti & Yerel Kontrol</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.data)}%"></div></div></div>
-        <div class="axis-row"><span>İş Akışı & Dijital Dönüşüm</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.workflow)}%"></div></div></div>
+        <div class="axis-row"><span>Yetkinlik & İteratif Kullanım</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.yetkinlik)}%"></div></div></div>
+        <div class="axis-row"><span>Güvenlik & Sınır Hassasiyeti</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.sinir)}%"></div></div></div>
+        <div class="axis-row"><span>İletişim, Sadeleştirme & Şeffaflık</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.iletisim)}%"></div></div></div>
+        <div class="axis-row"><span>Esneklik Eğilimi (Düşük = Katı Denetim)</span><div class="bar-bg"><div class="bar-fill" style="width:${normPct(submittedResult.axes.esneklik)}%"></div></div></div>
       </div>
       <div class="card">
         <strong style="font-size:14px;">Kendi Q-Piramidiniz</strong>
@@ -222,7 +223,7 @@ function render() {
 
   app.innerHTML = `
     <div class="card">
-      <h2 style="font-size:18px;">Diyetisyenler İçin AI İlkeleri · Q-Sort (${placedCount}/17)</h2>
+      <h2 style="font-size:18px;">Diyetisyenler İçin AI İlkeleri · Q-Sort (${placedCount}/18)</h2>
       <p style="font-size:13px;color:var(--muted);line-height:1.5;">
         1) Aşağıdan bir maddeye dokunun.<br>
         2) Üstteki <strong>-3 (En Önemsiz / Katılmıyorum)</strong> ile <strong>+3 (En Kritik / Katılıyorum)</strong> arasındaki boş bir kutuya dokunun.
@@ -262,7 +263,7 @@ function render() {
         <textarea id="minusReason" rows="2" placeholder="-3 seçtiğiniz (${minus3Id}) neden en önemsiz / katılmadığınız madde?"></textarea>
         <button class="btn" onclick="submitSort()">🚀 Piramidi Gönder & Fenotipimi Gör</button>
       </div>
-    ` : `<button class="btn" disabled>Devam etmek için tüm 17 maddeyi yerleştirin (${placedCount}/17)</button>`}
+    ` : `<button class="btn" disabled>Devam etmek için tüm 18 maddeyi yerleştirin (${placedCount}/18)</button>`}
   `;
 }
 
