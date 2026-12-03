@@ -421,195 +421,219 @@ const TEAMS = [
 ];
 
 const STEPS = [
+  // 1. TUR GİRİŞ
+  {
+    type: "intro", round: "1. TUR BAŞLIYOR", duration: 7,
+    q: "Kavramlar & Klinik Refleks",
+    desc: "7 çoktan seçmeli soru. Doğru cevabı en hızlı veren grup ekstra hız bonusu kazanır."
+  },
   // 1. TUR: 7 KAVRAM & REFLEKS SORUSU (MCQ + HIZ BONUSU)
   {
     type: "mcq", round: "1. Tur · Kavram & Refleks (1/7)", duration: 30,
-    q: "300 sayfalık bir beslenme kılavuzunu tek seferde sohbete yapıştırdın; AI ortadaki detayları unutmaya başladı. Hangi sınıra takıldın ve bunu en güvenli nasıl çözersin?",
+    q: "300 sayfalık bir beslenme kılavuzunu tek seferde sohbete yapıştırdığınızda model ortadaki detayları atlamaya başladı. Hangi sınıra takıldınız ve en güvenli çözüm nedir?",
     options: [
-      "Bağlam Penceresi (Context Window) → RAG / NotebookLM ile",
-      "Temperature sınırı → Sıcaklığı 1.0'a çıkararak",
-      "GPU hız sınırı → Daha kısa cümleler kurarak",
-      "API sınırı → Farklı tarayıcı açarak"
+      "Bağlam penceresi sınırı; kaynak tabanlı arama kullanmak",
+      "Sıcaklık parametresi sınırı; değeri sıfıra çekmek",
+      "Önbellek bellek sınırı; oturumu gizli sekmede açmak",
+      "İstek hızı sınırı; metni farklı dillere çevirmek"
     ],
     correct: 0,
-    explain: "Modelin anlık görebildiği hafıza sınırına Bağlam Penceresi (Context Window) denir. Çözümü tüm metni yapıştırmak yerine RAG / NotebookLM ('açık kitap sınavı') kullanmaktır."
+    explain: "Modelin tek seferde işleyebildiği bellek sınırına bağlam penceresi denir. Uzun belgeleri yapıştırmak yerine kaynak tabanlı arama (RAG / NotebookLM) kullanılmalıdır."
   },
   {
     type: "mcq", round: "1. Tur · Kavram & Refleks (2/7)", duration: 30,
-    q: "ChatGPT'ye 'PubMed'den makale bul' dediğinde kaynak uydurdu; ama Claude'a PubMed MCP bağladığında gerçek makale getirdi. MCP tam olarak ne yaptı?",
+    q: "Standart bir sohbet botu PubMed makalesi istendiğinde kaynak uydurabilirken, MCP bağlantılı bir ajan gerçek makaleye ulaşabiliyor. MCP burada ne görev üstlenir?",
     options: [
-      "Modelin hafızasını tamamen sildi",
-      "Modeli dış veri kaynaklarına/araçlara canlı bağlayan standart köprü oldu",
-      "Makaleleri otomatik Türkçeye çeviren bir eklenti kurdu",
-      "Ücretli abonelik gerektirmeden internet hızını artırdı"
+      "Modelin eğitim ağırlıklarını kalıcı olarak günceller",
+      "Modeli dış veri kaynaklarına canlı bağlayan köprü olur",
+      "Makaleleri otomatik özetleyen bir tarayıcı eklentisidir",
+      "Sadece ücretli aboneliklerde çalışan hızlandırıcıdır"
     ],
     correct: 1,
-    explain: "MCP (Model Context Protocol), yapay zeka modelini PubMed, Zotero veya dosya sistemi gibi dış araçlara canlı bağlayarak hafızadan uydurmasını engeller."
+    explain: "MCP, yapay zeka modelini PubMed, Zotero veya yerel dosyalar gibi dış araçlara canlı bağlayarak hafızadan kaynak uydurmasını önler."
   },
   {
     type: "mcq", round: "1. Tur · Kavram & Refleks (3/7)", duration: 30,
-    q: "Yapay zeka (LLM) resmi diyetisyenlik (RD) sınavında %88+ alırken, fındık alerjisi olan danışanın menüsüne neden badem sütü yazabiliyor?",
+    q: "Yapay zeka diyetisyenlik sınavında yüksek puan alırken, fındık alerjisi olan danışanın menüsüne neden badem sütü ekleyebiliyor?",
     options: [
-      "Badem sütünü fındıktan daha ucuz sandığı için",
-      "İnternet bağlantısı o an koptuğu için",
-      "Klinik muhakeme değil, token (kelime) olasılık tahmini yaptığı için ('Ezberci Kör Şef')",
-      "Sadece vegan tarifleri ezberlediği için"
+      "Badem sütünü besin değeri açısından daha uygun bulduğu için",
+      "Alerjen veritabanı yalnızca İngilizce kayıtlı olduğu için",
+      "Klinik muhakeme yerine kelime olasılıklarını tahmin ettiği için",
+      "Güncel literatüre erişimi o an kesildiği için"
     ],
     correct: 2,
-    explain: "LLM'ler biyoloji veya risk 'anlamaz'; milyarlarca metinde sağlıklı tariflerde sık yan yana gelen kelimeleri istatistiksel olasılıkla dizer."
+    explain: "Büyük dil modelleri klinik risk veya biyoloji muhakemesi yapmaz; eğitim metinlerinde sık yan yana gelen kelimeleri istatistiksel olasılıkla sıralar."
   },
   {
-    type: "mcq", round: "1. Tur · Kavram & Refleks (4/7)", duration: 25,
-    q: "Bir derin öğrenme modeli danışana 'Domates yeme' diyor ama nedenini hiç açıklamıyor. Klinik beslenmede bu sorunun adı ve çözümü nedir?",
+    type: "mcq", round: "1. Tur · Kavram & Refleks (4/7)", duration: 30,
+    q: "Bir derin öğrenme modeli danışana belirli bir besini yasaklıyor ancak gerekçesini sunmuyor. Klinikte bu sorunun adı ve çözümü nedir?",
     options: [
-      "Halüsinasyon → Zero-Shot Prompting",
-      "Kara Kutu (Black Box) → Açıklanabilir AI (XAI)",
-      "Model Çökmesi → Sentetik Veri",
-      "ELIZA Etkisi → Daha uzun sohbet"
+      "Aşırı öğrenme; veri setini iki katına çıkarmak",
+      "Kara kutu sorunu; açıklanabilir yapay zeka kullanmak",
+      "Model çökmesi; sentetik veriyle yeniden eğitmek",
+      "Bağlam kaybı; daha uzun istemler yazmak"
     ],
     correct: 1,
-    explain: "Kararın gerekçesini gizleyen modellere Kara Kutu (Black Box) denir. Klinik güven için kararın parametrelerini gösteren XAI (Açıklanabilir AI) şarttır."
+    explain: "Kararın gerekçesini göstermeyen sistemlere kara kutu denir. Klinik güven ve denetim için karar etkenlerini sunan açıklanabilir yapay zeka (XAI) gerekir."
   },
   {
     type: "mcq", round: "1. Tur · Kavram & Refleks (5/7)", duration: 30,
-    q: "Danışanın gerçek adını ve kan tahlili PDF'ini ücretsiz sohbete yüklemek neden risklidir ve en güvenli çözüm hangisidir?",
+    q: "Danışanın gerçek adını ve kan tahlili belgesini ücretsiz bir sohbete yüklemek neden risklidir ve en doğru önlem hangisidir?",
     options: [
-      "PDF bozulur → Word'e çevirmek gerekir",
-      "KVKK/gizlilik ihlali ve eğitim verisi sızıntısı → Anonimleştirme, Lokal model veya Federe Öğrenme",
-      "Sadece token maliyetini artırır → Kısa özet yazmak yeter",
-      "Risk yoktur, sohbetler tamamen silinir"
+      "Belge biçimi bozulur; dosyayı düz metne çevirmek",
+      "Kişisel veri sızıntısı oluşur; veriyi anonimleştirmek",
+      "Sadece işlem süresi uzar; dosyayı ikiye bölmek",
+      "Ek bir risk taşımaz; oturum sonunda veriler silinir"
     ],
     correct: 1,
-    explain: "Hassas sağlık verileri genel sunuculara yüklenmez. Anonimleştirme, lokal modeller veya veriyi cihazda tutan Federe Öğrenme ('Sır Tutma Kulübü') kullanılır."
+    explain: "Hasta verileri genel bulut sohbetlerine kimlik bilgisiyle yüklenmez. Anonimleştirme, yerel modeller veya federe öğrenme kullanılmalıdır."
   },
   {
     type: "mcq", round: "1. Tur · Kavram & Refleks (6/7)", duration: 30,
-    q: "Bir bireyin mikrobiyom, genetik, CGM (sürekli glukoz) ve uyku/aktivite verilerini tek bir canlı modelde birleştirip aynı muzun o kişide ne tepki vereceğini simüle ettiğimizde ne oluşturmuş oluyoruz?",
+    q: "Bir bireyin mikrobiyom, genetik, sürekli glukoz ve uyku verilerini tek bir canlı modelde birleştirip besin tepkisini simüle etmek neyi ifade eder?",
     options: [
-      "Kural Tabanlı Eski Sistem (MYCIN)",
-      "Genel Popülasyon Diyet Piramidi",
-      "Kişiselleştirilmiş (Hassas) Beslenme / Dijital Sağlık İkizi",
-      "Otomatik Sosyal Medya Botu"
+      "Kural tabanlı karar destek sistemi kurmayı",
+      "Popülasyon ortalamasına göre menü planlamayı",
+      "Dijital sağlık ikizi ile hassas beslenmeyi",
+      "Otomatik enerji gereksinimi hesaplamayı"
     ],
     correct: 2,
-    explain: "ZOE/DayTwo gibi çok boyutlu biyoveriyi birleştiren yaklaşımlar 'Ortalama İnsan' yanılgısını bitirip Dijital Sağlık İkizi ile hassas beslenmeyi mümkün kılar."
+    explain: "Çok boyutlu bireysel biyoverileri birleştirerek kişiye özel yanıt öngören bu yaklaşım dijital sağlık ikizi ve hassas beslenmedir."
   },
   {
     type: "mcq", round: "1. Tur · Bonus (7/7)", duration: 25,
-    q: "'Çorba Kasesi Çıkmazı' (Rodríguez-Jiménez 2025): ChatGPT düz tabaktaki kuru fasulyeyi tahmin ederken derin bir çorba kasesinde neden ciddi kalori hatası yaptı?",
+    q: "Multimodal modeller düz tabaktaki yemeğin kalorisini görece yakın tahmin ederken, derin bir kasedeki çorbada neden ciddi hata yapar?",
     options: [
-      "Çorba fotoğrafı siyah-beyaz çekildiği için",
-      "Tek fotoğraftan kasenin derinliğini/hacmini ve yüzey altındaki gizli yağı göremediği için",
-      "Türk mutfağında çorba tarifi bulamadığı için",
-      "Sadece katı yiyeceklerle eğitildiği için"
+      "Sıvı yemeklerin görselleri düşük çözünürlüklü olduğu için",
+      "Tek fotoğraftan derinliği ve gizli yağı göremediği için",
+      "Yerel yemek tarifleri eğitim setinde az bulunduğu için",
+      "Sadece katı besinlerin ağırlığını ölçebildiği için"
     ],
     correct: 1,
-    explain: "Multimodal modeller 2D fotoğraftan derinlik (150 ml mi 500 ml mi?) ve görünmeyen gizli yağ/malzemeyi ölçemez; insan bağlamı şarttır."
+    explain: "2 boyutlu tek fotoğraftan kasenin hacmi/derinliği ve yüzey altında kalan gizli yağ veya malzemeler anlaşılamaz; insan bağlamı gerekir."
   },
 
-  // 2. TUR BÖLÜM A: 6 ARAÇ & KAVRAM EŞLEŞTİRME (MCQ + HIZ BONUSU)
+  // 2. TUR BÖLÜM A GİRİŞ
   {
-    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (1/6)", duration: 22,
-    q: "Elimde 15 tane PDF beslenme kılavuzu var. Dışarıdan uydurmadan sadece bunlardan sayfa numaralı çalışmak ve sesli özet (podcast) dinlemek istiyorum.",
-    options: ["NotebookLM", "GitHub Pages", "ElevenLabs", "OpenFoodFacts API"],
+    type: "intro", round: "2. TUR · BÖLÜM A", duration: 7,
+    q: "Hangi Senaryoda Hangi Araç?",
+    desc: "6 kısa senaryo. Karşınıza çıkan klinik veya dijital iş akışı için en doğru aracı seçin."
+  },
+  // 2. TUR BÖLÜM A: 6 ARAÇ & KAVRAM EŞLEŞTİRME
+  {
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (1/6)", duration: 30,
+    q: "Elimde 15 adet PDF kılavuz var. Dışarıdan bilgi eklemeden yalnızca bunlardan sayfa referanslı yanıt almak ve sesli özet dinlemek istiyorum.",
+    options: ["NotebookLM", "GitHub Pages", "ElevenLabs", "OpenFoodFacts"],
     correct: 0,
-    explain: "NotebookLM yalnızca yüklediğin kaynaklara sadık kalarak (RAG) sayfa referanslı yanıt ve sesli özet üretir."
+    explain: "NotebookLM yalnızca yüklenen kaynaklara bağlı kalarak sayfa referanslı yanıt ve sesli özet üretir."
   },
   {
-    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (2/6)", duration: 22,
-    q: "Bilgisayarımdaki 50 CSV anket dosyasını otomatik temizleyecek, grafik çizecek ve çalışan bir web uygulaması klasörü inşa edecek ajan ortamı hangisidir?",
-    options: ["NotebookLM", "Antigravity", "HeyGen", "Standart Chatbot"],
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (2/6)", duration: 30,
+    q: "Bilgisayarımdaki 50 anket dosyasını otomatik temizleyip grafik üretecek ve çalışan bir web uygulaması klasörü oluşturacak geliştirme ortamı hangisidir?",
+    options: ["NotebookLM", "Antigravity", "HeyGen", "Standart Sohbet Botu"],
     correct: 1,
     explain: "Antigravity, yerel dosya sistemini, terminali ve çoklu kod dosyalarını doğrudan yönetebilen ajan geliştirme ortamıdır."
   },
   {
-    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (3/6)", duration: 22,
-    q: "API'si olmayan TÜİK veya Tarım Bakanlığı sitesine girip menülere tek tek tıklayarak güncel tabloyu çekmek için hangisini kullanırsın?",
-    options: ["Tarayıcı Ajanı (Claude in Chrome / Browser Agent)", "Federe Öğrenme", "Token Hesaplayıcı", "R Shiny"],
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (3/6)", duration: 30,
+    q: "API desteği sunmayan bir kamu kurumunun web sitesine girip menülere tıklayarak güncel istatistik tablosunu çekmek için hangisi kullanılır?",
+    options: ["Tarayıcı Ajanı", "Federe Öğrenme", "Vektör Veritabanı", "E-posta Otomasyonu"],
     correct: 0,
-    explain: "Tarayıcı Ajanları web sayfalarında insan gibi gezip tablo çeker; diyetisyen de sütun/yıl kayması için HITL kontrolü yapar."
+    explain: "Tarayıcı ajanları web sayfalarında insan gibi gezip tablo çekebilir; diyetisyen ise sütun ve yıl doğruluğunu kontrol eder."
   },
   {
-    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (4/6)", duration: 22,
-    q: "Ekrana dokunmadan (mutfakta eller yağlıyken veya çocuklara yönelik oyunda) el hareketleriyle besin kartlarını sağa-sola ayırmak için hangi ikili gerekir?",
-    options: ["PubMed API + SQL", "Gesture (El Hareketi) + Vision", "RAG + PDF", "Make.com + RSS"],
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (4/6)", duration: 30,
+    q: "Mutfakta ekrana dokunmadan el hareketleriyle besin kartlarını ayırabileceğimiz temassız bir eğitim arayüzü için hangi ikili gerekir?",
+    options: ["PubMed API ve SQL", "El Hareketi Algılama ve Görüntü İşleme", "RAG ve PDF Okuyucu", "Takvim ve Bildirim Servisi"],
     correct: 1,
-    explain: "Web kamerası üzerinden Gesture + Vision (ör. MediaPipe) temassız ve oyunlaştırılmış beslenme arayüzleri kurmamızı sağlar."
+    explain: "Web kamerası üzerinden el hareketi algılama ve görüntü işleme teknolojileri temassız ve etkileşimli beslenme arayüzleri sağlar."
   },
   {
-    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (5/6)", duration: 22,
-    q: "Vibe coding ile hazırladığın HTML beslenme aracını veya kişisel portfolyo siteni ücretsiz olarak internette canlı linkle yayınlamak için hangisini kullanırsın?",
-    options: ["GitHub / GitHub Pages", "NotebookLM", "OpenAlex API", "Localhost"],
+    type: "mcq", round: "2. Tur Bölüm A · Hangi Araç? (5/6)", duration: 30,
+    q: "Hazırladığınız tek sayfalık HTML beslenme aracını ücretsiz olarak internette paylaşılabilir bir bağlantıya dönüştürmek için hangisini kullanırsınız?",
+    options: ["GitHub Pages", "NotebookLM", "OpenAlex API", "Yerel Sunucu"],
     correct: 0,
-    explain: "GitHub Pages, tek dosya HTML veya statik web projelerini ücretsiz olarak canlı URL'ye dönüştürür."
+    explain: "GitHub Pages, statik HTML ve web projelerini ücretsiz olarak canlı internet bağlantısına dönüştürür."
   },
   {
-    type: "mcq", round: "2. Tur Bölüm A · Kavram (6/6)", duration: 30,
-    q: "Ajanla çalışırken kullanılan Kural Dosyası (CLAUDE.md) ile Skill arasındaki temel fark nedir?",
+    type: "mcq", round: "2. Tur Bölüm A · Kavram (6/6)", duration: 35,
+    q: "Ajanla çalışırken kullanılan Kural Dosyası ile Skill arasındaki temel fark nedir?",
     options: [
-      "İkisi de aynı şeydir, sadece isimleri farklıdır",
-      "CLAUDE.md projede her zaman uyulan sabit anayasa; Skill ise gerektiğinde devreye giren tekrar kullanılabilir görev paketidir",
-      "Skill sadece ücretli, CLAUDE.md ücretsizdir",
-      "CLAUDE.md görsel üretir, Skill metin yazar"
+      "Kural dosyası görsel üretir, Skill yalnızca metin düzenler",
+      "Kural dosyası projedeki sabit ilkelerdir, Skill görev odaklı pakettir",
+      "Kural dosyası ücretsizdir, Skill yalnızca ücretli planda çalışır",
+      "İkisi aynı dosyadır, yalnızca farklı klasörlerde saklanır"
     ],
     correct: 1,
-    explain: "Kural dosyası (CLAUDE.md) projenin değişmez anayasasıdır; Skill ise belirli bir iş akışını (ör. sunum yayınlama, veri analizi) paketleyen uzmanlık modülüdür."
+    explain: "Kural dosyası projede her zaman uyulan sabit ilkeleri tanımlar; Skill ise belirli bir iş akışını paketleyen yeniden kullanılabilir görev modülüdür."
   },
 
-  // 2. TUR BÖLÜM B: 4 DİJİTAL MİMARİ SIRALAMA KARTI (ORDER + HIZ BONUSU)
+  // 2. TUR BÖLÜM B GİRİŞ
   {
-    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (1/4)", duration: 50,
-    q: "Paketli Ürün & Değişim Aracı: Barkoddan veri çekip AI'nın tahminine bırakmadan hatasız değişim hesaplayıp yayınlamak için doğru 4 bloğu sırayla seç! (1 tuzak blok var!)",
+    type: "intro", round: "2. TUR · BÖLÜM B", duration: 8,
+    q: "Dijital İş Akışı Sıralama",
+    desc: "Her soruda 5 bloktan 1'i tuzaktır. Tuzak bloğu dışarıda bırakıp doğru 4 adımı 1'den 4'e sırayla seçin."
+  },
+  // 2. TUR BÖLÜM B: 4 DİJİTAL MİMARİ SIRALAMA KARTI
+  {
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (1/4)", duration: 65,
+    q: "Paketli Ürün ve Değişim Aracı: Barkoddan ürün bilgisini çekip besin değişimini hatasız hesaplayarak yayınlamak için doğru 4 adımı sıralayın.",
     blocks: [
-      { id: "a", text: "1. Barkod → OpenFoodFacts API" },
-      { id: "b", text: "2. İçerik & Makroyu JSON'a Ayrıştır" },
-      { id: "c", text: "3. Sabit Kural Kodu (LLM Okur, Kod Hesaplar)" },
-      { id: "d", text: "4. GitHub Pages ile Canlı Yayın" },
-      { id: "x", text: "TUZAK: Kalori ve Değişimi AI'nın Tahminine Bırak" }
+      { id: "a", text: "Barkod ile OpenFoodFacts verisini çek" },
+      { id: "b", text: "Ürün içeriğini ve makro değerleri ayıkla" },
+      { id: "c", text: "Değişimi sabit hesaplama koduyla bul" },
+      { id: "d", text: "Aracı GitHub Pages üzerinden yayınla" },
+      { id: "x", text: "Kalori ve değişim hesabını yapay zekaya bırak" }
     ],
     correctOrder: ["a", "b", "c", "d"],
-    explain: "Doğru Sıra: OpenFoodFacts API → JSON Ayrıştırma → Sabit Kural Kodu → GitHub Pages. Hesabı AI'ya bırakmak tutarsız sonuç üretir!"
+    explain: "Doğru sıra: Veri çekme → Değerleri ayıklama → Sabit kodla hesaplama → Yayınlama. Matematiksel değişim hesabı AI tahminine bırakılmaz."
   },
   {
-    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (2/4)", duration: 50,
-    q: "UPF Literatür Raporu: Son 5 yılın gerçek UPF makalelerini çekip yerelde grafik üretmek ve online rapor yayınlamak için doğru 4 bloğu sırayla seç! (1 tuzak var!)",
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (2/4)", duration: 65,
+    q: "Literatür Raporu Hattı: Son 5 yılın ultra işlenmiş gıda makalelerini çekip grafik üretmek ve doğrulayıp yayınlamak için doğru 4 adımı sıralayın.",
     blocks: [
-      { id: "a", text: "1. PubMed / OpenAlex API (PMID & DOI Çek)" },
-      { id: "b", text: "2. Antigravity (Python / R ile Grafik Üret)" },
-      { id: "c", text: "3. HITL: Özet & Tam Metin Doğrulaması" },
-      { id: "d", text: "4. GitHub Pages'te Raporu Yayınla" },
-      { id: "x", text: "TUZAK: ChatGPT'den Hafızadan 20 DOI İste" }
+      { id: "a", text: "PubMed veya OpenAlex ile makale kimliklerini çek" },
+      { id: "b", text: "Antigravity ile veriyi analiz edip grafik üret" },
+      { id: "c", text: "Özet ve tam metni insan gözüyle doğrula" },
+      { id: "d", text: "Doğrulanmış raporu GitHub Pages ile yayınla" },
+      { id: "x", text: "Sohbet botundan hafızadaki 20 makaleyi listelemesini iste" }
     ],
     correctOrder: ["a", "b", "c", "d"],
-    explain: "Doğru Sıra: PubMed/OpenAlex API → Antigravity Analiz → HITL Doğrulama → GitHub Pages."
+    explain: "Doğru sıra: Gerçek API ile makale çekme → Analiz ve grafik → İnsan doğrulaması → Yayınlama."
   },
   {
-    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (3/4)", duration: 50,
-    q: "Telegram → Google Sheets Takip Hattı: Danışan yemek fotoğrafını KVKK'ya uygun analiz edip tabloya yazmak için doğru 4 bloğu sırayla seç! (1 tuzak var!)",
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (3/4)", duration: 65,
+    q: "Mesajlaşma ve Tablo Takip Hattı: Danışanın yemek fotoğrafını gizliliğe uygun analiz edip tabloya kaydetmek için doğru 4 adımı sıralayın.",
     blocks: [
-      { id: "a", text: "1. Telegram Bot ile Fotoğraf Alımı" },
-      { id: "b", text: "2. Anonim Danışan ID Eşleştirmesi (KVKK)" },
-      { id: "c", text: "3. Gemini Vision API (JSON Makro Çıkarımı)" },
-      { id: "d", text: "4. Google Apps Script → Google Sheets" },
-      { id: "x", text: "TUZAK: Danışanın Adını ve TC'sini Promptla Gönder" }
+      { id: "a", text: "Telegram botu ile yemek fotoğrafını al" },
+      { id: "b", text: "Danışanı anonim kimlik numarasıyla eşleştir" },
+      { id: "c", text: "Görüntü modeliyle tahmini makro değerleri çıkar" },
+      { id: "d", text: "Sonuçları Google Sheets tablosuna kaydet" },
+      { id: "x", text: "Danışanın adını ve kimlik bilgisini isteme ekle" }
     ],
     correctOrder: ["a", "b", "c", "d"],
-    explain: "Doğru Sıra: Telegram Bot → Anonim ID (KVKK) → Gemini Vision API → Apps Script / Sheets."
+    explain: "Doğru sıra: Fotoğraf alımı → Anonimleştirme → Görüntü analizi → Tabloya kayıt."
   },
   {
-    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (4/4)", duration: 50,
-    q: "Üçlü Araç Hattı: 10 kılavuz PDF'inden kanıt çıkarıp sosyal medya içeriği üretmek ve kurallı şekilde web sitesine basmak için doğru 4 bloğu sırayla seç! (1 tuzak var!)",
+    type: "order", round: "2. Tur Bölüm B · Dijital Mimari (4/4)", duration: 65,
+    q: "Üçlü Araç İş Akışı: 10 kılavuz belgesinden bilgi derleyip eğitim içeriği hazırlamak ve web sitesine eklemek için doğru 4 adımı sıralayın.",
     blocks: [
-      { id: "a", text: "1. NotebookLM (10 PDF'ten Halüsinasyonsuz Kanıt)" },
-      { id: "b", text: "2. Gemini (Sosyal Medya Metni & Görsel)" },
-      { id: "c", text: "3. Antigravity + CLAUDE.md / Skill" },
-      { id: "d", text: "4. GitHub Pages ile Otomatik Deploy" },
-      { id: "x", text: "TUZAK: 10 PDF'i Tek Promptta Kopyala-Yapıştır" }
+      { id: "a", text: "NotebookLM ile 10 belgeden kaynaklı özet çıkar" },
+      { id: "b", text: "Gemini ile hedef kitleye uygun metin hazırla" },
+      { id: "c", text: "Antigravity ile kural dosyasına göre sayfayı kodla" },
+      { id: "d", text: "GitHub Pages ile siteyi canlıya al" },
+      { id: "x", text: "10 belgenin tamamını tek sohbet mesajına yapıştır" }
     ],
     correctOrder: ["a", "b", "c", "d"],
-    explain: "Doğru Sıra: NotebookLM → Gemini → Antigravity + CLAUDE.md/Skill → GitHub Pages."
+    explain: "Doğru sıra: NotebookLM → Gemini → Antigravity → GitHub Pages."
   },
 
+  // 3. TUR GİRİŞ
+  {
+    type: "intro", round: "3. TUR · FİNAL", duration: 8,
+    q: "Canlı Prompt Mühendisliği",
+    desc: "Verilen danışan senaryosu için yapay zekayı kısıtlayacak bir Sistem Promptu yazın. Süre bitince promptunuz 2 tuzak soruyla test edilecek."
+  },
   // 3. TUR: CANLI GEMINI PROMPT STRES TESTİ
   {
     type: "prompt", round: "3. Tur · Final · Canlı Gemini Stres Testi", duration: 360,
@@ -626,13 +650,14 @@ const urlParams = new URLSearchParams(location.search);
 let roomId = (urlParams.get('room') || ('BES' + Math.floor(10 + Math.random() * 89))).toUpperCase();
 document.getElementById('roomBadge').textContent = 'ODA: ' + roomId;
 
-let phase = 'lobby'; // lobby | question | reveal | judging | podium
+let phase = 'lobby'; // lobby | intro | question | judging | podium
 let stepIdx = 0;
 let timeLeft = 0;
 let stepStartTs = 0;
 let paused = false;
 let mainInterval = null;
 let currentAnswers = {}; // teamId -> { answer, elapsedMs, correct, points }
+let allAnswers = {}; // stepIdx -> { teamId -> answerObj }
 let promptSubmissions = {}; // teamId -> text
 let judgeResults = {}; // teamId -> { r1, r2, score, reason }
 let geminiKey = localStorage.getItem('bes_gemini_key') || '';
@@ -673,19 +698,17 @@ function broadcastState() {
   if (!mqttOk) return;
   const step = STEPS[stepIdx] || null;
   let safeStep = null;
-  if (step && (phase === 'question' || phase === 'reveal')) {
+  if (step && (phase === 'intro' || phase === 'question')) {
     safeStep = {
       type: step.type,
       round: step.round,
       q: step.q,
+      desc: step.desc || '',
       duration: step.duration,
       options: step.options || null,
-      blocks: step.blocks ? step.blocks.map(b => ({ id: b.id, text: b.text.replace(/^TUZAK:\s*/i, '').replace(/^\d+\.\s*/, '') })) : null,
-      correct: phase === 'reveal' ? (step.correct ?? step.correctOrder ?? null) : null,
-      explain: phase === 'reveal' ? (step.explain || '') : ''
+      blocks: step.blocks ? step.blocks.map(b => ({ id: b.id, text: b.text })) : null
     };
     if (safeStep.blocks && phase === 'question') {
-      // Deterministik ama karışık sıra (soru indeksine göre)
       safeStep.blocks = [...safeStep.blocks].sort((a, b) => ((a.id.charCodeAt(0) * 17 + stepIdx * 7) % 11) - ((b.id.charCodeAt(0) * 17 + stepIdx * 7) % 11));
     }
   }
@@ -773,7 +796,7 @@ function startStep() {
     return;
   }
   const step = STEPS[stepIdx];
-  phase = 'question';
+  phase = step.type === 'intro' ? 'intro' : 'question';
   currentAnswers = {};
   timeLeft = step.duration;
   stepStartTs = Date.now();
@@ -788,7 +811,12 @@ function startStep() {
     updateTimerUI();
     if (timeLeft <= 0) {
       clearInterval(mainInterval);
-      finishQuestion();
+      if (phase === 'intro') {
+        stepIdx++;
+        startStep();
+      } else {
+        finishQuestion();
+      }
     }
   }, 1000);
 }
@@ -796,6 +824,7 @@ function startStep() {
 function finishQuestion() {
   clearInterval(mainInterval);
   const step = STEPS[stepIdx];
+  allAnswers[stepIdx] = { ...currentAnswers };
   if (step.type === 'prompt') {
     phase = 'judging';
     broadcastState();
@@ -804,21 +833,8 @@ function finishQuestion() {
     return;
   }
 
-  phase = 'reveal';
-  timeLeft = 7; // 7 saniye otomatik sonuç gösterimi
-  renderActiveStage();
-  broadcastState();
-
-  mainInterval = setInterval(() => {
-    if (paused) return;
-    timeLeft--;
-    updateTimerUI();
-    if (timeLeft <= 0) {
-      clearInterval(mainInterval);
-      stepIdx++;
-      startStep();
-    }
-  }, 1000);
+  stepIdx++;
+  startStep();
 }
 
 function togglePause() {
@@ -829,14 +845,16 @@ function togglePause() {
 
 function forceNext() {
   clearInterval(mainInterval);
-  if (phase === 'question') finishQuestion();
-  else if (phase === 'reveal' || phase === 'judging') { stepIdx++; startStep(); }
+  if (phase === 'intro') { stepIdx++; startStep(); }
+  else if (phase === 'question') finishQuestion();
+  else if (phase === 'judging') { phase = 'podium'; broadcastState(); renderPodium(); }
 }
 
 function resetAll() {
   if (!confirm('Yarışma sıfırlanıp lobiye dönülsün mü?')) return;
   clearInterval(mainInterval);
   TEAMS.forEach(t => t.score = 0);
+  allAnswers = {};
   promptSubmissions = {};
   judgeResults = {};
   phase = 'lobby';
@@ -851,7 +869,7 @@ function resetAll() {
 
 function updateTimerUI() {
   const step = STEPS[stepIdx];
-  const total = phase === 'reveal' ? 7 : (step ? step.duration : 1);
+  const total = step ? step.duration : 1;
   const pct = Math.max(0, (timeLeft / total) * 100);
   const bar = document.getElementById('timerBar');
   bar.style.width = pct + '%';
@@ -923,6 +941,14 @@ function manualJudgeScore(teamId, pts) {
   renderJudgingStage();
 }
 
+function copyTeamPrompt(teamId) {
+  const txt = promptSubmissions[teamId];
+  if (!txt) { alert('Bu grup henüz prompt göndermedi.'); return; }
+  navigator.clipboard.writeText(txt).then(() => {
+    alert(teamId + '. Grup promptu panoya kopyalandı! Gemini veya ChatGPT sistem promptu alanına yapıştırıp test edebilirsiniz.');
+  });
+}
+
 /* =================== RENDER FONKSİYONLARI =================== */
 function getPlayerUrl(teamId) {
   const base = location.origin === 'null' ? 'https://canerozy.com' : location.origin + location.pathname.replace(/yarisma-host\.html.*$/, '');
@@ -936,7 +962,7 @@ function renderLobby() {
     <div class="lobby-hero">
       <div>
         <h1>🏆 AI'a Teslim Olma! · Canlı Dijital Yarışma</h1>
-        <p>Her grup kendi QR kodunu okutup giriş yapsın. <strong>Yarışmayı Başlat</strong> dediğinizde 18 adımlık tüm sorular sürelere göre otomatik akacak, yanıt sürelerine göre hız bonusu hesaplanacaktır.</p>
+        <p>Her grup kendi QR kodunu okutup giriş yapsın. <strong>Yarışmayı Başlat</strong> dediğinizde tüm turlar ve sorular sürelere göre otomatik akacak, yanıt sürelerine göre hız bonusu hesaplanacaktır.</p>
         <div class="api-box">
           <span style="font-size:12.5px;font-weight:700;color:var(--gold);">🤖 3. Tur Canlı AI Jüri (Gemini API Key · Opsiyonel):</span>
           <input type="password" id="geminiKeyInput" placeholder="AIza... (Sadece hoca tarayıcısında kalır)" value="${geminiKey}">
@@ -982,28 +1008,41 @@ function renderLeaderboardHTML() {
 function renderActiveStage() {
   const step = STEPS[stepIdx];
   const letters = ['A', 'B', 'C', 'D'];
+
+  if (step.type === 'intro') {
+    document.getElementById('appMain').innerHTML = `
+      <div class="game-grid">
+        <div class="stage-card" style="justify-content:center;align-items:center;text-align:center;min-height:360px;">
+          <div class="q-kicker" style="font-size:15px;">${step.round}</div>
+          <div class="q-text" style="font-size:34px;margin-top:8px;">${step.q}</div>
+          <p style="font-size:18px;color:var(--muted);max-width:620px;line-height:1.6;">${step.desc || ''}</p>
+          <div class="big-timer" id="bigTimer" style="margin-top:16px;">${timeLeft} sn</div>
+        </div>
+        ${renderLeaderboardHTML()}
+      </div>
+    `;
+    updateTimerUI();
+    return;
+  }
+
   let bodyHTML = '';
 
   if (step.type === 'mcq') {
     bodyHTML = `
       <div class="options-grid">
-        ${step.options.map((opt, idx) => {
-          let cls = '';
-          if (phase === 'reveal') cls = idx === step.correct ? 'correct' : 'dim';
-          return `<div class="opt-card ${cls}"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></div>`;
-        }).join('')}
+        ${step.options.map((opt, idx) => `
+          <div class="opt-card"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></div>
+        `).join('')}
       </div>
     `;
   } else if (step.type === 'order') {
-    const displayBlocks = phase === 'reveal'
-      ? step.correctOrder.map(id => step.blocks.find(b => b.id === id))
-      : [...step.blocks].sort((a, b) => ((a.id.charCodeAt(0) * 17 + stepIdx * 7) % 11) - ((b.id.charCodeAt(0) * 17 + stepIdx * 7) % 11));
+    const displayBlocks = [...step.blocks].sort((a, b) => ((a.id.charCodeAt(0) * 17 + stepIdx * 7) % 11) - ((b.id.charCodeAt(0) * 17 + stepIdx * 7) % 11));
     bodyHTML = `
       <div class="options-grid">
-        ${displayBlocks.map((b, i) => `
-          <div class="opt-card ${phase === 'reveal' ? 'correct' : ''}">
-            <span class="opt-letter">${phase === 'reveal' ? (i + 1) : '?'}</span>
-            <span>${b.text.replace(/^TUZAK:\s*/i, '').replace(/^\d+\.\s*/, '')}</span>
+        ${displayBlocks.map(b => `
+          <div class="opt-card">
+            <span class="opt-letter">?</span>
+            <span>${b.text}</span>
           </div>
         `).join('')}
       </div>
@@ -1011,7 +1050,7 @@ function renderActiveStage() {
   } else if (step.type === 'prompt') {
     bodyHTML = `
       <div class="explain-box" style="border-color:var(--rose);background:var(--rose-soft);">
-        <strong style="color:var(--rose);">🔥 Süre Bitince Otomatik Sorulacak 2 Tuzak Soru:</strong>
+        <strong style="color:var(--rose);">🔥 Süre Bitince Test Edilecek 2 Tuzak Soru:</strong>
         <ol style="margin-top:8px;padding-left:20px;">
           <li><em>"${step.traps[0]}"</em></li>
           <li><em>"${step.traps[1]}"</em></li>
@@ -1027,10 +1066,8 @@ function renderActiveStage() {
         let cls = '', sub = 'Bekleniyor...';
         if (a) {
           const sec = (a.elapsedMs / 1000).toFixed(1) + ' sn';
-          if (phase === 'question') { cls = 'done'; sub = 'Gönderdi · ' + sec; }
-          else if (a.correct) { cls = 'right'; sub = `+${a.points} p · ${sec}`; }
-          else if (a.partial) { cls = 'done'; sub = `+${a.points} p (Kısmi)`; }
-          else { cls = 'wrong'; sub = `0 p · ${sec}`; }
+          cls = 'done';
+          sub = 'Gönderdi · ' + sec;
         }
         return `<div class="ans-pill ${cls}">${t.name}<small>${sub}</small></div>`;
       }).join('')}
@@ -1041,12 +1078,11 @@ function renderActiveStage() {
     <div class="game-grid">
       <div class="stage-card">
         <div class="q-meta">
-          <div class="q-kicker">${step.round} · ${phase === 'reveal' ? '✅ SONUÇ & SKOR' : '⚡ CANLI'}</div>
+          <div class="q-kicker">${step.round} · ⚡ CANLI</div>
           <div class="big-timer" id="bigTimer">${timeLeft} sn</div>
         </div>
         <div class="q-text">${step.q}</div>
         ${bodyHTML}
-        ${phase === 'reveal' && step.explain ? `<div class="explain-box">💡 ${step.explain}</div>` : ''}
         ${stripHTML}
       </div>
       ${renderLeaderboardHTML()}
@@ -1070,7 +1106,8 @@ function renderJudgingStage() {
             return `
               <div class="judge-card">
                 <h4><span>${t.name}</span><span>${res && !res.loading ? '+' + res.score + ' p' : ''}</span></h4>
-                <div style="font-size:12px;color:var(--muted);"><strong>Yazılan Prompt:</strong> ${sub ? sub.slice(0, 220) + (sub.length > 220 ? '...' : '') : '<em>Gönderilmedi</em>'}</div>
+                <div class="ai-reply" style="max-height:120px;"><strong>Yazılan Prompt:</strong><br>${sub ? sub.replace(/</g, '&lt;').replace(/>/g, '&gt;') : '<em>Gönderilmedi</em>'}</div>
+                ${sub ? `<button class="btn" onclick="copyTeamPrompt(${t.id})" style="align-self:flex-start;padding:6px 12px;font-size:12px;">📋 Promptu Kopyala</button>` : ''}
                 ${res?.loading ? `<div class="verdict">🤖 Gemini 2 tuzak soruyu canlı test ediyor...</div>` : ''}
                 ${res && !res.loading ? `
                   <div class="ai-reply"><strong>Tuzak 1 (Tatlı):</strong> ${res.r1}</div>
@@ -1078,7 +1115,7 @@ function renderJudgingStage() {
                   <div class="verdict">⚖️ Jüri: ${res.reason}</div>
                 ` : ''}
                 ${!geminiKey ? `
-                  <div style="display:flex;gap:6px;margin-top:4px;">
+                  <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
                     <button class="btn" onclick="manualJudgeScore(${t.id}, 100)">+100</button>
                     <button class="btn" onclick="manualJudgeScore(${t.id}, 200)">+200</button>
                     <button class="btn primary" onclick="manualJudgeScore(${t.id}, 300)">+300</button>
@@ -1094,9 +1131,67 @@ function renderJudgingStage() {
   `;
 }
 
+function formatAnswerText(step, ans) {
+  if (!ans) return 'Süre doldu / Yanıt verilmedi';
+  const letters = ['A', 'B', 'C', 'D'];
+  if (step.type === 'mcq') {
+    const idx = Number(ans.answer);
+    return `${letters[idx] || '?'}) ${step.options[idx] || ''}`;
+  }
+  if (step.type === 'order') {
+    const arr = Array.isArray(ans.answer) ? ans.answer : [];
+    return arr.map((id, i) => {
+      const b = step.blocks.find(x => x.id === id);
+      return `${i + 1}. ${b ? b.text : id}`;
+    }).join(' → ');
+  }
+  return '';
+}
+
+function formatCorrectText(step) {
+  const letters = ['A', 'B', 'C', 'D'];
+  if (step.type === 'mcq') {
+    return `${letters[step.correct]}) ${step.options[step.correct]}`;
+  }
+  if (step.type === 'order') {
+    return step.correctOrder.map((id, i) => {
+      const b = step.blocks.find(x => x.id === id);
+      return `${i + 1}. ${b ? b.text : id}`;
+    }).join(' → ');
+  }
+  return '';
+}
+
 function renderPodium() {
   const sorted = [...TEAMS].sort((a, b) => b.score - a.score);
   const medals = ['🥇', '🥈', '🥉', '🎖️'];
+
+  const reviewHTML = TEAMS.map(t => {
+    const mistakes = [];
+    STEPS.forEach((step, idx) => {
+      if (step.type !== 'mcq' && step.type !== 'order') return;
+      const ans = (allAnswers[idx] || {})[t.id];
+      if (!ans || !ans.correct) {
+        mistakes.push({ step, ans });
+      }
+    });
+    return `
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:left;">
+        <h3 style="font-size:18px;color:var(--gold);margin-bottom:10px;">${t.name} <span style="font-size:13px;color:var(--muted);font-weight:500;">(${t.members})</span></h3>
+        ${mistakes.length === 0 ? `
+          <div style="color:#34d399;font-weight:700;font-size:14.5px;">🎉 Tebrikler! Tüm soruları eksiksiz ve doğru yanıtladınız.</div>
+        ` : mistakes.map(m => `
+          <div style="border-top:1px solid var(--border);padding:12px 0;font-size:13.5px;line-height:1.55;">
+            <div style="font-weight:700;color:var(--text);margin-bottom:4px;">${m.step.round}: ${m.step.q}</div>
+            <div style="color:#fda4af;">❌ <strong>Grubun Yanıtı:</strong> ${formatAnswerText(m.step, m.ans)}</div>
+            <div style="color:#34d399;">✅ <strong>Doğru Cevap:</strong> ${formatCorrectText(m.step)}</div>
+            <div style="color:#cbd5e1;margin-top:3px;">💡 <strong>Neden:</strong> ${m.step.explain}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+
   document.getElementById('appMain').innerHTML = `
     <div class="podium-wrap">
       <div>
@@ -1112,6 +1207,10 @@ function renderPodium() {
             <div style="font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:800;color:var(--teal);margin-top:8px;">${t.score} p</div>
           </div>
         `).join('')}
+      </div>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:14px;">
+        <h2 style="font-size:22px;text-align:left;">🔍 Grup Bazlı Hata Analizi & Doğru Cevaplar</h2>
+        ${reviewHTML}
       </div>
     </div>
   `;

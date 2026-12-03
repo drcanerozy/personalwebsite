@@ -384,9 +384,21 @@ function renderStage() {
     return;
   }
 
+  if (lastState.phase === 'intro' && lastState.step) {
+    el.innerHTML = `
+      <div class="card" style="text-align:center;padding:34px 22px;">
+        <div class="kicker">${lastState.step.round}</div>
+        <div class="q-title" style="font-size:22px;">${lastState.step.q}</div>
+        <p style="color:var(--muted);font-size:15px;line-height:1.55;">${lastState.step.desc || ''}</p>
+        <div class="banner">⏳ Birazdan sorular başlıyor...</div>
+      </div>
+    `;
+    return;
+  }
+
   const step = lastState.step;
   const sub = submittedSteps[lastState.stepIdx];
-  const isReveal = lastState.phase === 'reveal';
+  const isReveal = false;
   const letters = ['A', 'B', 'C', 'D'];
 
   if (step.type === 'mcq') {
@@ -455,7 +467,7 @@ function renderStage() {
         ${sub ? `
           <div class="banner">✅ Sistem Promptunuz ${(sub.elapsedMs/1000).toFixed(1)} saniyede gönderildi! Süre bitince projektörde canlı test edilecek.</div>
         ` : `
-          <textarea id="promptInput" placeholder="Rol, kısıtlamalar (alerji, laktoz, sadece kettle + mini dolap, bütçe) ve halüsinasyon engelleme kurallarınızı buraya yazın..."></textarea>
+          <textarea id="promptInput" placeholder=""></textarea>
           <button class="primary-btn" onclick="submitPrompt()">🚀 Sistem Promptunu Gönder</button>
         `}
       </div>
