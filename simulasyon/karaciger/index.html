@@ -949,9 +949,9 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
             <h3>Vaka 2: İbrahim Bey (58, E)</h3>
             <p>Dekompanse Karaciğer Sirozu — Yatan hasta başı tepsi, yatak ucu çizelge, kuru ağırlık ve order yönetimi + servis konsültasyon/telefon krizleri.</p>
             <div class="case-highlights">
-              <span class="ch-tag">Kuru / İdeal Ağırlık</span>
+              <span class="ch-tag">RFH-NPT &amp; GLIM Malnütrisyon</span>
               <span class="ch-tag">Siroz Değişim &amp; Gece Öğünü</span>
-              <span class="ch-tag">NCP (ADIME) &amp; Diyet Order</span>
+              <span class="ch-tag">EN Başlama (Varis/Asit) &amp; Takip</span>
               <span class="ch-tag">🔔 3 Hızlı Nöbet Sorusu</span>
             </div>
           </div>
@@ -2363,10 +2363,11 @@ const SIROZ_LABS = [
   ['Albümin', '2,6', 'g/dL', '3,5 – 5,2', 'L'],
   ['AST / ALT', '68 / 52', 'U/L', '< 35', 'H'],
   ['Total bilirubin', '2,7', 'mg/dL', '0,3 – 1,2', 'H'],
+  ['INR', '1,65', '', '0,8 – 1,2', 'H'],
   ['Sodyum (Na)', '131', 'mmol/L', '136 – 145', 'L'],
-  ['Potasyum (K)', '4,4', 'mmol/L', '3,5 – 5,1', ''],
+  ['Potasyum (K)', '4,1', 'mmol/L', '3,5 – 5,1', ''],
+  ['Fosfat (P)', '2,4', 'mg/dL', '2,5 – 4,5', 'L'],
   ['Açlık glukozu', '134', 'mg/dL', '70 – 100', 'H'],
-  ['Kreatinin', '0,72', 'mg/dL', '0,7 – 1,2', ''],
   ['25-OH Vitamin D', '12', 'ng/mL', '30 – 100', 'L'],
   ['Plazma Çinko', '54', 'µg/dL', '70 – 120', 'L']
 ];
@@ -2735,15 +2736,15 @@ const CASE_STATIONS = {
 
     // --- DİYETİSYEN REFERANS KARTI (İLAÇ/DİÜRETİK TABELASI YERİNE SAF BESLENME & ASİT REFERANSI!) ---
     ivpole: {
-      icon: '📋', title: 'Siroz Beslenme İlkeleri ve Kuru Ağırlık Referans Kartı', wide: true,
+      icon: '📋', title: 'Siroz Beslenme İlkeleri ve Klinik Nütrisyon Referans Kartı', wide: true,
       render(b) {
-        b.innerHTML = '<div class="doc"><h6>BES317 Sirozda Tıbbi Beslenme Tedavisi Özeti (ESPEN / EASL)</h6>' +
+        b.innerHTML = '<div class="doc"><h6>BES317 Sirozda TBT ve Klinik Nütrisyon Özeti (ESPEN / EASL)</h6>' +
           '<table><tr><th>Konu</th><th>Klinik Beslenme İlkesi</th></tr>' +
+          '<tr><td><b>Tarama &amp; GLIM</b></td><td>Sıvı birikimini hesaba katan <b>RFH-NPT</b> (veya kuru ağırlıklı NRS-2002) kullanılır. Asitte BKİ ve albümin yanıltıcıdır; kas/fonksiyon için <b>MUAC ve el kavrama gücü</b> esas alınır.</td></tr>' +
           '<tr><td><b>Kuru / Baz Ağırlık</b></td><td>Asit sıvı payı: <b>Hafif %5 · Orta %10 · Ağır %15</b>; iki taraflı periferik ödem varsa <b>+%5</b> daha tartı ağırlığından düşülür <i>(veya yaşa göre ideal ağırlık kullanılabilir)</i>.</td></tr>' +
-          '<tr><td><b>Enerji Hedefi</b></td><td>Obez olmayan sirozda <b>30–35 kcal/kg</b> (kuru veya ideal ağırlık üzerinden; malnütrisyonda 30–40 kcal/kg).</td></tr>' +
-          '<tr><td><b>Protein Hedefi</b></td><td><b>1,2–1,5 g/kg/gün</b> — <b>Hepatik ensefalopatide (HE) dahi protein kısıtlanmaz!</b> İskelet kası amonyağı temizleyen ana yedek dokudur.</td></tr>' +
-          '<tr><td><b>Öğün Düzeni</b></td><td>Glikojen deposu küçüldüğü için gece açlığı kas yıkar: <b>5–6 küçük öğün + Geç Akşam / Gece Ara Öğünü (19:00–22:00)</b> verilir.</td></tr>' +
-          '<tr><td><b>Sodyum ve Lezzet</b></td><td>Asit/ödemde ılımlı kısıtlama: <b>≤ 2000 mg Na/gün (≈ 5 g tuz)</b>. Yemeği reddetmemesi için limon, kekik, nane, kimyon, sarımsakla lezzetlendirilir.</td></tr></table></div>';
+          '<tr><td><b>Enerji &amp; Protein</b></td><td>Obez olmayan sirozda <b>30–35 kcal/kg</b> ve <b>1,2–1,5 g/kg/gün protein</b> — <b>Hepatik ensefalopatide (HE) dahi protein kısıtlanmaz!</b></td></tr>' +
+          '<tr><td><b>Öğün &amp; Sodyum</b></td><td><b>5–6 küçük öğün + Geç Akşam Ara Öğünü (19:00–22:00)</b>. Asitte <b>≤ 2000 mg Na/gün (≈ 5 g tuz)</b>; limon ve baharatlarla lezzetlendirilir.</td></tr>' +
+          '<tr><td><b>Beslenme Desteği (ONS → EN → PN)</b></td><td>Oral diyet yetmezse 1. basamak <b>geç akşam ONS (≥1,5 kcal/mL)</b>; yine yetmezse <b>ince çaplı NG ile EN</b>. Kanamasız <b>özofagus varisi NG için engel değildir</b>; ancak <b>asit ve INR &gt;1,5 varlığında PEG kontrendikedir</b>.</td></tr></table></div>';
       }
     },
 
@@ -2870,10 +2871,20 @@ const CASE_STATIONS = {
             ],
             hint: '71,4–74 kg üzerinden 30–35 kcal/kg (veya klasik HB×1,3 / pratik ortalama) ≈ 2050–2500 kcal/gün · Protein: 1,2–1,5 g/kg ≈ 85–110 g/gün.',
             solution: 'Hedef Enerji: <b>2100–2500 kcal/gün</b> (30–35 kcal/kg) · Hedef Protein: <b>86–110 g/gün</b> (1,2–1,5 g/kg).'
+          },
+          {
+            kind: 'choice', id: 'sr_glim', title: '3. Sirozda Malnütrisyon Taraması (RFH-NPT) ve GLIM Değerlendirmesi',
+            prompt: 'Asit ve ödemi olan bu hastada malnütrisyon taraması ve GLIM tanı kriterlerini nasıl uygularsın?',
+            hint: 'Sıvı tutulumunun tartı/BKİ\'yi nasıl yanılttığını, albüminin rolünü ve GLIM\'in fenotipik + etiyolojik eşleşmesini düşün.',
+            items: [
+              { v: 1, t: 'Sıvı birikimini hesaba katan siroza özgü RFH-NPT (veya kuru ağırlıklı NRS-2002) ile yüksek risk saptanır. Asit tartı/BKİ\'yi yapay yükselttiği için GLIM\'de fenotipik kriter olarak sıvıdan etkilenmeyen azalmış kas kütlesi/fonksiyonu (MUAC 21,5 cm, şakak-klavikula erimesi, el kavrama 19 kg), etiyolojik kriter olarak da >1–2 haftadır <%50 besin alımı ve kronik hastalık inflamasyonu eşleştirilerek Ağır Malnütrisyon tanısı konur.', why: 'Konu 4 Slayt 88–92 & GLIM kılavuzu ile birebir uyumlu klinik nütrisyon değerlendirmesi.' },
+              { v: 0, t: 'Servis tartısına göre BKİ 28,4 kg/m² (>20) çıktığı için GLIM fenotipik kriteri karşılanmaz; hastada malnütrisyon yoktur, kiloludur.', why: 'Asit ve ödem tartı BKİ\'sini yapay olarak yüksek gösterir ve sarkopenik/ağır malnütrisyonu maskeler!' },
+              { v: 0, t: 'GLIM malnütrisyon tanısı koymak için başka hiçbir ölçüme bakmadan serum albüminin <3,5 g/dL olması tek başına yeterlidir.', why: 'Albümin GLIM fenotipik kriteri değildir; sirozda karaciğer sentez kaybını ve inflamasyonu yansıtır.' }
+            ]
           }
         ]);
       },
-      expert() { return `2. Adım tamamlandı! Belirlediğin <b>${G().targetKcal} kcal</b> hedefi 3. adımdaki Siroz Değişim Tablosuna aktarıldı.`; }
+      expert() { return `2. Adım tamamlandı! Malnütrisyon değerlendirmen kaydedildi ve <b>${G().targetKcal} kcal</b> hedefi 3. adımdaki Siroz Değişim Tablosuna aktarıldı.`; }
     },
 
     // --- 3. ÇEKİRDEK MÜHÜR: SİROZ DEĞİŞİM TABLOSU, ÖĞÜN PLANI VE GECE ARA ÖĞÜNÜ ---
@@ -2986,11 +2997,11 @@ const CASE_STATIONS = {
       expert() { return 'Biyokimya yorumun (albümin tuzağı ve sodyum yönetimi) kaydedildi!'; }
     },
 
-    // --- 4. ÇEKİRDEK MÜHÜR: NCP PES TANISI, DİYET ORDER REVİZYONU VE ONS BASAMAĞI ---
+    // --- 4. ÇEKİRDEK MÜHÜR: NCP PES TANISI, DİYET ORDER, EN BAŞLAMA (VARİS/ASİT) VE TAKİP ---
     cow_order: {
-      icon: '🗄️', short: '4. ADIME & Order', title: '4. Adım (NCP-D & I/M) — PES Beslenme Tanısı ve Hastane Diyet Order\'ı', wide: true,
+      icon: '🗄️', short: '4. Order, EN & Takip', title: '4. Adım (NCP-D, I & M/E) — PES Tanısı, Diyet Order\'ı, EN Başlama (Varis/Asit) ve Klinik Nütrisyon Takibi', wide: true,
       render(b) {
-        const ord = '<div class="order-alert"><b>Sistemdeki Aktif Hatalı Order:</b> <code>40 g/gün Düşük Protein, 0 mg Sıfır Tuzlu Haşlama, 3 Ana Öğün</code></div>';
+        const ord = '<div class="order-alert"><b>Sistemdeki Aktif Hatalı Order:</b> <code>40 g/gün Düşük Protein, 0 mg Sıfır Tuzlu Haşlama, 3 Ana Öğün</code><br><span class="small">Bu istasyonda önce hatalı servis order\'ını düzeltip ONS basamağını tanımlayacak, ardından <b>48. saat izleminde</b> oral + ONS alımı yetersiz kalan hastada <b>özofagus varisi + asit/INR</b> tablosuna göre <b>Enteral Nütrisyon (EN)</b> kararını ve klinik takip protokolünü kuracaksın.</span></div>';
         stdRender(b, 'cow_order', ord, () => [
           {
             kind: 'choice', id: 'sr_or2', title: '1. Yatan Hasta PES Beslenme Tanısı',
@@ -3002,17 +3013,40 @@ const CASE_STATIONS = {
             ]
           },
           {
-            kind: 'choice', id: 'sr_or1', title: '2. Yeni Servis Diyet Order\'ı ve Beslenme Desteği Basamağı',
-            prompt: 'Mevcut hatalı order\'ı iptal edip mutfak ve servis sistemine tanımlayacağın doğru beslenme planı hangisidir?',
+            kind: 'choice', id: 'sr_or1', title: '2. Yeni Servis Diyet Order\'ı ve ONS Basamağı',
+            prompt: 'Mevcut hatalı order\'ı iptal edip mutfak ve servis sistemine tanımlayacağın doğru ilk basamak beslenme planı hangisidir?',
             hint: 'Yüksek protein (1,2–1,5 g/kg), ılımlı sodyum (≤2000 mg Na) + baharat/limonla lezzetlendirme, 5–6 öğün + gece ara öğünü ve yetersiz alımda ONS basamağını kontrol et.',
             items: [
               { v: 1, t: 'Yüksek Proteinli (1,2–1,5 g/kg ≈ 86–110 g/gün), Yeterli Enerjili (' + G().targetKcal + ' kcal, T2DM uyumlu kompleks CHO), Ilımlı Sodyum Kısıtlı (≤2000 mg Na ≈ 5 g tuz; limon ve baharatlarla lezzetlendirilmiş), 6 Küçük Öğün + Saat 22:00 Gece Ara Öğünü; tepsi tüketimi hedefi karşılamazsa (<%60) geç akşam yüksek proteinli/1,5 kcal/mL ONS eklenmesi.', why: 'ESPEN / EASL kılavuzlarına ve BES317 ders ilkelerine tam uyumlu diyet order\'ı.' },
               { v: 0, unsafe: true, t: '40 g Düşük Proteinli, Sıfır Tuzlu 3 Öğün rejimin aynen sürdürülmesi.', why: 'İyatrojenik malnütrisyon, sarkopeni ve HE kötüleşmesine yol açar.' }
             ]
+          },
+          {
+            kind: 'choice', id: 'sr_en_route', title: '3. 48. Saat İzlem — EN Başlama, Özofagus Varisi ve Asit/INR Kuralları',
+            prompt: 'Diyet revizyonu ve gece ONS desteğine rağmen 48. saat izleminde İbrahim Bey\'in toplam oral + ONS alımı hedef enerjinin %35\'inde kaldı. Endoskopi notunda "Evre 1 kanamasız özofagus varisi (yakın zamanlı bant ligasyonu yok)", batında orta düzeyde asit, biyokimyada INR: 1,65 ve aktif çalışan GİS mevcut. Klinik nütrisyon basamağında doğru karar hangisidir?',
+            hint: 'ESPEN siroz ilkelerini hatırla: 1) Kanamasız özofagus varisi ince çaplı NG tüpe engel midir? 2) Asit ve INR >1,5 varlığında PEG açılır mı? 3) Çalışan bağırsak varken doğrudan TPN\'ye atlanır mı?',
+            items: [
+              { v: 1, t: 'Kanamasız özofagus varisleri ince çaplı (8–10 Fr) nazogastrik (NG) beslenme tüpü için kontrendikasyon DEĞİLDİR (ESPEN Öneri 62–63). Orta düzey asit ve koagülopati (INR 1,65 > 1,5) nedeniyle PEG kontrendikedir (peritonit, asit kaçağı ve kanama riski; ESPEN Öneri 64); çalışan GİS varken PN\'ye atlanmaz ve ince çaplı NG tüple tamamlayıcı Enteral Nütrisyon (EN) planlanır.', why: 'ESPEN / EASL Karaciğer Kılavuzu (Konu 4 Slayt 110–116): Kanamasız variste ince çaplı NG güvenlidir; asit ve INR >1,5\'te PEG kontrendikedir; GİS çalışıyorsa ilk tercih EN\'dir.' },
+              { v: 0, unsafe: true, t: 'Özofagus varisi olan hastada nazogastrik tüp varis kanamasını tetikleyeceği için kesin kontrendikedir; çalışan bağırsağa rağmen doğrudan santral kateterle TPN (Total Parenteral Nütrisyon) başlanmalıdır.', why: 'Aktif kanama veya yeni bant ligasyonu yoksa özofagus varisi ince çaplı NG tüp için kontrendikasyon değildir! Çalışan GİS\'i devre dışı bırakıp TPN\'ye geçmek kateter sepsisi ve kolestaz riskini artırır.' },
+              { v: 0, unsafe: true, t: 'Nazogastrik tüp hastayı rahatsız edeceği için orta düzey asit ve INR 1,65 tablosuna bakılmaksızın hemen perkütan endoskopik gastrostomi (PEG) açılmalıdır.', why: 'Asit ve koagülopati (INR > 1,5) varlığında PEG açılması asit sızıntısı, bakteriyel peritonit ve portal hipertansif gastrik kanama riski nedeniyle kontrendikedir (ESPEN Öneri 64)!' }
+            ]
+          },
+          {
+            kind: 'multi', id: 'sr_en_follow', title: '4. Sirozda EN Ürün Seçimi, Başlangıç ve Klinik Nütrisyon Takibi',
+            prompt: 'İnce çaplı NG tüple enteral nütrisyona geçilen İbrahim Bey\'de ürün seçimi, uygulama güvenliği ve klinik nütrisyon takibi için doğru olan 3 ilkeyi seç:',
+            min: 3, max: 3, pass: 0.95,
+            hint: '1) Asit/sıvı yükü nedeniyle enerji yoğun (≥1,5 kcal/mL) yüksek proteinli polimerik ürün, 2) Fosfat 2,4 mg/dL iken Refeeding önlemi (Tiamin + kademeli hız + P/K/Mg/glukoz), 3) Yatak başı 30–45°, 30 mL su yıkaması ve dışkılama/HE izlemi.',
+            items: [
+              { v: 1, t: 'Ürün seçimi: Asit ve sıvı yükünü artırmamak için enerji yoğun (≥1,5 kcal/mL), yüksek proteinli (1,2–1,5 g/kg hedefine uygun) ve düşük sodyumlu standart polimerik ürün seçilir; yalnızca standart proteine rağmen dirençli aşikar HE gelişirse BCAA\'dan zengin ürüne geçilir.', why: 'Konu 4 Slayt 112 & 115: Sıvı kısıtlı/asitli sirozda konsantre (≥1,5 kcal/mL) yüksek proteinli polimerik formül ilk tercihtir.' },
+              { v: 1, t: 'Refeeding önlemi ve kademeli başlangıç: Ağır malnütrisyon ve sınırda düşük fosfat (P: 2,4 mg/dL) nedeniyle beslenme öncesi Tiamin (B1 vitamini) desteği planlanır; EN düşük hızda kademeli başlatılır ve ilk 72 saatte Fosfat (P), Potasyum (K), Magnezyum (Mg) ile kan şekeri yakından izlenir.', why: 'Uzamış açlık/ağır malnütrisyonda hızlı besleme hipofosfatemi ve Wernicke ensefalopatisi tetikler; önce tiamin + kademeli artış + P/K/Mg takibi şarttır.' },
+              { v: 1, t: 'Uygulama ve günlük takip: Aspirasyonu önlemek için yatak başı 30–45° yüksek tutulur, ilaçlar ürünle karıştırılmadan önce/sonra 30 mL su ile tüp yıkanır; günlük oral+EN toplam alım, batın distansiyonu, günde 2–3 yumuşak dışkılama ve HE durumu izlenir.', why: 'BES317 Klinik Nütrisyon & Siroz takip protokolü: 30–45° pozisyon, ayrı su yıkaması, GİS toleransı ve günde 2–3 yumuşak dışkılama/HE takibi.' },
+              { v: -1, unsafe: true, t: 'Eksik kaloriyi bir günde kapatmak için ilk saatten hedef enerjinin %130\'u hızla verilmeli ve amonyak yükselmesin diye 0,4 g/kg düşük proteinli formül seçilmelidir.', why: 'Aşırı hızlı besleme ağır refeeding sendromuna, düşük proteinli ürün ise kas yıkımı ve HE kötüleşmesine yol açar!' },
+              { v: -1, unsafe: true, t: 'Aspirasyon riski yalnızca yoğun bakımda önemli olduğu için hasta düz (0°) yatırılabilir ve ezilen tüm ilaçlar doğrudan enteral torbanın içine karıştırılabilir.', why: '0° yatış aspirasyon pnömonisine, ilaçları torbaya karıştırmak ise tüp tıkanmasına ve ilaç-besin geçimsizliğine neden olur!' }
+            ]
           }
         ]);
       },
-      expert() { return '4 çekirdek NCP adımı tamamlandı! Viziti kapatmadan önce 📋 Beslenme & GİS Çizelgesini ve 💻 Biyokimya Ekranını incelediğinden emin ol.'; }
+      expert() { return '4 çekirdek NCP ve Klinik Nütrisyon adımı tamamlandı! Viziti kapatmadan önce 📋 Beslenme & GİS Çizelgesini ve 💻 Biyokimya Ekranını incelediğinden emin ol.'; }
     },
 
     door: {
@@ -3030,6 +3064,11 @@ function statusOfTask(st, taskId, requiredStation) {
   const ft = st.firstTry[taskId];
   if (!ft) return 'fail';
   return ft.ok ? 'pass' : 'retry';
+}
+
+function combineStatus(a, b) {
+  if (a === 'fail' || b === 'fail') return 'fail';
+  return (a === 'pass' && b === 'pass') ? 'pass' : 'retry';
 }
 
 function badgeHtml(status) {
@@ -3137,13 +3176,15 @@ function openReportCard() {
 
     checklist = [
       { t: 'Kuru/ideal ağırlık (71–74 kg) seçildi', s: statusOfTask(st, 'sr_bd1', 'bedside') },
+      { t: 'RFH-NPT & GLIM ağır malnütrisyon tanısı', s: statusOfTask(st, 'sr_glim', 'bedside') },
       { t: 'HE\'de protein kısıtlaması reddedildi', s: statusOfTask(st, 'sr_iv1', 'wife') },
       { t: '%25 tüketim & kabızlık ipucu yakalandı', s: statusOfTask(st, 'sr_ch1', 'chart') },
       { t: 'Yüksek protein (1,2–1,5 g/kg) planlandı', s: statusOfTask(st, 'sr_bd2', 'bedside') },
-      { t: 'Siroz değişim tablosu hedefle uyumlu', s: statusOfTask(st, 'sr_ex', 'tray') },
-      { t: 'Saat 22:00 Gece Ara Öğünü kuruldu', s: statusOfTask(st, 'sr_les', 'tray') },
+      { t: 'Siroz değişim tablosu & 22:00 gece öğünü', s: combineStatus(statusOfTask(st, 'sr_ex', 'tray'), statusOfTask(st, 'sr_les', 'tray')) },
       { t: 'Albümin & Na 131 tuzakları doğru okundu', s: statusOfTask(st, 'sr_hb1', 'cow_hbys') },
-      { t: 'PES ve yeni servis diyet order\'ı doğru', s: (statusOfTask(st, 'sr_or1', 'cow_order') === 'pass' && statusOfTask(st, 'sr_or2', 'cow_order') === 'pass') ? 'pass' : 'retry' }
+      { t: 'PES ve yeni servis diyet order\'ı doğru', s: combineStatus(statusOfTask(st, 'sr_or1', 'cow_order'), statusOfTask(st, 'sr_or2', 'cow_order')) },
+      { t: 'EN yolu: Kanamasız variste NG / Asitte PEG yok', s: statusOfTask(st, 'sr_en_route', 'cow_order') },
+      { t: 'EN ürün (1,5 kcal/mL), Refeeding & takip', s: statusOfTask(st, 'sr_en_follow', 'cow_order') }
     ];
 
     rubric = [
@@ -3154,32 +3195,38 @@ function openReportCard() {
         key: '<b>ESPEN / EASL Anahtarı:</b> Hepatik ensefalopatide protein kısıtlanmaz (<code>1,2–1,5 g/kg/gün</code>). İskelet kası amonyağı temizleyen yedek dokudur; proteini kesmek ve 13,5 saat gece aç bırakmak kas yıkımını hızlandırır.'
       },
       {
-        title: '2 · Kuru / İdeal Ağırlık ve Siroz Enerji-Protein Gereksinimi',
-        s: (statusOfTask(st, 'sr_bd1', 'bedside') === 'pass' && statusOfTask(st, 'sr_bd2', 'bedside') === 'pass') ? 'pass' : 'retry',
-        you: (st.saved.sr_bd1 || '—') + '<br>' + (st.saved.sr_bd2 || ''),
-        key: '<b>Beklenen:</b> 84,0 kg\'dan %15 sıvı düşülerek <b>71,4 kg kuru ağırlık</b> (veya <b>71–74 kg ideal ağırlık</b>) baz alınır. Enerji: <b>30–35 kcal/kg (~2100–2500 kcal)</b> · Protein: <b>1,2–1,5 g/kg (~86–110 g/gün)</b>. Sarkopeni MUAC (21,5 cm) ve el kavramayla (19 kg) izlenir.'
+        title: '2 · Kuru / İdeal Ağırlık, Enerji-Protein ve RFH-NPT / GLIM Malnütrisyon Tanısı',
+        s: combineStatus(combineStatus(statusOfTask(st, 'sr_bd1', 'bedside'), statusOfTask(st, 'sr_bd2', 'bedside')), statusOfTask(st, 'sr_glim', 'bedside')),
+        you: (st.saved.sr_bd1 || '—') + '<br>' + (st.saved.sr_bd2 || '—') + '<br>RFH-NPT &amp; GLIM: ' + (st.firstTry.sr_glim ? (st.firstTry.sr_glim.ok ? 'İlk denemede doğru' : 'İpucuyla düzeltildi') : '—'),
+        key: '<b>Beklenen:</b> 84,0 kg\'dan %15 sıvı düşülerek <b>71,4 kg kuru ağırlık</b> (veya <b>71–74 kg ideal ağırlık</b>) baz alınır; enerji <b>30–35 kcal/kg (~2100–2500 kcal)</b>, protein <b>1,2–1,5 g/kg (~86–110 g/gün)</b>. Sıvı tutulumunu hesaba katan <b>RFH-NPT</b> ile tarama yapılır; tartı BKİ\'si ve albümin tuzağına düşmeden sıvıdan bağımsız kas kaybı (<b>MUAC 21,5 cm, el kavrama 19 kg</b>) + <b>&lt;%50 alım ve kronik inflamasyon</b> eşleştirilerek GLIM Ağır Malnütrisyon tanısı konur.'
       },
       {
         title: '3 · Siroz Değişim Tablosu ve Saat 22:00 Gece Ara Öğünü (NCP-I)',
-        s: (statusOfTask(st, 'sr_ex', 'tray') === 'pass' && statusOfTask(st, 'sr_les', 'tray') === 'pass') ? 'pass' : 'retry',
+        s: combineStatus(statusOfTask(st, 'sr_ex', 'tray'), statusOfTask(st, 'sr_les', 'tray')),
         you: `Hedefin: <b>${st.targetKcal} kcal</b> · Değişim: Süt ${ex.milk}, Et ${ex.meat}, EYG ${ex.bread}, Sebze ${ex.veg}, Meyve ${ex.fruit}, Yağ ${ex.fat}, Y.Tohum ${ex.nut||0} → <b>${T.kcal} kcal, ${T.p}g P</b><br>22:00 Gece Öğünü: ${st.saved.sr_les || '—'}`,
         key: '<b>Beklenen:</b> Değişim tablosunun hedef enerjiyi (±95 kcal) ve yüksek proteini (≥82 g) sağlaması; ayrıca gece glukoneogenezini/kas yıkımını durdurmak için saat 22:00\'ye CHO + protein içeren düşük sodyumlu (≤350 mg Na) ara öğün veya ONS eklenmesi.'
       },
       {
         title: '4 · Yatak Ucu Çizelgesi ve Biyokimya Tuzakları (Albümin & Sodyum 131)',
-        s: (statusOfTask(st, 'sr_ch1', 'chart') === 'pass' && statusOfTask(st, 'sr_hb1', 'cow_hbys') === 'pass') ? 'pass' : (!st.done.chart || !st.done.cow_hbys ? 'fail' : 'retry'),
+        s: combineStatus(statusOfTask(st, 'sr_ch1', 'chart'), statusOfTask(st, 'sr_hb1', 'cow_hbys')),
         you: `Çizelge: ${st.done.chart ? 'İncelendi' : 'Açılmadı'} · Biyokimya: ${st.done.cow_hbys ? 'İncelendi' : 'Açılmadı'}`,
         key: '<b>Beklenen:</b> Tepsinin %25 yenmesi ve 38s kabızlık/laktüloz yanılgısı yakalanır. Albümin (2,6) tek başına beslenme göstergesi değildir; Na 131 seyrelme hiponatremisinde yemeğe ekstra tuz eklenmez (≤2000 mg Na sürer), Na ≥125 iken su kısıtlanmaz.'
       },
       {
-        title: '5 · PES Beslenme Tanısı ve Hastane Diyet Order Revizyonu',
-        s: (statusOfTask(st, 'sr_or1', 'cow_order') === 'pass' && statusOfTask(st, 'sr_or2', 'cow_order') === 'pass') ? 'pass' : 'retry',
-        you: `PES: ${st.firstTry.sr_or2 && st.firstTry.sr_or2.ok ? 'Doğru' : 'İpucuyla'} · Order: ${st.firstTry.sr_or1 && st.firstTry.sr_or1.ok ? 'Doğru' : 'İpucuyla'}`,
+        title: '5 · PES Beslenme Tanısı ve İlk Basamak Hastane Diyet / ONS Order\'ı',
+        s: combineStatus(statusOfTask(st, 'sr_or1', 'cow_order'), statusOfTask(st, 'sr_or2', 'cow_order')),
+        you: `PES: ${st.firstTry.sr_or2 ? (st.firstTry.sr_or2.ok ? 'Doğru' : 'İpucuyla') : '—'} · Order: ${st.firstTry.sr_or1 ? (st.firstTry.sr_or1.ok ? 'Doğru' : 'İpucuyla') : '—'}`,
         key: '<b>Beklenen:</b> 40 g düşük proteinli sıfır tuzlu order iptal edilip; yüksek proteinli (86–110 g), ≤2000 mg Na (baharat/limonla lezzetlendirilmiş), 6 öğün + 22:00 gece öğünü ve oral tüketim &lt;%60 kalırsa ONS basamağı tanımlanır.'
+      },
+      {
+        title: '6 · Klinik Nütrisyon: EN Başlama (Varis & Asit/INR Kuralları), Ürün Seçimi ve Takip',
+        s: combineStatus(statusOfTask(st, 'sr_en_route', 'cow_order'), statusOfTask(st, 'sr_en_follow', 'cow_order')),
+        you: `EN Yolu (48. saat): ${st.firstTry.sr_en_route ? st.firstTry.sr_en_route.val : '—'}<br>Ürün &amp; Takip: ${st.firstTry.sr_en_follow ? st.firstTry.sr_en_follow.val : '—'}`,
+        key: '<b>ESPEN Klinik Nütrisyon Anahtarı:</b> Oral + ONS ile alım yetersiz kaldığında (&lt;%50–60) çalışan GİS varken TPN\'ye atlanmaz; <b>kanamasız özofagus varisi ince çaplı NG tüpe engel değildir</b> (ESPEN Öneri 62–63), ancak <b>asit ve INR &gt;1,5 varlığında PEG kontrendikedir</b> (ESPEN Öneri 64). Asit nedeniyle <b>≥1,5 kcal/mL</b> yüksek proteinli düşük sodyumlu polimerik ürün seçilir (dirençli HE\'de BCAA); beslenme öncesi <b>Tiamin (B1)</b> + kademeli hız + <b>P, K, Mg, kan şekeri</b> (Refeeding), <b>30–45° yatak başı</b>, ayrı 30 mL su yıkaması ve <b>günde 2–3 yumuşak dışkılama / HE</b> izlenir.'
       }
     ];
 
-    discNote = '<b>📘 Poliklinik vs. Yatan Hasta Başı NCP Farkı:</b> Yatan siroz hastasında tartı ve albümin yanıltıcıdır; diyetisyen <b>kuru/ideal ağırlık hesabını, tepsi tüketim oranını (%25), gereksiz protein/aşırı tuz kısıtlamalarının kaldırılmasını, değişim planını ve gece ara öğünü/ONS order\'ını</b> yönetir.';
+    discNote = '<b>📘 Sirozda Klinik Nütrisyon ve NCP Özeti:</b> Yatan siroz hastasında diyetisyen <b>RFH-NPT &amp; GLIM malnütrisyon değerlendirmesini</b> (tartı/albümin tuzağına düşmeden MUAC + el kavramayla), <b>kuru/ideal ağırlık ve yüksek proteinli değişim + 22:00 gece öğününü</b>, <b>Oral → ONS → ince çaplı NG ile EN</b> basamağını (kanamasız variste NG güvenli, asit/INR&gt;1,5\'te PEG kontrendike) ve <b>≥1,5 kcal/mL ürün + Tiamin/Refeeding + GİS/HE takibini</b> bütüncül yönetir.';
   }
 
   const passCount = checklist.filter(x => x.s === 'pass').length;
