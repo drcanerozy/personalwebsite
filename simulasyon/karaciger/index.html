@@ -960,6 +960,44 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
   color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-family: inherit; margin-top: 6px;
 }
 
+/* BES317 100-POINT STEP-BY-STEP EXAM GRADING PAPER */
+.exam-box {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.85));
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.exam-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 12px; margin-bottom: 12px;
+}
+.exam-score-circle {
+  background: rgba(11, 17, 32, 0.85); border: 2px solid #38bdf8; border-radius: 14px;
+  padding: 10px 18px; text-align: center; min-width: 138px;
+}
+.exam-score-circle b {
+  display: block; font-size: 28px; line-height: 1.1; font-family: 'JetBrains Mono', monospace; color: #38bdf8;
+}
+.exam-score-circle span { font-size: 11px; color: #94a3b8; font-weight: 700; letter-spacing: 0.4px; }
+.exam-table-wrap { overflow-x: auto; }
+.exam-table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+.exam-table th, .exam-table td {
+  padding: 9px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-align: left; vertical-align: top;
+}
+.exam-table th {
+  background: rgba(56, 189, 248, 0.12); color: #7dd3fc; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px;
+}
+.exam-table td.pts-col, .exam-table th.pts-col { text-align: center; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.exam-table tr.exam-tot-row td {
+  background: rgba(56, 189, 248, 0.14); font-weight: 800; font-size: 13.5px; color: #fff; border-top: 2px solid rgba(56, 189, 248, 0.5);
+}
+.exam-banner-cta {
+  margin-top: 14px; background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(16, 185, 129, 0.16));
+  border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 13px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+
 /* PRINT / PDF EXPORT STYLESHEET FOR DIET WORKSHEET & REPORT CARD */
 @media print {
   @page { size: A4; margin: 12mm; }
@@ -974,10 +1012,14 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
   body.print-both #rpane-sheet, body.print-both #rpane-karne { display: block !important; }
   body.print-both #rpane-karne { page-break-before: always; }
   .diet-sheet { border: none !important; padding: 0 !important; }
-  .ds-box, .ds-list-do, .ds-list-dont, .ds-ref-key, .ds-table tr { break-inside: avoid; }
-  .report-hero, .kpi-card, .aw-box, .rubric-item, .rc-you, .rc-key, .pedagogy-note {
+  .ds-box, .ds-list-do, .ds-list-dont, .ds-ref-key, .ds-table tr, .exam-table tr { break-inside: avoid; }
+  .report-hero, .kpi-card, .aw-box, .rubric-item, .rc-you, .rc-key, .pedagogy-note, .exam-box, .exam-score-circle {
     background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; break-inside: avoid;
   }
+  .exam-table th { background: #e0f2fe !important; color: #0c4a6e !important; border-color: #cbd5e1 !important; }
+  .exam-table td { color: #0f172a !important; border-color: #cbd5e1 !important; }
+  .exam-table tr.exam-tot-row td { background: #e2e8f0 !important; color: #0f172a !important; }
+  .exam-score-circle b { color: #0284c7 !important; }
   .rubric-title, .kpi-card b, .report-hero h3 { color: #0f172a !important; }
   .chk-pill.pass, .rbadge.g { background: #dcfce7 !important; color: #166534 !important; border-color: #86efac !important; }
   .chk-pill.retry, .rbadge.y { background: #fef3c7 !important; color: #92400e !important; border-color: #fcd34d !important; }
@@ -1005,7 +1047,7 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
       </div>
       <h1>Klinik Görüşme, Vaka Çözümü ve Nöbet Simülasyonu</h1>
       <div class="purpose-box">
-        🩺 <b>Hastayla Baş Başasın:</b> Odaya girdiğinde numaralı bir yol haritası veya hazır anamnez listesi yoktur — <b>ilk adımı sen atacak, hastayla güven kuracak, aklına gelen soruları kendi cümlenle soracak ve odadaki klinik kaynakları kendin inceleyeceksin.</b> Seans sırasında gerçek nöbet akışındaki gibi <b>3 hızlı (15 sn) dönem tekrarı çağrısı</b> düşer. Seans sonunda hem <b>Kendi Diyet Planın &amp; BES317 Detaylı Vaka Çözüm Föyü (A4 PDF)</b> hem de <b>Klinik Performans Karnen</b> oluşturulur.
+        🩺 <b>Hastayla Baş Başasın:</b> Odaya girdiğinde numaralı bir yol haritası veya hazır anamnez listesi yoktur — <b>ilk adımı sen atacak, hastayla güven kuracak, aklına gelen soruları kendi cümlenle soracak ve odadaki klinik kaynakları kendin inceleyeceksin.</b> Seans sırasında gerçek nöbet akışındaki gibi <b>3 hızlı (15 sn) dönem tekrarı çağrısı</b> düşer. Seans sonunda hem <b>Kendi Diyet Planın &amp; BES317 Detaylı Vaka Çözüm Föyü (A4 PDF)</b> hem de <b>"Bu Bir Sınav Olsaydı Kaç Alırdın?" (100 Üzerinden Basamaklı Sınav Puanlaması)</b> oluşturulur.
       </div>
     </div>
 
@@ -1483,6 +1525,8 @@ function createCaseState(coreStations, envKey) {
     chatHistory: [],  // [{ who: 'you'|'pt', text: '...' }]
     result: {},
     firstTry: {},     // taskId -> { ok: boolean, val: any, unsafe: boolean }
+    solved: {},       // taskId -> true if student eventually solved accurately
+    partial: {},      // taskId -> true if student achieved >=50% partial accuracy without unsafe choice
     attempts: {},     // taskId -> number of attempts
     saved: {},        // stores actual student inputs (BMI, BMH, kcal, exchanges, etc.)
     calc: {},         // exact numeric values entered by student for the A4 Diet Worksheet
@@ -2076,12 +2120,14 @@ function getOrder(id, n) {
   if (!st.order[id]) st.order[id] = shuffle([...Array(n).keys()]);
   return st.order[id];
 }
-function recordTaskAttempt(id, ok, summaryVal, unsafeMsg) {
+function recordTaskAttempt(id, ok, summaryVal, unsafeMsg, isPartial) {
   const st = G();
   st.attempts[id] = (st.attempts[id] || 0) + 1;
   if (!st.firstTry[id]) {
     st.firstTry[id] = { ok, val: summaryVal, unsafe: !!unsafeMsg };
   }
+  if (ok) st.solved[id] = true;
+  if (isPartial && !unsafeMsg) st.partial[id] = true;
   st.saved[id] = summaryVal;
   if (unsafeMsg) logRedFlag(unsafeMsg);
   return st.attempts[id];
@@ -2140,7 +2186,7 @@ function stepMulti(host, cfg, onPass) {
     const missed = pos.filter(x => !chosen.includes(cfg.items.indexOf(x))).length;
     const pass = score >= (cfg.pass || 0.75) && !unsafeItem;
     const summaryTxt = chosen.length + ' madde seçildi (' + (pos.length - missed) + '/' + pos.length + ' doğru, ' + wrong + ' hatalı)';
-    const n = recordTaskAttempt(cfg.id, pass, summaryTxt, unsafeItem ? unsafeItem.t : null);
+    const n = recordTaskAttempt(cfg.id, pass, summaryTxt, unsafeItem ? unsafeItem.t : null, score >= 0.5 && !unsafeItem);
 
     if (pass) {
       AudioFX.correct(); reveal();
@@ -2230,7 +2276,7 @@ function stepNumeric(host, cfg, onPass) {
     });
     if (empty) { setFb(card, 'warn', 'Tüm alanları sayıyla doldur.'); return; }
     const pass = ok === inputs.length;
-    const n = recordTaskAttempt(cfg.id, pass, enteredPairs.join(' · '), customWarn || null);
+    const n = recordTaskAttempt(cfg.id, pass, enteredPairs.join(' · '), customWarn || null, ok >= Math.ceil(inputs.length / 2) && !customWarn);
     if (pass) {
       AudioFX.correct(); locked = true;
       setFb(card, 'ok', '✅ Hesaplar doğru.' + (cfg.solution ? '<div class="expert">' + cfg.solution + '</div>' : ''));
@@ -2795,7 +2841,7 @@ function buildExchangeStep(taskId, opts) {
     run(box, cb) {
       const st = G();
       const target = st.targetKcal || opts.defaultTarget;
-      const tol = opts.tol || 85;
+      const tol = opts.tol || 100;
       const card = h('div', { class: 'step' }); box.appendChild(card);
       card.appendChild(h('h5', null, opts.title));
       card.appendChild(h('p', { class: 'prompt' },
@@ -2841,7 +2887,7 @@ function buildExchangeStep(taskId, opts) {
         ];
         const met = crit.filter(c => c.ok).length;
         const summary = `Süt:${ex.milk}, Et:${ex.meat}, EYG:${ex.bread}, Sebze:${ex.veg}, Meyve:${ex.fruit}, Yağ:${ex.fat}, Y.Tohum:${ex.nut||0} → ${T.kcal} kcal (CHO ${T.cho}g [%${T.pCho}] / P ${T.p}g [%${T.pP}] / Y ${T.f}g [%${T.pF}])`;
-        const n = recordTaskAttempt(taskId, met === 5, summary, null);
+        const n = recordTaskAttempt(taskId, met === 5, summary, null, met >= 3);
         const ul = '<ul style="margin:6px 0 0 18px">' + crit.map(c => `<li>${c.ok ? '✅' : '❌'} ${c.t}</li>`).join('') + '</ul>';
         if (met === 5) {
           AudioFX.correct(); locked = true;
@@ -2941,6 +2987,7 @@ function buildDietPrescriptionStep(taskId, opts) {
         const normT = normalizeTr(tVal);
         const badTerm = (opts.badTitleStems || []).find(b => normT.includes(b.stem));
         if (badTerm) {
+          recordTaskAttempt(taskId, false, tVal, badTerm.msg, false);
           deduct(3);
           setFb(card, 'danger', '⛔ <b>Diyet Adı Uyarısı:</b> ' + badTerm.msg);
           return;
@@ -2953,7 +3000,7 @@ function buildDietPrescriptionStep(taskId, opts) {
         const wrong = chosen.filter(i => opts.rules[i].v <= 0);
         const unsafeItem = wrong.map(i => opts.rules[i]).find(x => x.unsafe);
         const pass = wrong.length === 0;
-        const n = recordTaskAttempt(taskId, pass, tVal, unsafeItem ? unsafeItem.t : null);
+        const n = recordTaskAttempt(taskId, pass, tVal, unsafeItem ? unsafeItem.t : null, wrong.length <= 1 && !unsafeItem);
         st.dietTitle = tVal;
         st.customAdvice = inpAdv.value.trim();
 
@@ -3228,19 +3275,19 @@ const CASE_STATIONS = {
             solution: 'BKİ = <b>33,4 kg/m²</b> · İdeal ağırlık (BKİ 24) = <b>66,1 kg</b> (Düzeltilmiş: <b>72,6 kg</b>) · %5–10 hedefi = <b>4,6–9,2 kg</b> (7 ayda ~7–9 kg çok uygun).'
           },
           {
-            kind: 'num', id: 'ay_4_1_4', title: '2. Günlük Enerji ve Protein Gereksinimi (Klasik Hesap)',
-            prompt: 'Kullandığın klasik denkleme göre BMH\'yi, −500/750 kcal açık sonrası planladığın günlük diyet enerjisini (≥1200 kcal) ve günlük protein hedefini (g/gün) gir.',
+            kind: 'num', id: 'ay_4_1_4', title: '2. Günlük Enerji ve Protein Gereksinimi (BES317 Klasik Hesap)',
+            prompt: 'Kullandığın ders denklemine göre BMH\'yi, −500/750 kcal açık sonrası planladığın günlük diyet enerjisini ve günlük protein hedefini (g/gün) gir.',
             fields: [
-              { short: 'BMH', label: 'BMH (Mifflin veya Harris–Benedict, kcal)', range: [1260, 1660], unit: 'kcal', onValid: x => { G().calc.bmr = Math.round(x); } },
+              { short: 'BMH', label: 'BMH (Mifflin fiili kg veya Harris–Benedict İA/DA/fiili, kcal)', range: [1250, 1660], unit: 'kcal', onValid: x => { G().calc.bmr = Math.round(x); } },
               {
-                short: 'Diyet kcal', label: 'Planladığın Diyet Enerjisi (kcal/gün)', range: [1200, 1700], unit: 'kcal',
-                trapCheck: x => x < 1180 ? 'Kadın danışanda rutin poliklinik kilo verme diyetinde 1200 kcal altına inilmez (kas ve mikrobesin kaybı riski)!' : null,
+                short: 'Diyet kcal', label: 'Planladığın Diyet Enerjisi (kcal/gün)', range: [1150, 1700], unit: 'kcal',
+                trapCheck: x => x < 1100 ? 'Kadın danışanda çok düşük kalorili şok diyete (<1100–1200 kcal) inilmez (kas erimesi, safra taşı ve mikrobesin kaybı riski)!' : null,
                 onValid: x => { G().targetKcal = Math.round(x); G().calc.kcal = Math.round(x); }
               },
               { short: 'Protein g', label: 'Planladığın Günlük Protein (g/gün)', range: [52, 98], unit: 'g', onValid: x => { G().targetProt = Math.round(x); G().calc.prot = Math.round(x); } }
             ],
-            hint: 'Fiili ağırlıkla Mifflin ≈1527 (HB ≈1603) → PAL 1,3 ile TEH ≈2000 → −500 açıkla ~1500 kcal; İdeal/düzeltilmiş ağırlıkla HB ≈1351–1413 → PAL 1,3 − 500 ile ~1250–1400 kcal. (1200–1700 kcal arası tüm tutarlı planlar kabul!). Protein: 55–95 g/gün.',
-            solution: 'Kabul edilen klasik yaklaşımlar: <b>Fiili ağırlıkla Mifflin/HB → ~1500 kcal</b> veya <b>İdeal/Düzeltilmiş ağırlıkla HB → ~1250–1400 kcal</b> · Protein: <b>55–90 g/gün</b> (%15–20 veya 0,8–1,2 g/kg referans ağırlık).'
+            hint: 'İdeal ağırlık (66,1 kg) ile HB ≈ 1351 × 1,3 − 500 ≈ 1250 kcal; Düzeltilmiş ağırlık (72,6 kg) ile HB ≈ 1413 × 1,3 − 500 ≈ 1337–1350 kcal; Fiili ağırlık (92 kg) ile Mifflin ≈ 1527 × 1,3 − 500 ≈ 1485–1500 kcal. Protein: 53–90 g/gün (%15–20 veya 0,8–1,2 g/kg referans ağırlık).',
+            solution: 'BES317 kabul edilen yaklaşımlar: <b>İA (66,1 kg) ile HB → ~1250 kcal</b> · <b>DA (72,6 kg) ile HB → ~1350 kcal</b> · <b>Fiili ağırlık (92 kg) ile Mifflin/HB → ~1500 kcal</b> · Protein: <b>54–90 g/gün</b>.'
           }
         ]);
       },
@@ -3256,14 +3303,14 @@ const CASE_STATIONS = {
         const head = '<div class="dialogue-box"><div class="dialogue-speaker">Beslenme Planı, Menü ve Diyet İlkeleri</div>Kendi belirlediğin enerji hedefine (<b>' + G().targetKcal + ' kcal</b>) uyan <b>BES317 Değişim Tablosunu</b>, <b>Ev Ölçülü Günlük Menüyü</b> ve PDF çıktın için <b>Diyetin Tam Adı + Yasaklar/Öneriler</b> bölümünü oluştur.</div>';
         stdRender(b, 'plate', head, () => [
           buildExchangeStep('ay_6_ex', {
-            title: '1. Günlük Besin Değişim Tablosu (Hassas Hesap)',
+            title: '1. Günlük Besin Değişim Tablosu (BES317 ±100 kcal Tolerans)',
             defaultTarget: 1400,
-            tol: 85,
+            tol: 100,
             choPct: [45, 60],
             pMin: 52, pMax: 98,
             fPct: [20, 35],
             refKg: 66.1,
-            exampleHint: 'Örnek dağılımlar — 1300 kcal için: <b>Süt 2, Et 4, EYG 6, Sebze 3, Meyve 2, Yağ 3 = 1263 kcal</b> · 1500 kcal için: <b>Süt 2, Et 5, EYG 8, Sebze 3, Meyve 3, Yağ 3 = 1534 kcal</b>.'
+            exampleHint: 'BES317 Referans Çözüm Tabloları — ~1250 kcal için: <b>Süt 2, Et 4, EYG 6, Sebze 3, Meyve 2, Yağ 2 = 1218 kcal (CHO 156g [%51], P 54g [%18], Yağ 42g [%31])</b> · ~1500 kcal için: <b>Süt 2, Et 5, EYG 7, Sebze 3, Meyve 3, Yağ 3, Y.Tohum 1 = 1513 kcal</b>.'
           }),
           {
             kind: 'multi', id: 'ay_6_menu', title: '2. Ev Ölçülü Günlük Menü Planı (Sabah · Kantin Öğle · Akşam · Ara Öğünler)',
@@ -3494,8 +3541,8 @@ const CASE_STATIONS = {
           '<tr><td>Boy / Yaş</td><td>172 cm · 58 yaş erkek</td></tr>' +
           '<tr><td>Servis tartısı (asitli ağırlık)</td><td><b>84,0 kg</b></td></tr>' +
           '<tr><td>Sıvı birikimi durumu</td><td><b>Orta derecede asit (%10) + İki taraflı ayak bileği ödemi (%5)</b></td></tr>' +
-          '<tr><td>Üst Orta Kol Çevresi (MUAC)</td><td><b>21,5 cm</b> (&lt; 5. persentil — sıvıdan etkilenmez!)</td></tr>' +
-          '<tr><td>El kavrama gücü</td><td><b>19 kg</b> (erkekte &lt; 27 kg düşük kas fonksiyonu)</td></tr>' +
+          '<tr><td>Kol / Orta Kol Kas Çevresi (MUAC / MAMC)</td><td><b>21,5 cm</b> (&lt; 5. persentil — sıvı birikiminden etkilenmez)</td></tr>' +
+          '<tr><td>El kavrama gücü (EWGSOP2)</td><td><b>19 kg</b> (erkekte &lt; 27 kg düşük kas kuvveti/fonksiyonu)</td></tr>' +
           '<tr><td>Fizik gözlem (NFPE)</td><td>Şakak ve köprücük kemiği çevresinde belirgin kas erimesi</td></tr></table>' +
           '<div class="small" style="color:#475569;margin-top:6px">💡 <b>Not:</b> Kılavuzlara göre asit düzeltmeli <b>kuru ağırlık</b> (EASL) veya yaşa göre <b>ideal ağırlık</b> (ESPEN / BES317) yaklaşımlarının ikisi de kabul edilir; önemli olan asitli 84 kg\'ı doğrudan kullanmamaktır!</div></div>';
         stdRender(b, 'bedside', doc, () => [
@@ -3556,9 +3603,9 @@ const CASE_STATIONS = {
         const trayDoc = '<div class="order-alert"><b>Mevcut Hatalı Tepsi Fişi:</b> <i>"40 g Düşük Protein, 0 mg Tuzsuz Haşlama, 3 Ana Öğün (08:00 / 12:30 / 18:30)"</i> — Tepsinin %75\'i yenmeden kalmış!<br>Şimdi İbrahim Bey için kendi hedef enerjine (<b>' + G().targetKcal + ' kcal</b>) uygun <b>Değişim Tablosunu</b>, <b>Saat 22:00 Gece Ara Öğününü</b> ve PDF çıktın için <b>Diyet Adı + Yasak/Öneriler</b> bölümünü oluştur.</div>';
         stdRender(b, 'tray', trayDoc, () => [
           buildExchangeStep('sr_ex', {
-            title: '1. Siroz Günlük Değişim Tablosu (Yüksek Proteinli & T2DM Uyumlu)',
+            title: '1. Siroz Günlük Değişim Tablosu (Yüksek Proteinli & T2DM Uyumlu · ±100 kcal)',
             defaultTarget: 2150,
-            tol: 95,
+            tol: 100,
             choPct: [48, 60],
             pMin: 82, pMax: 118,
             fPct: [24, 34],
@@ -3569,8 +3616,8 @@ const CASE_STATIONS = {
             kind: 'custom', id: 'sr_les',
             run(box, cb) {
               const card = h('div', { class: 'step' }); box.appendChild(card);
-              card.appendChild(h('h5', null, '2. Saat 22:00 Gece Ara Öğünü (Late-Evening Snack) Tepsisini Kur'));
-              card.appendChild(h('p', { class: 'prompt' }, '13,5 saatlik gece açlığının yarattığı kas yıkımını durdurmak için karbonhidrat + yeterli protein içeren, düşük sodyumlu ve az hacimli gece ara öğününü seç:'));
+              card.appendChild(h('h5', null, '2. Geç Akşam Ara Öğünü (19:00–22:00 · Late-Evening Snack) Tepsisini Kur'));
+              card.appendChild(h('p', { class: 'prompt' }, '13,5 saatlik gece açlığının yarattığı kas yıkımını önlemek için akşam yemeği ile uyku arasında (19:00–22:00) verilecek <b>karbonhidrat ağırlıklı ve protein içeren</b>, düşük sodyumlu, az hacimli ara öğünü veya ONS\'yi seç (<i>Not: Kılavuzlar sabit bir gram miktarı dayatmaz; önemli olan CHO + protein birlikteliği ve düşük sodyumdur</i>):'));
               const grid = h('div', { class: 'foodgrid' }); card.appendChild(grid);
               const meal = h('div', { class: 'meal' }); card.appendChild(meal);
               const sel = [];
@@ -3605,14 +3652,14 @@ const CASE_STATIONS = {
                 if (!sel.length) { setFb(card, 'warn', 'Önce besin seç.'); return; }
                 const T = tot();
                 const crit = [
-                  { ok: T.cho >= 30 && T.cho <= 70, t: `Karbonhidrat ${fix(T.cho, 1)} g (kabul: 30–70 g kompleks CHO)` },
-                  { ok: T.p >= 10, t: `Protein ${fix(T.p, 1)} g (kas yıkımını önlemek için ≥10 g)` },
-                  { ok: T.na <= 350, t: `Sodyum ${fix(T.na, 0)} mg (asitli hastada ≤350 mg Na)` },
-                  { ok: sel.length <= 4, t: `Hacim ${sel.length} parça (erken doyma nedeniyle ≤4 parça)` }
+                  { ok: T.cho >= 20 && T.cho <= 75, t: `Karbonhidrat ağırlıklı içerik (${fix(T.cho, 1)} g kompleks CHO)` },
+                  { ok: T.p >= 6, t: `Protein içeren öğün / ONS (${fix(T.p, 1)} g protein — proteinsiz şekerli sıvı değil)` },
+                  { ok: T.na <= 350, t: `Düşük sodyum (${fix(T.na, 0)} mg Na — asitli hastada ≤350 mg Na)` },
+                  { ok: sel.length <= 4, t: `Ağır/büyük hacimli olmayan öğün (${sel.length} parça; ≤4 parça)` }
                 ];
                 const met = crit.filter(c => c.ok).length;
                 const sumTxt = sel.map(x => x.n).join(' + ') + ` (${fix(T.cho,0)}g CHO, ${fix(T.p,0)}g P, ${fix(T.na,0)}mg Na)`;
-                const n = recordTaskAttempt('sr_les', met === 4, sumTxt, T.na > 700 ? 'Asitli siroz hastasına yüksek sodyumlu gece öğünü (' + fix(T.na,0) + ' mg Na) seçildi' : null);
+                const n = recordTaskAttempt('sr_les', met === 4, sumTxt, T.na > 700 ? 'Asitli siroz hastasına yüksek sodyumlu gece öğünü (' + fix(T.na,0) + ' mg Na) seçildi' : null, met >= 2 && T.na <= 700);
                 const ul = '<ul style="margin:6px 0 0 18px">' + crit.map(c => `<li>${c.ok ? '✅' : '❌'} ${c.t}</li>`).join('') + '</ul>';
                 if (met === 4) {
                   G().lesFoods = sel.map(x => ({ ...x }));
@@ -3709,7 +3756,7 @@ const CASE_STATIONS = {
             prompt: 'Diyet revizyonu ve gece ONS desteğine rağmen 48. saat izleminde İbrahim Bey\'in toplam oral + ONS alımı hedef enerjinin %35\'inde kaldı. Endoskopi notunda "Evre 1 kanamasız özofagus varisi (yakın zamanlı bant ligasyonu yok)", batında orta düzeyde asit, biyokimyada INR: 1,65 ve aktif çalışan GİS mevcut. Klinik nütrisyon basamağında doğru karar hangisidir?',
             hint: 'ESPEN siroz ilkelerini hatırla: 1) Kanamasız özofagus varisi ince çaplı NG tüpe engel midir? 2) Asit ve INR >1,5 varlığında PEG açılır mı? 3) Çalışan bağırsak varken doğrudan TPN\'ye atlanır mı?',
             items: [
-              { v: 1, t: 'Kanamasız özofagus varisleri ince çaplı (8–10 Fr) nazogastrik (NG) beslenme tüpü için kontrendikasyon DEĞİLDİR (ESPEN Öneri 62–63). Orta düzey asit ve koagülopati (INR 1,65 > 1,5) nedeniyle PEG kontrendikedir (peritonit, asit kaçağı ve kanama riski; ESPEN Öneri 64); çalışan GİS varken PN\'ye atlanmaz ve ince çaplı NG tüple tamamlayıcı Enteral Nütrisyon (EN) planlanır.', why: 'ESPEN / EASL Karaciğer Kılavuzu (Konu 4 Slayt 110–116): Kanamasız variste ince çaplı NG güvenlidir; asit ve INR >1,5\'te PEG kontrendikedir; GİS çalışıyorsa ilk tercih EN\'dir.' },
+              { v: 1, t: 'Aktif kanaması olmayan (ve yakın zamanda bant ligasyonu yapılmamış) özofagus varisleri ince çaplı (8–10 Fr) nazogastrik (NG) beslenme tüpü için kontrendikasyon DEĞİLDİR (ESPEN Öneri 63). Sirozda PEG yalnızca istisnai durumlarda düşünülür; pıhtılaşma bozukluğu (INR 1,65 > 1,5) ve asit/portal hipertansiyon birlikteliğinde yüksek komplikasyon ve kanama riski nedeniyle kontrendikedir (ESPEN Öneri 64). Çalışan GİS varken PN\'ye atlanmaz ve ince çaplı NG tüple tamamlayıcı Enteral Nütrisyon (EN) planlanır.', why: 'Konu 4 Slayt 110 & 116 (ESPEN Öneri 63–64): Kanamasız variste ince çaplı NG tüp güvenlidir; koagülopati (INR >1,5) ve asit/varis varlığında PEG kontrendikedir; çalışan GİS\'te ilk tercih EN\'dir.' },
               { v: 0, unsafe: true, t: 'Özofagus varisi olan hastada nazogastrik tüp varis kanamasını tetikleyeceği için kesin kontrendikedir; çalışan bağırsağa rağmen doğrudan santral kateterle TPN (Total Parenteral Nütrisyon) başlanmalıdır.', why: 'Aktif kanama veya yeni bant ligasyonu yoksa özofagus varisi ince çaplı NG tüp için kontrendikasyon değildir! Çalışan GİS\'i devre dışı bırakıp TPN\'ye geçmek kateter sepsisi ve kolestaz riskini artırır.' },
               { v: 0, unsafe: true, t: 'Nazogastrik tüp hastayı rahatsız edeceği için orta düzey asit ve INR 1,65 tablosuna bakılmaksızın hemen perkütan endoskopik gastrostomi (PEG) açılmalıdır.', why: 'Asit ve koagülopati (INR > 1,5) varlığında PEG açılması asit sızıntısı, bakteriyel peritonit ve portal hipertansif gastrik kanama riski nedeniyle kontrendikedir (ESPEN Öneri 64)!' }
             ]
@@ -3720,7 +3767,7 @@ const CASE_STATIONS = {
             min: 3, max: 3, pass: 0.95,
             hint: '1) Asit/sıvı yükü nedeniyle enerji yoğun (≥1,5 kcal/mL) yüksek proteinli polimerik ürün, 2) Fosfat 2,4 mg/dL iken Refeeding önlemi (Tiamin + kademeli hız + P/K/Mg/glukoz), 3) Yatak başı 30–45°, 30 mL su yıkaması ve dışkılama/HE izlemi.',
             items: [
-              { v: 1, t: 'Ürün seçimi: Asit ve sıvı yükünü artırmamak için enerji yoğun (≥1,5 kcal/mL), yüksek proteinli (1,2–1,5 g/kg hedefine uygun) ve düşük sodyumlu standart polimerik ürün seçilir; yalnızca standart proteine rağmen dirençli aşikar HE gelişirse BCAA\'dan zengin ürüne geçilir.', why: 'Konu 4 Slayt 112 & 115: Sıvı kısıtlı/asitli sirozda konsantre (≥1,5 kcal/mL) yüksek proteinli polimerik formül ilk tercihtir.' },
+              { v: 1, t: 'Ürün seçimi: Asit ve sıvı yükünü artırmamak için enerji yoğun (≥1,5 kcal/mL), yüksek proteinli (1,2–1,5 g/kg hedefine uygun) ve düşük sodyumlu standart polimerik ürün tercih edilir; standart proteine intolerans durumunda veya HE\'li olup EN gereken hastada BCAA\'dan zengin formül kullanılabilir.', why: 'Konu 4 Slayt 102–103 & 112 (ESPEN Öneri 59, 62–63): Asitli sirozda konsantre (≥1,5 kcal/mL) yüksek proteinli polimerik formül ilk tercihtir; HE/intoleransta BCAA\'lı formül seçeneği değerlendirilir.' },
               { v: 1, t: 'Refeeding önlemi ve kademeli başlangıç: Ağır malnütrisyon ve sınırda düşük fosfat (P: 2,4 mg/dL) nedeniyle beslenme öncesi Tiamin (B1 vitamini) desteği planlanır; EN düşük hızda kademeli başlatılır ve ilk 72 saatte Fosfat (P), Potasyum (K), Magnezyum (Mg) ile kan şekeri yakından izlenir.', why: 'Uzamış açlık/ağır malnütrisyonda hızlı besleme hipofosfatemi ve Wernicke ensefalopatisi tetikler; önce tiamin + kademeli artış + P/K/Mg takibi şarttır.' },
               { v: 1, t: 'Uygulama ve günlük takip: Aspirasyonu önlemek için yatak başı 30–45° yüksek tutulur, ilaçlar ürünle karıştırılmadan önce/sonra 30 mL su ile tüp yıkanır; günlük oral+EN toplam alım, batın distansiyonu, günde 2–3 yumuşak dışkılama ve HE durumu izlenir.', why: 'BES317 Klinik Nütrisyon & Siroz takip protokolü: 30–45° pozisyon, ayrı su yıkaması, GİS toleransı ve günde 2–3 yumuşak dışkılama/HE takibi.' },
               { v: -1, unsafe: true, t: 'Eksik kaloriyi bir günde kapatmak için ilk saatten hedef enerjinin %130\'u hızla verilmeli ve amonyak yükselmesin diye 0,4 g/kg düşük proteinli formül seçilmelidir.', why: 'Aşırı hızlı besleme ağır refeeding sendromuna, düşük proteinli ürün ise kas yıkımı ve HE kötüleşmesine yol açar!' },
@@ -3843,7 +3890,9 @@ function buildDietWorksheetHtml(st, isMasld) {
         `<tr><th>Besin Değişim Grubu</th><th>Değişim Sayısı</th><th>CHO (g)</th><th>Protein (g)</th><th>Yağ (g)</th><th>Enerji (kcal)</th></tr>` +
         exRowsHtml +
       `</table>` +
-      `<div class="ds-ref-key"><b>📌 BES317 Referans Örnek Değişim Dağılımı (~1513 kcal):</b> Süt 2, Et 5, EYG 7, Sebze 3, Meyve 3, Yağ 3, Yağlı Tohum 1 → <b>1513 kcal</b> (CHO 186 g [%49], Protein 64 g [%17], Yağ 57 g [%34]). <i>(~1263 kcal için: Süt 2, Et 4, EYG 6, Sebze 3, Meyve 2, Yağ 3, Yağlı Tohum 0).</i></div>` +
+      `<div class="ds-ref-key"><b>📌 BES317 Referans Örnek Değişim Dağılımları (Kabul: Hedef ±100 kcal):</b><br>` +
+      `• <b>İdeal Ağırlık (66,1 kg) HB ~1250 kcal Çözümü:</b> Süt 2, Et 4, EYG 6, Sebze 3, Meyve 2, Yağ 2, Y.Tohum 0 → <b>1218 kcal</b> (CHO 156 g [%51], Protein 54 g [%18], Yağ 42 g [%31]).<br>` +
+      `• <b>Fiili Ağırlık (92 kg) Mifflin ~1500 kcal Çözümü:</b> Süt 2, Et 5, EYG 7, Sebze 3, Meyve 3, Yağ 3, Y.Tohum 1 → <b>1513 kcal</b> (CHO 186 g [%49], Protein 64 g [%17], Yağ 57 g [%34]).</div>` +
 
       `<h5>4. Öğünlere Göre Ev Ölçülü Günlük Örnek Menü Planı</h5>` +
       `<table class="ds-table">` +
@@ -3926,7 +3975,7 @@ function buildDietWorksheetHtml(st, isMasld) {
       `<tr><td><b>Öğle (12:30)</b></td><td>2–3 Et + 1 Sebze + 3 EYG + 1 Yağ</td><td>90 g fırın/haşlama limonlu-kekikli tavuk veya balık, 4 YK zeytinyağlı sebze yemeği, 4 YK bulgur pilavı + 1 ince dilim tuzsuz tam buğday ekmeği (öğün içi aşırı sıvı almadan)</td></tr>` +
       `<tr><td><b>İkindi (15:30)</b></td><td>1 Süt + 1 Meyve + 1 EYG</td><td>1 kase az yağlı yoğurt + 1 porsiyon taze meyve + 1 ince dilim tuzsuz tam buğday ekmeği / galeta</td></tr>` +
       `<tr><td><b>Akşam (18:30)</b></td><td>2 Et + 1 Sebze + 3 EYG + 1–2 Yağ</td><td>1 kase mercimek/yayla çorbası + 60 g yumuşak fırın köfte veya kıymalı sebze/baklagil yemeği, 3 YK bulgur/makarna, 1 ince dilim tuzsuz ekmek, limonlu salata</td></tr>` +
-      `<tr><td><b>Gece Ara Öğünü (21:30–22:00)</b></td><td>CHO 30–50g + P ≥12–18g (≤350 mg Na)</td><td><b>Seçtiğin Gece Öğünü:</b> ${lesDesc} <i>(Gece glukoneogenezini ve kas yıkımını durdurur!)</i></td></tr>` +
+      `<tr><td><b>Geç Akşam Öğünü (19:00–22:00)</b></td><td>CHO ağırlıklı + Protein içeren (≤350 mg Na)</td><td><b>Seçtiğin Geç Akşam Öğünü:</b> ${lesDesc} <i>(Kılavuzlar sabit gram vermez; akşam ile uyku arasında CHO + protein içeren öğün/ONS gece kas yıkımını önler!)</i></td></tr>` +
     `</table>` +
 
     `<h5>5. Yasaklar / Sınırlandırılacaklar, Öneriler ve Klinik Nütrisyon (EN &amp; Takip) Protokolü</h5>` +
@@ -3935,9 +3984,329 @@ function buildDietWorksheetHtml(st, isMasld) {
       `<div class="ds-list-do"><b style="color:#166534">✅ Yatak Başı Beslenme Önerileri</b><ul>${doList.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
     `</div>` +
     `<div class="ds-ref-key"><b>🩺 Siroz Klinik Nütrisyon (EN Başlama ve Takip) Protokolü (ESPEN Öneri 62–64):</b><br>` +
-    `1) <b>Erişim Yolu:</b> 48. saatte oral + ONS alımı &lt;%50 (%35) kaldığında çalışan GİS varken PN'ye geçilmez; <b>kanamasız Evre 1 özofagus varisi ince çaplı (8–10 Fr) NG tüp için kontrendikasyon değildir</b> (orta asit + INR 1,65 &gt; 1,5 nedeniyle <b>PEG kontrendikedir</b>).<br>` +
-    `2) <b>Ürün &amp; Refeeding Önlemi:</b> Sıvı/asit yükünü artırmamak için <b>≥1,5 kcal/mL yüksek proteinli, düşük sodyumlu standart polimerik formül</b> seçilir (yalnızca dirençli aşikar HE'de BCAA formülü). Sınırda düşük fosfat (2,4 mg/dL) ve ağır malnütrisyon nedeniyle beslenme öncesi <b>Tiamin (B1)</b> verilir, düşük hızda kademeli başlanır ve ilk 72 saatte <b>Fosfat (P), Potasyum (K), Magnezyum (Mg) ve kan şekeri</b> yakından izlenir.<br>` +
+    `1) <b>Erişim Yolu:</b> 48. saatte oral + ONS alımı &lt;%50 (%35) kaldığında çalışan GİS varken PN'ye geçilmez; <b>aktif kanaması olmayan Evre 1 özofagus varisi ince çaplı (8–10 Fr) NG tüp için kontrendikasyon değildir (ESPEN Öneri 63)</b>; pıhtılaşma bozukluğu (INR 1,65 &gt; 1,5) ve asit/portal hipertansiyon nedeniyle <b>PEG kontrendikedir (ESPEN Öneri 64)</b>.<br>` +
+    `2) <b>Ürün &amp; Refeeding Önlemi:</b> Sıvı/asit yükünü artırmamak için <b>≥1,5 kcal/mL yüksek proteinli, düşük sodyumlu standart polimerik formül</b> tercih edilir (standart proteine intolerans veya HE'li olup EN gereken hastada BCAA formülü kullanılabilir). Sınırda düşük fosfat (2,4 mg/dL) ve ağır malnütrisyon nedeniyle beslenme öncesi <b>Tiamin (B1)</b> planlanır, düşük hızda kademeli başlanır ve ilk 72 saatte <b>Fosfat (P), Potasyum (K), Magnezyum (Mg) ve kan şekeri</b> yakından izlenir.<br>` +
     `3) <b>Uygulama &amp; Günlük İzlem:</b> Yatak başı <b>30–45°</b> tutulur, ilaçlar mamaya karıştırılmadan önce/sonra <b>30 mL suyla</b> tüp yıkanır; günlük oral+EN toplam alım, karın çevresi/asit ağırlığı, laktüloz uyumuyla <b>günde 2–3 yumuşak dışkılama</b> ve HE bilinci takip edilir.</div>` +
+  `</div>`;
+}
+
+// ============================================================================
+// BES317 UYGULAMA / VİZE SINAVI FORMATINDA 100 PUANLIK BASAMAKLI PUANLAMA MOTORU
+// (Yalnızca vakanın kendisi değerlendirilir; nöbet telefonları, yan görevler ve süre katılmaz!)
+// ============================================================================
+function examTierOfTask(st, taskId, reqStation) {
+  if (reqStation && !st.done[reqStation]) return 'zero';
+  const ft = st.firstTry[taskId];
+  if (!ft) return 'zero';
+  if (ft.ok) return 'full';
+  if (st.solved[taskId] || st.partial[taskId]) return 'half';
+  return 'zero';
+}
+
+function combineExamTiers(t1, t2) {
+  if (t1 === 'full' && t2 === 'full') return 'full';
+  if (t1 === 'zero' && t2 === 'zero') return 'zero';
+  return 'half';
+}
+
+function ptsFromTier(maxPts, tier) {
+  if (tier === 'full') return maxPts;
+  if (tier === 'half') return Math.round(maxPts / 2);
+  return 0;
+}
+
+function computeExamGrade(st, isMasld) {
+  const T = calcExTotals(st.ex);
+  const ex = st.ex;
+  const rows = [];
+
+  function pushStep(no, title, maxPts, tier, whyFull, whyHalf, whyZero) {
+    const got = ptsFromTier(maxPts, tier);
+    const reason = tier === 'full' ? whyFull : (tier === 'half' ? whyHalf : whyZero);
+    rows.push({ no, title, max: maxPts, got, tier, reason });
+  }
+
+  if (isMasld) {
+    // 1) Beslenme Öyküsü ve Mevcut Tüketim Sorun Analizi (10p)
+    const critTopics = [
+      ['drinks', 'şekerli içecek/su'],
+      ['canteen', 'belediye kantini/öğle seçenekleri'],
+      ['alc', 'alkol sıklığı'],
+      ['supp', 'reçetesiz bitkisel detoks/zerdeçal kapsülü']
+    ];
+    const askedCrit = critTopics.filter(([k]) => st.asked.includes(k)).map(([, lbl]) => lbl);
+    const missedCrit = critTopics.filter(([k]) => !st.asked.includes(k)).map(([, lbl]) => lbl);
+    const tSynth = combineExamTiers(examTierOfTask(st, 'ay_1_1', 'interview'), examTierOfTask(st, 'ay_1_3_7', 'interview'));
+    let tStep1 = 'zero';
+    if (st.done.interview) {
+      const strongAsk = askedCrit.length >= 3 && st.asked.includes('supp');
+      if (strongAsk && tSynth === 'full') tStep1 = 'full';
+      else if (askedCrit.length >= 1 || tSynth !== 'zero') tStep1 = 'half';
+    }
+    pushStep(
+      1, 'Beslenme Öyküsü ve Mevcut Tüketim Sorunlarının Tespiti', 10, tStep1,
+      `Kritik öykü başlıklarını (${askedCrit.join(', ')}) eksiksiz sorguladın; mevcut tüketimdeki sıvı şeker, rafine tahıl ve DILI riskli bitkisel kapsül kullanımını ilk denemede doğru analiz ettin.`,
+      `Görüşme yapıldı ancak ${missedCrit.length ? 'şu öykü başlıkları sorgulanmadı: <b>' + missedCrit.join(', ') + '</b>' : 'ilk değerlendirme/danışmanlık sentezinde hata yapılıp ipucuyla düzeltildi'}. Sınavda eksik öykü/sentez yarım puan alır.`,
+      `Danışan görüşmesi ve mevcut besin tüketimi sorun analizi tamamlanmadı.`
+    );
+
+    // 2) Biyokimya Yorumu (8p)
+    const tLab = examTierOfTask(st, 'ay_hbys_bd', 'computer');
+    pushStep(
+      2, 'Biyokimya Bulgularının Beslenme ile Yorumu (ALT/AST/GGT, HbA1c, TG, HDL)', 8, tLab,
+      `HBYS laboratuvar ekranını kendiliğinden inceleyip ilave fruktoz/rafine KH–trigliserit (240 mg/dL) ve bitkisel ürün–transaminaz ilişkisini ilk denemede doğru yorumladın.`,
+      `HBYS laboratuvar ekranını açtın ancak biyokimya-beslenme ilişkisini ilk denemede hatalı kurup yönlendirme ipucuyla düzelttin.`,
+      !st.done.computer
+        ? `HBYS Biyokimya ekranını hiç açmadan seansı bitirdin; sınavda laboratuvar yorumu basamağı boş bırakıldığı için 0 puan verildi.`
+        : `Biyokimya yorumu 3 denemede de doğru çözülemedi.`
+    );
+
+    // 3) NCP PES Beslenme Tanısı (8p)
+    const tPes = examTierOfTask(st, 'ay_5_1', 'archive');
+    pushStep(
+      3, 'NCP Beslenme Tanısı (PES Cümlesi Kurulumu)', 8, tPes,
+      `Problemde beslenme tanısı, etiyolojide tıbbi tanı yazmadan beslenme/davranış nedeni ve belirti/bulguda somut ölçümler (BKİ 33,4, bel 108 cm, HbA1c %6,8, TG 240, ALT 65) kuralına ilk denemede tam uydun.`,
+      `İlk denemede PES format hatası (etiyolojiye tıbbi tanı veya kanıta önerilen diyet yazma) yaptın, ipucuyla düzelttin.`,
+      `PES beslenme tanısı basamağı yapılmadı veya 3 denemede de doğrulanamadı.`
+    );
+
+    // 4) Antropometrik Değerlendirme (10p)
+    const tAnt = examTierOfTask(st, 'ay_3_1_2', 'scale');
+    pushStep(
+      4, 'Antropometrik Değerlendirme (BKİ, İdeal/Formül Ağırlık, %5–10 Kayıp Hedefi)', 10, tAnt,
+      `BKİ (${st.calc.bmi || '33,4'} kg/m²), referans ağırlık (${st.calc.refKg || '66,1 / 72,6'} kg) ve 7 aylık %5–10 ağırlık kaybı hedefini (${st.calc.lossKg || '7–9'} kg) ilk denemede doğru hesapladın.`,
+      `Antropometri ve hedef ağırlık hesaplamasında ilk denemede kısmi hata yaptın (${st.saved.ay_3_1_2 || '—'}), geri bildirimle düzelttin.`,
+      `Antropometrik hesaplama basamağı tamamlanmadı veya tüm denemelerde hatalı kaldı.`
+    );
+
+    // 5) Günlük Enerji ve Protein Gereksinimi Hesabı (14p)
+    const tEn = examTierOfTask(st, 'ay_4_1_4', 'scale');
+    pushStep(
+      5, 'Günlük Enerji (BMH, TEH, Diyet Enerjisi) ve Protein Gereksinimi Hesabı', 14, tEn,
+      `BES317 klasik formülleriyle (Mifflin fiili kg veya Harris–Benedict İA/DA) BMH (${st.calc.bmr || '—'} kcal), hedef enerji (${st.targetKcal} kcal/gün) ve protein (${st.calc.prot || st.targetProt} g/gün) hesabını ilk denemede hatasız kurdun.`,
+      `Enerji veya protein hesabında ilk denemede aralık/formül sapması yaşandı (${st.saved.ay_4_1_4 || '—'}), yönlendirme ipucuyla düzeltildi.`,
+      `Enerji ve makro besin öğesi gereksinim hesabı yapılmadı veya doğrulanamadı.`
+    );
+
+    // 6) Diyetin Tam Adı, Yasaklar ve Öneriler (10p)
+    const tRx = examTierOfTask(st, 'ay_diet_rx', 'plate');
+    pushStep(
+      6, 'Diyetin Tam Adı, Yasaklar/Sınırlandırılacaklar ve Beslenme Önerileri', 10, tRx,
+      `Diyetin tam adını ("${(st.dietTitle || '').replace(/</g, '&lt;')}") kalori ve klinik özellikleriyle doğru yazdın; sıvı fruktoz/UPF/bitkisel kapsül yasakları ile Akdeniz önerilerini ilk denemede eksiksiz seçtin.`,
+      `Diyet adında veya yasak/öneri maddelerinde ilk denemede eksiklik/çelişki vardı, düzeltilerek tamamlandı.`,
+      `Diyetin tam adı ve yasak/öneri listesi oluşturulmadı veya doğrulanamadı.`
+    );
+
+    // 7) Besin Değişim Tablosu ve Kalori/Makro Uyumu (18p)
+    const tEx = examTierOfTask(st, 'ay_6_ex', 'plate');
+    pushStep(
+      7, 'Günlük Besin Değişim Tablosu, Makro Yüzdeleri ve Kalori Uyumu (±100 kcal)', 18, tEx,
+      `7 besin değişim grubunu (${T.kcal} kcal; CHO %${T.pCho}, Protein ${T.p} g [%${T.pP}], Yağ %${T.pF}) kendi hedef enerjinle (${st.targetKcal} ± 100 kcal) ilk denemede tam uyumlu kurdun.`,
+      `Değişim tablosunda ilk denemede kalori (±100 kcal) veya makro yüzdesi sapması vardı; tablo porsiyonlarını düzenleyerek dengeledin (Son tablo: ${T.kcal} kcal, Süt ${ex.milk}, Et ${ex.meat}, EYG ${ex.bread}, Sebze ${ex.veg}, Meyve ${ex.fruit}, Yağ ${ex.fat}, Y.Tohum ${ex.nut || 0}).`,
+      `Besin değişim tablosu kurulmadı veya 3 denemede de hedef enerji/makro dengesini sağlayamadı.`
+    );
+
+    // 8) Ev Ölçülü 6 Öğün Menü Planı ve İş/Kantin Uyarlaması (12p)
+    const tMenu = examTierOfTask(st, 'ay_6_menu', 'plate');
+    const tObj = examTierOfTask(st, 'ay_obj', null);
+    const tStep8 = combineExamTiers(tMenu, tObj);
+    pushStep(
+      8, 'Ev Ölçülü 6 Öğün Menü Planı ve Belediye Kantini / Nöbet Uyarlaması', 12, tStep8,
+      `Sabah, belediye kantini öğle, akşam ve ara öğünleri ev ölçüleriyle doğru kurguladın; vezne nöbeti günü için taşınabilir tam buğday sandviç / kepekli tost+ayran değişim eşdeğerini doğru ürettin.`,
+      tMenu === 'full' && tObj !== 'full'
+        ? `Günlük ev ölçülü menüyü doğru kurdun ancak kapanışta hastanın vezne nöbeti günü kantin/öğün atlama sorusunda doğru değişim eşdeğerini seçemedin.`
+        : `Ev ölçülü öğün seçimlerinde veya kantin/nöbet uyarlamasında kısmi hata yapıldı ve düzeltildi.`,
+      `Ev ölçülü menü planı ve iş yeri uyarlaması yapılamadı.`
+    );
+
+    // 9) SMART Hedefler ve NCP İzlem Planı (6p)
+    const tMe = combineExamTiers(examTierOfTask(st, 'ay_5_2', 'archive'), examTierOfTask(st, 'ay_8_izlem', 'archive'));
+    pushStep(
+      9, 'SMART Davranış Hedefleri ve NCP İzlem (2. Hafta · 1. Ay · 3. Ay) Planı', 6, tMe,
+      `Ölçülebilir/zamanlı 3 SMART hedefi ve 2. hafta → 1. ay → 3. ay antropometri/biyokimya izlem takvimini ilk denemede doğru kurdun.`,
+      `SMART hedefler veya izlem takviminden birinde ilk denemede hata yaptın (ör. 2. haftada HbA1c tekrarı veya belirsiz hedef), ipucuyla düzelttin.`,
+      `SMART hedefler ve izlem planı tamamlanmadı veya doğrulanamadı.`
+    );
+
+    // 10) Hekim Geri Bildirimi (4p)
+    const tPh = examTierOfTask(st, 'ay_7_3', 'phone');
+    pushStep(
+      10, 'Ekip İletişimi (Gizli Bitkisel Ürünün Hekime Bildirimi)', 4, tPh,
+      `Danışanın hekimden gizlediği bitkisel detoks/zerdeçal kapsüllerini yetki aşımı yapmadan (ilaç dozuna karışmadan) yönlendiren hekime ilk denemede doğru bildirdin.`,
+      `Dahili telefonu kullandın ancak ilk hekim notunda hata yaptın, ipucuyla düzelttin.`,
+      !st.done.phone
+        ? `Dahili telefondan yönlendiren hekime gizli bitkisel kapsül (DILI riski) bildirimini hiç yapmadın (0 puan).`
+        : `Hekim geri bildirim notu doğrulanamadı.`
+    );
+  } else {
+    // ==================== VAKA 2: İBRAHİM BEY (100 PUAN · 10 SINAV BASAMAĞI) ====================
+    // 1) Yatak Başı Öykü ve HE'de Protein Eğitimi (10p)
+    const critTopics = [
+      ['meat_cut', 'refakatçinin proteini tepsiden ayıklaması'],
+      ['night_fast', '13,5 saatlik gece açlığı'],
+      ['lactulose', 'kabızlık ve tatlı laktüloz şurubunu kesme'],
+      ['satiety', 'asit basısına bağlı erken doyma / sıfır tuz reddi']
+    ];
+    const askedCrit = critTopics.filter(([k]) => st.asked.includes(k)).map(([, lbl]) => lbl);
+    const missedCrit = critTopics.filter(([k]) => !st.asked.includes(k)).map(([, lbl]) => lbl);
+    const tEdu = examTierOfTask(st, 'sr_iv1', 'wife');
+    let tStep1 = 'zero';
+    if (st.done.wife) {
+      const strongAsk = askedCrit.length >= 3 && st.asked.includes('lactulose');
+      if (strongAsk && tEdu === 'full') tStep1 = 'full';
+      else if (askedCrit.length >= 1 || tEdu !== 'zero') tStep1 = 'half';
+    }
+    pushStep(
+      1, 'Yatak Başı Beslenme Öyküsü ve Ensefalopatide Protein Eğitimi', 10, tStep1,
+      `Kritik yatak başı öykü başlıklarını (${askedCrit.join(', ')}) sorguladın ve hepatik ensefalopatide dahi proteinin kısıtlanmayacağını (1,2–1,5 g/kg) refakatçiye ilk denemede doğru açıkladın.`,
+      `Görüşme yapıldı ancak ${missedCrit.length ? 'şu kritik başlıklar sorgulanmadı: <b>' + missedCrit.join(', ') + '</b>' : 'refakatçi protein eğitiminde ilk denemede hata yapılıp düzeltildi'}.`,
+      `Hasta/refakatçi yatak başı öyküsü ve protein eğitimi tamamlanmadı.`
+    );
+
+    // 2) Yatak Ucu Tüketim ve GİS Çizelgesi (6p)
+    const tChart = examTierOfTask(st, 'sr_ch1', 'chart');
+    pushStep(
+      2, 'Yatak Ucu Tüketim (%25) ve GİS / Laktüloz Çizelgesi Analizi', 6, tChart,
+      `Yatak ucu çizelgesini kendiliğinden açıp %25'e düşen tepsi tüketimini ve emilmeyen disakkarit laktülozun şeker korkusuyla kesilmesine bağlı 38 saatlik kabızlığı ilk denemede yakaladın.`,
+      `Yatak ucu çizelgesini açtın ancak ilk yorumda hata yapıp ipucuyla düzelttin.`,
+      !st.done.chart
+        ? `Yatak ucundaki Beslenme & GİS Çizelgesini hiç incelemeden viziti kapattın; bu basamak yapılmadığı için 0 puan verildi.`
+        : `Çizelge analizi 3 denemede de doğrulanamadı.`
+    );
+
+    // 3) Biyokimya Tuzakları: Albümin ve Hiponatremi Na 131 (8p)
+    const tHbys = examTierOfTask(st, 'sr_hb1', 'cow_hbys');
+    pushStep(
+      3, 'Biyokimya Yorumu: Albümin (2,6 g/dL) ve Hiponatremi (Na 131) Yönetimi', 8, tHbys,
+      `Servis biyokimya ekranını inceleyip sirozda albüminin tek başına beslenme göstergesi olmadığını ve Na 131 seyrelme hiponatremisinde ekstra tuz eklenmeyip su kısıtlanmayacağını (Na ≥125) ilk denemede doğru seçtin.`,
+      `Biyokimya ekranını açtın ancak ilk denemede tuz ekleme / sıvı kısıtlama / albümin tuzağına düşüp ipucuyla düzelttin.`,
+      !st.done.cow_hbys
+        ? `Servis Biyokimya ekranını hiç açmadan viziti tamamladın; laboratuvar yorumu basamağı atlandığı için 0 puan verildi.`
+        : `Biyokimya yorumu doğrulanamadı.`
+    );
+
+    // 4) RFH-NPT Taraması ve GLIM Ağır Malnütrisyon Tanısı (8p)
+    const tGlim = examTierOfTask(st, 'sr_glim', 'bedside');
+    pushStep(
+      4, 'Sirozda Malnütrisyon Taraması (RFH-NPT) ve GLIM Ağır Malnütrisyon Tanısı', 8, tGlim,
+      `RFH-NPT taraması ile sıvıdan etkilenmeyen fenotipik kas kriterlerini (MUAC/MAMC 21,5 cm, el kavrama 19 kg < 27 kg) ve etiyolojik kriterleri (<%50 alım + inflamasyon) eşleştirerek GLIM Ağır Malnütrisyon tanısını ilk denemede doğru koydun.`,
+      `GLIM değerlendirmesinde ilk denemede asitli tartı BKİ'si (28,4) veya tek başına albümin yanılgısına düştün, ipucuyla düzelttin.`,
+      `RFH-NPT ve GLIM malnütrisyon değerlendirmesi yapılmadı veya doğrulanamadı.`
+    );
+
+    // 5) Kuru/İdeal Ağırlık ve Enerji–Protein Gereksinimi Hesabı (14p)
+    const tDry = examTierOfTask(st, 'sr_bd1', 'bedside');
+    const tReq = examTierOfTask(st, 'sr_bd2', 'bedside');
+    const tStep5 = combineExamTiers(tDry, tReq);
+    pushStep(
+      5, 'Kuru / İdeal Ağırlık ile Günlük Enerji (30–35 kcal/kg) ve Protein (1,2–1,5 g/kg) Hesabı', 14, tStep5,
+      `Asitli 84 kg yerine sıvı yükü düşülmüş baz ağırlığı (${st.calc.dryKg || '71,4'} kg; BKİ ${st.calc.realBmi || '24,1'}), günlük enerjiyi (${st.targetKcal} kcal) ve yüksek proteini (${st.calc.prot || st.targetProt} g/gün) ilk denemede doğru hesapladın.`,
+      `Baz ağırlık/BKİ (${st.saved.sr_bd1 || '—'}) veya enerji/protein (${st.saved.sr_bd2 || '—'}) basamaklarından birinde ilk denemede hata yaptın (ör. asitli ağırlık veya düşük protein), geri bildirimle düzelttin.`,
+      `Kuru/ideal ağırlık ve enerji-protein hesaplamaları tamamlanmadı veya doğrulanamadı.`
+    );
+
+    // 6) PES Beslenme Tanısı ve Yeni Servis Diyet / ONS Order'ı (10p)
+    const tOrd = combineExamTiers(examTierOfTask(st, 'sr_or2', 'cow_order'), examTierOfTask(st, 'sr_or1', 'cow_order'));
+    pushStep(
+      6, 'NCP Beslenme Tanısı (PES) ve Yeni Servis Diyet / ONS Order\'ı', 10, tOrd,
+      `Yatan hasta PES cümlesini doğru kurdun ve hatalı "40 g protein, sıfır tuz" order'ını iptal edip yüksek proteinli, ≤2000 mg Na baharat/limonla lezzetlendirilmiş 6 öğün + geç akşam ONS basamağını ilk denemede tanımladın.`,
+      `PES tanısı veya servis diyet order'ı seçiminden birinde ilk denemede hata yapıp ipucuyla düzelttin.`,
+      `PES tanısı ve servis diyet order'ı tamamlanmadı veya doğrulanamadı.`
+    );
+
+    // 7) Siroz Diyetinin Tam Adı, Yasaklar ve Öneriler (8p)
+    const tSrRx = examTierOfTask(st, 'sr_diet_rx', 'tray');
+    pushStep(
+      7, 'Siroz Diyetinin Tam Adı, Yasaklar ve Yatak Başı Beslenme Önerileri', 8, tSrRx,
+      `Diyetin tam adını ("${(st.dietTitle || '').replace(/</g, '&lt;')}") yüksek protein, ≤2000 mg Na ve gece ara öğünü vurgusuyla doğru yazdın; 4 temel yasak/öneri ilkesini ilk denemede hatasız seçtin.`,
+      `Diyet adında veya yasak/öneri seçiminde ilk denemede hata/çelişki vardı, düzeltilerek tamamlandı.`,
+      `Siroz diyet adı ve yasak/öneri ilkeleri oluşturulmadı veya doğrulanamadı.`
+    );
+
+    // 8) Siroz Besin Değişim Tablosu (16p)
+    const tSrEx = examTierOfTask(st, 'sr_ex', 'tray');
+    pushStep(
+      8, 'Siroz Besin Değişim Tablosu, Yüksek Protein ve Kalori Uyumu (±100 kcal)', 16, tSrEx,
+      `7 gruplu değişim tablosunu (${T.kcal} kcal; CHO %${T.pCho}, Protein ${T.p} g [${fix(T.p / 71.4, 2)} g/kg], Yağ %${T.pF}) hedef enerjin (${st.targetKcal} ± 100 kcal) ve yüksek protein hedefiyle ilk denemede tam uyumlu kurdun.`,
+      `Değişim tablosunda ilk denemede kalori veya protein/makro sapması vardı; porsiyonları düzenleyerek dengeledin (Son tablo: ${T.kcal} kcal, ${T.p} g protein).`,
+      `Siroz değişim tablosu kurulmadı veya 3 denemede de hedef enerji/yüksek protein kriterlerini sağlayamadı.`
+    );
+
+    // 9) Geç Akşam Öğünü (19:00-22:00) ve Gece Açlığı Yönetimi (10p)
+    const tLes = examTierOfTask(st, 'sr_les', 'tray');
+    const tSrObj = examTierOfTask(st, 'sr_obj', null);
+    const tStep9 = combineExamTiers(tLes, tSrObj);
+    pushStep(
+      9, 'Geç Akşam Öğünü (19:00–22:00) Planı ve Gece Açlığı Süresi Yönetimi', 10, tStep9,
+      `CHO ağırlıklı + protein içeren düşük sodyumlu geç akşam öğününü doğru kurdun ve 21:00–21:30'da erken uyuyan hastada öğünü atlamayıp uyumadan hemen önce vererek gece açlığını <8–9 saatte tutma ilkesini doğru uyguladın.`,
+      tLes === 'full' && tSrObj !== 'full'
+        ? `Geç akşam ara öğün tepsisini doğru kurdun ancak vizit sonunda erken uyuyan hastada gece öğünü zamanlaması sorusuna hatalı yanıt verdin.`
+        : `Geç akşam öğünü içeriğinde (CHO + protein / düşük Na) veya uyku öncesi zamanlama kararında kısmi hata yapılıp düzeltildi.`,
+      `Geç akşam ara öğünü ve gece açlığı yönetimi yapılamadı.`
+    );
+
+    // 10) Klinik Nütrisyon: EN Erişim Yolu (Varis/Asit-INR), Ürün ve Refeeding Takibi (10p)
+    const tEnStep = combineExamTiers(examTierOfTask(st, 'sr_en_route', 'cow_order'), examTierOfTask(st, 'sr_en_follow', 'cow_order'));
+    pushStep(
+      10, 'Klinik Nütrisyon: EN Erişim Yolu (Varis/NG vs Asit-INR/PEG), Ürün ve Refeeding Takibi', 10, tEnStep,
+      `48. saatte <%50 alımda kanamasız özofagus varisinin ince çaplı NG tüpe engel olmadığını ve asit + INR >1,5'te PEG'in kontrendike olduğunu (ESPEN 63–64); ≥1,5 kcal/mL yüksek proteinli formül, beslenme öncesi Tiamin + P/K/Mg refeeding izlemi ve 30–45°/su yıkaması protokolünü ilk denemede doğru seçtin.`,
+      `EN erişim yolu (NG vs PEG/TPN) veya konsantre ürün / Refeeding takip ilkelerinden birinde ilk denemede hata yapıp ipucuyla düzelttin.`,
+      `Klinik nütrisyon (EN erişim yolu ve Refeeding takip protokolü) basamağı tamamlanmadı veya doğrulanamadı.`
+    );
+  }
+
+  const total = rows.reduce((s, r) => s + r.got, 0);
+  const fullCnt = rows.filter(r => r.tier === 'full').length;
+  const halfCnt = rows.filter(r => r.tier === 'half').length;
+  const zeroCnt = rows.filter(r => r.tier === 'zero').length;
+
+  let verdict = '';
+  if (total >= 90) verdict = 'Mükemmel sınav kağıdı! Tüm NCP basamaklarını, hesaplamaları, değişim tablosunu ve klinik nütrisyon ilkelerini ders cevap anahtarıyla birebir uyumlu çözdün.';
+  else if (total >= 75) verdict = 'İyi düzeyde vaka çözümü. Ana beslenme planın doğru; yarım puan aldığın veya atladığın basamakların gerekçelerini aşağıdaki tablodan inceleyerek sınav öncesi tam puana çıkabilirsin.';
+  else if (total >= 60) verdict = 'Orta düzeyde çözüm. Hesaplama, değişim dengesi veya otonom klinik inceleme (laboratuvar / çizelge / hekim bildirimi) basamaklarındaki eksikler puan kaybettirdi.';
+  else verdict = 'Geliştirilmesi gereken sınav kağıdı. Atlanan istasyonlar ve ilk denemede düşülen klinik/hesaplama hataları nedeniyle önemli puan kaybı oluştu; aşağıdaki madde madde gerekçeleri dikkatle incele.';
+
+  return { total, rows, fullCnt, halfCnt, zeroCnt, verdict };
+}
+
+function buildExamGradeHtml(exam, isMasld) {
+  const scoreColor = exam.total >= 85 ? '#10b981' : exam.total >= 65 ? '#38bdf8' : exam.total >= 50 ? '#fbbf24' : '#ef4444';
+  const rowsHtml = exam.rows.map(r => {
+    const badge = r.tier === 'full'
+      ? '<span class="rbadge g">🟢 Tam Puan</span>'
+      : r.tier === 'half'
+        ? '<span class="rbadge y">🟡 Yarım Puan</span>'
+        : '<span class="rbadge r">🔴 0 Puan</span>';
+    return `<tr>` +
+      `<td class="pts-col">${r.no}</td>` +
+      `<td><b>${r.title}</b></td>` +
+      `<td class="pts-col">${r.got} / ${r.max}</td>` +
+      `<td style="white-space:nowrap">${badge}</td>` +
+      `<td>${r.reason}</td>` +
+    `</tr>`;
+  }).join('');
+
+  return `<div class="exam-box" id="exam-grade-section">` +
+    `<div class="exam-top">` +
+      `<div style="flex:1;min-width:240px">` +
+        `<div style="font-size:11.5px;font-weight:800;color:#7dd3fc;letter-spacing:0.5px;text-transform:uppercase">📝 BES317 VİZE / UYGULAMA SINAVI SİMÜLASYONU PUAN CETVELİ</div>` +
+        `<h4 style="font-size:17px;color:#fff;margin:3px 0 5px">Bu Bir Sınav Olsaydı Kaç Alırdın? — ${isMasld ? 'Vaka 1 (NAFLD / MASLD)' : 'Vaka 2 (Dekompanse Siroz)'}</h4>` +
+        `<div style="font-size:12.6px;color:#cbd5e1">${exam.verdict}</div>` +
+        `<div class="small" style="margin-top:6px;color:#94a3b8">📌 <b>Puanlama Kuralı (BES317 Sınav Anahtarı):</b> İlk denemede eksiksiz yapılan basamaklar <b>Tam Puan</b>, eksik/ipucuyla düzeltilen basamaklar <b>Yarım Puan</b>, atlanan veya çözülemeyen basamaklar <b>0 Puan</b> alır. <i>(Seans içi gelen nöbet telefonları, yan görevler ve tamamlama süresi sınav puanına dahil edilmemiştir.)</i></div>` +
+      `</div>` +
+      `<div class="exam-score-circle" style="border-color:${scoreColor}">` +
+        `<b style="color:${scoreColor}">${exam.total} / 100</b>` +
+        `<span>SINAV NOTUN</span>` +
+        `<div style="font-size:10.5px;color:#cbd5e1;margin-top:5px">🟢 ${exam.fullCnt} Tam · 🟡 ${exam.halfCnt} Yarım · 🔴 ${exam.zeroCnt} Sıfır</div>` +
+      `</div>` +
+    `</div>` +
+    `<div class="exam-table-wrap">` +
+      `<table class="exam-table">` +
+        `<tr><th class="pts-col">#</th><th>BES317 Sınav Değerlendirme Basamağı</th><th class="pts-col">Puan</th><th>Durum</th><th>Neden Bu Puanı Aldın? (Sınav Kağıdı Analizi)</th></tr>` +
+        rowsHtml +
+        `<tr class="exam-tot-row"><td colspan="2">TOPLAM VAKA SINAV PUANI (Yalnızca Ana Vaka Çözümü)</td><td class="pts-col">${exam.total} / 100</td><td colspan="2">Tam: ${exam.fullCnt} basamak · Yarım: ${exam.halfCnt} basamak · Yapılmadı/Hatalı: ${exam.zeroCnt} basamak</td></tr>` +
+      `</table>` +
+    `</div>` +
   `</div>`;
 }
 
@@ -4033,7 +4402,7 @@ function openReportCard() {
         title: '4 · Diyetin Adı, Değişim Tablosu, Menü ve Yasak/Öneriler (NCP-I)',
         s: combineStatus(combineStatus(statusOfTask(st, 'ay_6_ex', 'plate'), statusOfTask(st, 'ay_6_menu', 'plate')), statusOfTask(st, 'ay_diet_rx', 'plate')),
         you: `<b>Diyet Adı:</b> ${(st.dietTitle || '—').replace(/</g, '&lt;')}<br>Tablo: Süt ${ex.milk}, Et ${ex.meat}, EYG ${ex.bread}, Sebze ${ex.veg}, Meyve ${ex.fruit}, Yağ ${ex.fat}, Y.Tohum ${ex.nut||0} → <b>${T.kcal} kcal</b> (CHO ${T.cho}g [%${T.pCho}], P ${T.p}g [%${T.pP}], Yağ ${T.f}g [%${T.pF}])`,
-        key: '<b>Beklenen:</b> Değişim tablosunun öğrencinin hedef enerjisini (±85 kcal) ve makro oranlarını tutturması; diyet adının enerji + Akdeniz/düşük basit şeker ilkesini içermesi ve vezne nöbeti günü için taşınabilir sandviç / kepekli tost+ayran eşdeğeri üretilmesi.'
+        key: '<b>Beklenen:</b> Değişim tablosunun öğrencinin hedef enerjisini (±100 kcal) ve makro oranlarını tutturması; diyet adının enerji + Akdeniz/düşük basit şeker ilkesini içermesi ve vezne nöbeti günü için taşınabilir sandviç / kepekli tost+ayran eşdeğeri üretilmesi.'
       },
       {
         title: '5 · PES Beslenme Tanısı, SMART Hedefler, İzlem ve Hekim Notu',
@@ -4119,7 +4488,7 @@ function openReportCard() {
   const otherLbl = isMasld ? '🛏️ Vaka 2\'ye Geç: Yatan Hasta Başı Siroz ›' : '🏥 Vaka 1\'e Geç: Poliklinik MASLD ›';
 
   const shiftReportHtml =
-    '<h5 style="margin:16px 0 8px">4. 🏥 Gerçek Nöbet Akışı &amp; Dönem Tekrarı Kriz Yönetimi</h5>' +
+    '<h5 style="margin:16px 0 8px">4. 🏥 Ek Dönem Tekrarı: Gerçek Nöbet Çağrıları <span class="small">(100 Puanlık Vaka Sınav Notuna Dahil Değildir)</span></h5>' +
     shiftList.map((id, idx) => {
       const ev = SHIFT_EVENTS[id];
       const ans = st.shiftAns[id];
@@ -4140,35 +4509,50 @@ function openReportCard() {
     : '<div class="fb ok" style="margin-bottom:14px"><b>🛡️ Hasta Güvenliği:</b> Seans boyunca tehlikeli bir güvenlik hatası (Red Flag) yapmadın.</div>';
 
   const sheetHtml = buildDietWorksheetHtml(st, isMasld);
+  const exam = computeExamGrade(st, isMasld);
+  const examHtml = buildExamGradeHtml(exam, isMasld);
+  const examScoreCol = exam.total >= 85 ? '#10b981' : exam.total >= 65 ? '#38bdf8' : exam.total >= 50 ? '#fbbf24' : '#ef4444';
+
+  const sheetExamCtaHtml =
+    '<div class="exam-banner-cta no-print">' +
+      '<div>' +
+        '<div style="font-size:11.5px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.4px">📝 Bu Bir BES317 Uygulama Sınavı Olsaydı Kaç Alırdın?</div>' +
+        '<div style="font-size:14.5px;color:#fff;margin-top:2px">Vaka Sınav Puanın: <b style="font-size:19px;font-family:\'JetBrains Mono\',monospace;color:' + examScoreCol + '">' + exam.total + ' / 100</b> ' +
+        '<span class="small">(🟢 ' + exam.fullCnt + ' Tam · 🟡 ' + exam.halfCnt + ' Yarım · 🔴 ' + exam.zeroCnt + ' Sıfır — Nöbet telefonları hariç yalnızca vaka puanı)</span></div>' +
+      '</div>' +
+      '<button type="button" class="btn-primary" id="btn-jump-exam" style="width:auto;margin:0;padding:10px 16px;font-size:12.8px">📝 Neden ' + exam.total + ' Aldım? Basamaklı Sınav Puanlamasını Aç ›</button>' +
+    '</div>';
 
   body.innerHTML =
     '<div class="student-id-bar no-print">' +
       '<input type="text" id="stu-name-inp" placeholder="Ad Soyad / Öğrenci No (PDF ders föyü başlığı için yazın)" value="' + (st.studentName || '').replace(/"/g, '&quot;') + '">' +
       '<button class="btn-primary" type="button" style="width:auto;margin:0;padding:9px 14px;font-size:12.5px" onclick="printReport(\'sheet\')">🖨️ Diyet Planı &amp; Vaka Föyü PDF İndir</button>' +
-      '<button class="btn-secondary" type="button" style="padding:9px 12px;font-size:12px" onclick="printReport(\'both\')">🖨️ Föy + Karne Birlikte PDF</button>' +
+      '<button class="btn-secondary" type="button" style="padding:9px 12px;font-size:12px" onclick="printReport(\'both\')">🖨️ Föy + Sınav Puanlaması Birlikte PDF</button>' +
     '</div>' +
 
     '<div class="report-tabs no-print">' +
       '<button type="button" class="rtab-btn active" id="rtab-sheet">📋 1. Kendi Diyet Planım &amp; Detaylı Vaka Çözüm Föyü (Ders Çıktısı)</button>' +
-      '<button type="button" class="rtab-btn" id="rtab-karne">📊 2. Klinik Performans &amp; Öz-Değerlendirme Karnesi (' + passCount + '/' + checklist.length + ')</button>' +
+      '<button type="button" class="rtab-btn" id="rtab-karne">📝 2. Bu Bir Sınav Olsaydı Kaç Alırdın? (' + exam.total + '/100) &amp; Çözüm Analizi</button>' +
     '</div>' +
 
-    '<div class="rpane active" id="rpane-sheet">' + sheetHtml + '</div>' +
+    '<div class="rpane active" id="rpane-sheet">' + sheetHtml + sheetExamCtaHtml + '</div>' +
 
     '<div class="rpane" id="rpane-karne">' +
       '<div class="report-hero">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-          '<div><div class="small">BES317 KLİNİK PERFORMANS VE ÖZ-DEĞERLENDİRME KARNESİ</div><h3 style="color:#fff;font-size:18px">' + (isMasld ? 'Vaka 1: Ayşe Hanım (52, K) — Poliklinik MASLD' : 'Vaka 2: İbrahim Bey (58, E) — Yatan Hasta Başı Siroz') + '</h3></div>' +
+          '<div><div class="small">BES317 VAKA SINAV DEĞERLENDİRMESİ VE KLİNİK PERFORMANS KARNESİ</div><h3 style="color:#fff;font-size:18px">' + (isMasld ? 'Vaka 1: Ayşe Hanım (52, K) — Poliklinik MASLD' : 'Vaka 2: İbrahim Bey (58, E) — Yatan Hasta Başı Siroz') + '</h3></div>' +
           '<div id="print-stu-label" style="font-weight:700;color:#7dd3fc;font-size:13px">' + (st.studentName || '').replace(/</g, '&lt;') + '</div>' +
         '</div>' +
         '<div class="report-kpis">' +
-          '<div class="kpi-card"><b style="color:#10b981">' + st.rep + '/100</b><span>Klinik İtibar Puanı</span></div>' +
+          '<div class="kpi-card" style="border-color:' + examScoreCol + '"><b style="color:' + examScoreCol + '">' + exam.total + '/100</b><span>BES317 Vaka Sınav Notu</span></div>' +
           '<div class="kpi-card"><b style="color:#38bdf8">' + passCount + '/' + checklist.length + '</b><span>Ana Vaka İlk Deneme</span></div>' +
           '<div class="kpi-card"><b style="color:#a78bfa">' + st.trust + '/100</b><span>Hasta Güveni &amp; İletişim</span></div>' +
-          '<div class="kpi-card"><b style="color:#fbbf24">' + shiftOkCount + '/' + shiftList.length + '</b><span>Nöbet &amp; Dönem Tekrarı</span></div>' +
+          '<div class="kpi-card"><b style="color:#fbbf24">' + shiftOkCount + '/' + shiftList.length + '</b><span>Ek Nöbet (Sınav Dışı)</span></div>' +
           '<div class="kpi-card"><b>' + $('elapsed-time').innerText + '</b><span>Tamamlama Süresi</span></div>' +
         '</div>' +
       '</div>' +
+
+      examHtml +
 
       '<h5 style="margin-bottom:6px">1. Cevap Anahtarı Kontrol Listesi</h5>' +
       '<div class="checklist-grid">' +
@@ -4214,7 +4598,14 @@ function openReportCard() {
     AudioFX.click();
     btnKarne.classList.add('active'); btnSheet.classList.remove('active');
     paneKarne.classList.add('active'); paneSheet.classList.remove('active');
+    body.scrollTop = 0;
   };
+  const jumpExamBtn = $('btn-jump-exam');
+  if (jumpExamBtn) {
+    jumpExamBtn.onclick = () => {
+      btnKarne.click();
+    };
+  }
 
   const inp = $('stu-name-inp');
   if (inp) {
