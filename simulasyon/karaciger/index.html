@@ -872,18 +872,113 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
   font-family: 'JetBrains Mono', monospace; font-size: 16px; resize: none; outline: none;
 }
 
-/* PRINT / PDF EXPORT STYLESHEET FOR REPORT CARD */
+/* ================= ICEBREAKER TRUST BAR, FREE-TEXT ANAMNESIS & A4 WORKSHEET ================= */
+.trust-bar-wrap {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 9px 13px; border-radius: 12px; margin-bottom: 10px; font-size: 12.5px;
+}
+.trust-track {
+  flex: 1; min-width: 120px; height: 9px; background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px; overflow: hidden;
+}
+.trust-fill {
+  height: 100%; border-radius: 999px; transition: width 0.35s ease, background 0.35s ease;
+}
+.anamnesis-input-bar {
+  display: flex; gap: 8px; margin: 10px 0 8px;
+}
+.anamnesis-input-bar input {
+  flex: 1; background: #0b1120; border: 1.5px solid rgba(56, 189, 248, 0.45);
+  color: #f8fafc; padding: 11px 13px; border-radius: 11px; font-size: 14.5px; font-family: inherit; outline: none;
+}
+.anamnesis-input-bar input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+.anamnesis-input-bar button {
+  background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; border: none;
+  padding: 0 18px; border-radius: 11px; font-weight: 700; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+}
+.starter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.starter-chip {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+}
+.starter-chip:hover { border-color: #38bdf8; color: #fff; }
+.triage-alert {
+  background: rgba(245, 158, 11, 0.14); border: 1.5px solid rgba(245, 158, 11, 0.55);
+  border-radius: 13px; padding: 13px 15px; margin-bottom: 14px; color: #fef3c7; font-size: 13.5px;
+}
+
+.report-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 10px;
+}
+.rtab-btn {
+  flex: 1; min-width: 210px; padding: 10px 14px; border-radius: 11px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14); background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.rtab-btn.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.32), rgba(16, 185, 129, 0.22));
+  border-color: #38bdf8; color: #fff;
+}
+.rpane { display: none; }
+.rpane.active { display: block; }
+
+/* BES317 WORKSHEET / STUDENT DIET PLAN HANDOUT */
+.diet-sheet {
+  background: #ffffff; color: #0f172a; border-radius: 14px; padding: 20px 22px;
+  border: 1px solid #cbd5e1; font-size: 13px; line-height: 1.55;
+}
+.diet-sheet h3 { color: #0f172a; font-size: 17px; margin-bottom: 2px; }
+.diet-sheet h5 {
+  color: #0369a1; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.4px;
+  border-bottom: 2px solid #bae6fd; padding-bottom: 4px; margin: 16px 0 8px;
+}
+.diet-sheet-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  border-bottom: 2.5px solid #0284c7; padding-bottom: 12px; margin-bottom: 12px;
+}
+.ds-meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;
+}
+.ds-box {
+  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+}
+.ds-box b { color: #0f172a; }
+.ds-table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 12.5px; }
+.ds-table th, .ds-table td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; color: #0f172a; }
+.ds-table th { background: #e0f2fe; color: #0c4a6e; font-weight: 700; }
+.ds-table tr.tot-row td { background: #f1f5f9; font-weight: 700; }
+.ds-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+@media (max-width: 660px) { .ds-cols { grid-template-columns: 1fr; } }
+.ds-list-do { background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 10px 13px; }
+.ds-list-dont { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px; padding: 10px 13px; }
+.ds-list-do ul, .ds-list-dont ul { margin: 5px 0 0 17px; }
+.ds-ref-key { background: #eff6ff; border-left: 4px solid #0284c7; padding: 10px 13px; border-radius: 8px; margin-top: 10px; font-size: 12.3px; }
+.diet-text-inp {
+  width: 100%; background: #0b1120; border: 1.5px solid rgba(56, 189, 248, 0.4);
+  color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-family: inherit; margin-top: 6px;
+}
+
+/* PRINT / PDF EXPORT STYLESHEET FOR DIET WORKSHEET & REPORT CARD */
 @media print {
-  header, #stage-wrap, #case-selector, #notebook, #shift-overlay, #qr-overlay, .toast-alert, .modal-close-btn, .no-print { display: none !important; }
+  @page { size: A4; margin: 12mm; }
+  header, #stage-wrap, #case-selector, #notebook, #shift-overlay, #qr-overlay, .toast-alert, .modal-close-btn, .no-print, .report-tabs { display: none !important; }
   html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #0f172a !important; }
-  .modal-overlay { position: static !important; background: #fff !important; opacity: 1 !important; display: block !important; }
+  .modal-overlay { position: static !important; background: #fff !important; opacity: 1 !important; display: block !important; padding: 0 !important; }
   .modal-window, .modal-window.wide { max-width: 100% !important; max-height: none !important; background: #fff !important; color: #0f172a !important; border: none !important; box-shadow: none !important; transform: none !important; }
-  .modal-header { background: #f1f5f9 !important; color: #0f172a !important; border-bottom: 2px solid #0284c7 !important; }
-  .modal-title, .modal-title h4, .rubric-title, .kpi-card b { color: #0f172a !important; }
-  .modal-body { overflow: visible !important; color: #1e293b !important; }
+  .modal-header { display: none !important; }
+  .modal-body { overflow: visible !important; padding: 0 !important; color: #1e293b !important; }
+  body.print-sheet-only #rpane-karne { display: none !important; }
+  body.print-sheet-only #rpane-sheet { display: block !important; }
+  body.print-both #rpane-sheet, body.print-both #rpane-karne { display: block !important; }
+  body.print-both #rpane-karne { page-break-before: always; }
+  .diet-sheet { border: none !important; padding: 0 !important; }
+  .ds-box, .ds-list-do, .ds-list-dont, .ds-ref-key, .ds-table tr { break-inside: avoid; }
   .report-hero, .kpi-card, .aw-box, .rubric-item, .rc-you, .rc-key, .pedagogy-note {
     background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; break-inside: avoid;
   }
+  .rubric-title, .kpi-card b, .report-hero h3 { color: #0f172a !important; }
   .chk-pill.pass, .rbadge.g { background: #dcfce7 !important; color: #166534 !important; border-color: #86efac !important; }
   .chk-pill.retry, .rbadge.y { background: #fef3c7 !important; color: #92400e !important; border-color: #fcd34d !important; }
   .chk-pill.fail, .rbadge.r { background: #fee2e2 !important; color: #991b1b !important; border-color: #fca5a5 !important; }
@@ -908,9 +1003,9 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
         <span class="brand-badge" style="font-size:12px;padding:5px 12px">BES317 · KARACİĞER HASTALIKLARI KLİNİK SİMÜLASYONU</span>
         <button class="case-switch-btn" type="button" onclick="openClassroomQR()" style="padding:5px 12px;font-size:12px">📱 Sınıfa QR Kod Yansıt</button>
       </div>
-      <h1>Klinik Karar Simülasyonu ve Öz-Değerlendirme</h1>
+      <h1>Klinik Görüşme, Vaka Çözümü ve Nöbet Simülasyonu</h1>
       <div class="purpose-box">
-        🎯 <b>Gerçek Nöbet Modu Aktif:</b> Rutin <b>4 diyetisyen adımını</b> tamamlarken odadaki dosya, laboratuvar, çizelge ve hekim telefonu gibi kaynakları <b>yönlendirme beklemeden kendin fark edip</b> aksiyon almalısın. Ayrıca gerçek hastane akışındaki gibi seans sırasında <b>telefon, kapı tıklatılması veya HBYS acil konsültasyonu</b> ile bu dönem işlediğimiz vakalardan <b>3 hızlı (15 sn) nöbet sorusu</b> düşer! Seans sonunda tüm yanıtlarını karşılaştıran <b>Klinik Geri Bildirim Karnesi</b> üretilir.
+        🩺 <b>Hastayla Baş Başasın:</b> Odaya girdiğinde numaralı bir yol haritası veya hazır anamnez listesi yoktur — <b>ilk adımı sen atacak, hastayla güven kuracak, aklına gelen soruları kendi cümlenle soracak ve odadaki klinik kaynakları kendin inceleyeceksin.</b> Seans sırasında gerçek nöbet akışındaki gibi <b>3 hızlı (15 sn) dönem tekrarı çağrısı</b> düşer. Seans sonunda hem <b>Kendi Diyet Planın &amp; BES317 Detaylı Vaka Çözüm Föyü (A4 PDF)</b> hem de <b>Klinik Performans Karnen</b> oluşturulur.
       </div>
     </div>
 
@@ -919,21 +1014,20 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
       <div class="case-card" onclick="selectCase('masld')">
         <div class="case-card-banner">
           <img class="bg" src="assets/clinic_ayse_panorama.jpg" alt="Poliklinik 317">
-          <span class="case-env-pill">🏥 POLİKLİNİK · GERÇEK NÖBET AKIŞI</span>
+          <span class="case-env-pill">🏥 BESLENME VE DİYET POLİKLİNİĞİ · SIRA NO: 14</span>
           <img class="case-avatar" src="assets/ayse_hanim.jpg" alt="Ayşe Hanım">
         </div>
         <div class="case-card-body">
           <div>
-            <h3>Vaka 1: Ayşe Hanım (52, K)</h3>
-            <p>“Karaciğerinizde yağlanma var” — Diyabet polikliniğinden sevk edilen ofis çalışanı. MASLD yönetimi + poliklinik nöbetinde kapı/telefon dönem tekrarı sürprizleri.</p>
+            <h3>Ayşe H. (52, K) — Poliklinik Başvurusu</h3>
+            <p><b>Dahiliye Sevk Notu:</b> <i>“USG'de hepatosteatoz saptanan, Tip 2 DM tanılı danışanın tıbbi beslenme tedavisi açısından değerlendirilmesi rica olunur.”</i></p>
             <div class="case-highlights">
-              <span class="ch-tag">NCP (ADIME) Süreci</span>
-              <span class="ch-tag">BES317 Değişim &amp; Menü</span>
-              <span class="ch-tag">Esnek Klasik Hesap</span>
-              <span class="ch-tag">🔔 3 Hızlı Nöbet Sorusu</span>
+              <span class="ch-tag">📄 Poliklinik Sevk Fişi</span>
+              <span class="ch-tag">💬 Canlı Hasta Görüşmesi</span>
+              <span class="ch-tag">🖨️ A4 Diyet Planı &amp; Çözüm PDF</span>
             </div>
           </div>
-          <button class="btn-primary" type="button">Poliklinik Nöbetine Gir ›</button>
+          <button class="btn-primary" type="button">Hastayı İçeri Al / Odaya Gir ›</button>
         </div>
       </div>
 
@@ -941,21 +1035,20 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
       <div class="case-card" onclick="selectCase('siroz')">
         <div class="case-card-banner">
           <img class="bg" src="assets/ward_siroz_panorama.jpg" alt="Gastroenteroloji Servisi Oda 412">
-          <span class="case-env-pill ward">🛏️ SERVİS ODA 412 · GERÇEK NÖBET AKIŞI</span>
+          <span class="case-env-pill ward">🛏️ GASTROENTEROLOJİ SERVİSİ · ODA 412</span>
           <img class="case-avatar" src="assets/ibrahim_bey.jpg" alt="İbrahim Bey">
         </div>
         <div class="case-card-body">
           <div>
-            <h3>Vaka 2: İbrahim Bey (58, E)</h3>
-            <p>Dekompanse Karaciğer Sirozu — Yatan hasta başı tepsi, yatak ucu çizelge, kuru ağırlık ve order yönetimi + servis konsültasyon/telefon krizleri.</p>
+            <h3>İbrahim T. (58, E) — Yatan Hasta Konsültasyonu</h3>
+            <p><b>Servis Konsültasyon İsteği:</b> <i>“Dekompanse karaciğer sirozu + T2DM nedeniyle yatmakta olan hastanın yatak başı beslenme değerlendirmesi ve diyet/nütrisyon planı rica olunur.”</i></p>
             <div class="case-highlights">
-              <span class="ch-tag">RFH-NPT &amp; GLIM Malnütrisyon</span>
-              <span class="ch-tag">Siroz Değişim &amp; Gece Öğünü</span>
-              <span class="ch-tag">EN Başlama (Varis/Asit) &amp; Takip</span>
-              <span class="ch-tag">🔔 3 Hızlı Nöbet Sorusu</span>
+              <span class="ch-tag">🛏️ Yatak Başı Konsültasyon</span>
+              <span class="ch-tag">💬 Hasta &amp; Refakatçi Görüşmesi</span>
+              <span class="ch-tag">🖨️ A4 Nütrisyon Planı &amp; Çözüm PDF</span>
             </div>
           </div>
-          <button class="btn-primary" type="button" style="background:linear-gradient(135deg,#d97706,#f59e0b)">Servis Vizitine Gir ›</button>
+          <button class="btn-primary" type="button" style="background:linear-gradient(135deg,#d97706,#f59e0b)">Oda 412 Vizitine Gir ›</button>
         </div>
       </div>
     </div>
@@ -972,8 +1065,8 @@ body.hide-pins .pin-tag { opacity: 0; pointer-events: none; }
     </div>
 
     <div class="header-stats">
-      <div class="stat-pill" title="4 Zorunlu Diyetisyen Adımı Mühürü (Diğer Klinik İpuçlarını Kendin Keşfetmelisin!)">
-        <span>🔐 Adım:</span>
+      <div class="stat-pill" title="Diyetisyen Dosyası Tamamlanma Mühürleri (Görüşme · Hesap · Diyet/Menü · ADIME/Order)">
+        <span>🔐 Mühür:</span>
         <div class="key-tracker" id="key-tracker">
           <div class="key-slot" id="slot-0">_</div>
           <div class="key-slot" id="slot-1">_</div>
@@ -1376,14 +1469,28 @@ function buildShiftDeck(envKey) {
 function createCaseState(coreStations, envKey) {
   const deck = buildShiftDeck(envKey);
   return {
-    stations: coreStations, // 4 guided core stations -> 4-digit exit seal
+    stations: coreStations, // 4 core dietetic deliverables -> 4-digit exit seal
     code: Array.from({ length: 4 }, () => Math.floor(Math.random() * 10)).join(''),
-    done: {},         // station completion (both core and optional self-initiated!)
+    done: {},         // station completion (both core and self-initiated!)
     visited: {},      // tracks whether student inspected folder, hbys, chart, reference card, phone on their own!
+    actionLog: [],    // exact chronological sequence of stations visited by the student
+    rushedBeforeGreet: false,
+    recoveredGreet: false,
+    rushedDismissed: false,
+    trust: 65,        // patient/caregiver rapport score (0-100)
+    icebreaker: null, // 'empathetic' | 'neutral' | 'judgmental'
+    trustRepaired: false,
+    chatHistory: [],  // [{ who: 'you'|'pt', text: '...' }]
     result: {},
     firstTry: {},     // taskId -> { ok: boolean, val: any, unsafe: boolean }
     attempts: {},     // taskId -> number of attempts
     saved: {},        // stores actual student inputs (BMI, BMH, kcal, exchanges, etc.)
+    calc: {},         // exact numeric values entered by student for the A4 Diet Worksheet
+    dietTitle: '',    // student-authored Diet Name
+    customAdvice: '', // optional extra clinical advice written by student
+    menuPlan: [],     // student's finalized household-measure daily menu rows
+    lesFoods: [],     // Vaka 2 selected 22:00 late-evening snack items
+    objectionAns: null, // end-of-session patient real-life objection handling
     redFlags: [],     // patient safety mistakes made during the session
     rep: 100, secs: 0, started: false, won: false,
     asked: [], order: {},
@@ -1393,7 +1500,8 @@ function createCaseState(coreStations, envKey) {
     shiftFired: [],
     shiftAns: {},
     shiftOrder: {},
-    targetKcal: envKey === 'masld' ? 1400 : 2250,
+    targetKcal: envKey === 'masld' ? 1400 : 2150,
+    targetProt: envKey === 'masld' ? 70 : 90,
     targetProtRange: envKey === 'masld' ? [55, 95] : [84, 115],
     ex: envKey === 'masld'
       ? { milk: 2, meat: 4, bread: 6, veg: 2, fruit: 2, fat: 3, nut: 0 }
@@ -1455,57 +1563,57 @@ function refreshHeaderHUD() {
 }
 
 // ==========================================
-// SPOILER İÇERMEYEN SAHNE NESNE ETİKETLERİ
+// NUMARASIZ & SPOILER'SIZ DOĞAL ODA NESNELERİ
 // ==========================================
 const SCENE_CONFIG = {
   masld: {
     img: 'assets/clinic_ayse_panorama.jpg',
     zones: ['⬅️ Ölçüm & Planlama', '🩺 Masa & Danışan', 'Çıkış Kapısı ➡️'],
     hotspots: [
-      { id: 'plate', label: '🍽️ Menü & Değişim Masası', tap: [2, 64, 19, 30], pin: [11.5, 72], rx: 0.12, core: true },
-      { id: 'scale', label: '⚖️ Antropometri & Hesap', tap: [11, 22, 14, 44], pin: [17.2, 47], rx: 0.18, core: true },
-      { id: 'archive', label: '🗄️ ADIME Dosya Dolabı', tap: [26, 24, 10, 42], pin: [31.0, 36], rx: 0.31, core: true },
+      { id: 'plate', label: '🍽️ Besin & Menü Masası', tap: [2, 64, 19, 30], pin: [11.5, 72], rx: 0.12 },
+      { id: 'scale', label: '⚖️ Tartı & Mezura', tap: [11, 22, 14, 44], pin: [17.2, 47], rx: 0.18 },
+      { id: 'archive', label: '🗄️ ADIME Kayıt Dolabı', tap: [26, 24, 10, 42], pin: [31.0, 36], rx: 0.31 },
       { id: 'guidelines', label: '📋 Duvar Panosu', tap: [41, 19, 18, 24], pin: [49.5, 31], rx: 0.50 },
       { id: 'computer', label: '💻 HBYS Bilgisayar', tap: [26.5, 51, 20.5, 31], pin: [36.8, 64], rx: 0.37 },
-      { id: 'interview', label: '💬 Ayşe Hanım', tap: [49.5, 35, 20, 42], pin: [59.3, 60], rx: 0.58, core: true },
-      { id: 'folder', label: '📁 Hasta Dosyası', tap: [42.5, 79, 23, 16], pin: [54.5, 86.5], rx: 0.55 },
-      { id: 'phone', label: '📲 Poliklinik Telefonu', tap: [68.5, 81, 10, 14], pin: [73.2, 88.5], rx: 0.73 },
+      { id: 'interview', label: '💬 Ayşe Hanım', tap: [49.5, 35, 20, 42], pin: [59.3, 60], rx: 0.58 },
+      { id: 'folder', label: '📁 Sevk Dosyası', tap: [42.5, 79, 23, 16], pin: [54.5, 86.5], rx: 0.55 },
+      { id: 'phone', label: '📲 Dahili Telefon', tap: [68.5, 81, 10, 14], pin: [73.2, 88.5], rx: 0.73 },
       { id: 'lamp', label: '', tap: [69.5, 54, 12, 26], pin: null, action: 'lamp' },
       { id: 'door', label: '🚪 Seansı Bitir & Çıkış', tap: [83.5, 10, 15.5, 82], pin: [88.5, 46], rx: 0.92, isDoor: true }
     ],
     dock: [
-      ['folder', '📁 Dosya', false],
-      ['computer', '💻 HBYS', false],
-      ['guidelines', '📋 Pano', false],
-      ['interview', '💬 1. Görüşme', true],
-      ['scale', '⚖️ 2. Ölçüm/Hesap', true],
-      ['plate', '🍽️ 3. Değişim/Menü', true],
-      ['archive', '🗄️ 4. ADIME/İzlem', true],
+      ['interview', '💬 Ayşe Hanım', false],
+      ['folder', '📁 Sevk Dosyası', false],
+      ['computer', '💻 HBYS Lab', false],
+      ['scale', '⚖️ Tartı/Hesap', false],
+      ['plate', '🍽️ Değişim/Menü', false],
+      ['archive', '🗄️ ADIME Kayıt', false],
       ['phone', '📲 Telefon', false],
+      ['guidelines', '📋 Pano', false],
       ['door', '🚪 Seansı Bitir', false]
     ]
   },
   siroz: {
     img: 'assets/ward_siroz_panorama.jpg',
-    zones: ['⬅️ Planlama & Refakatçi', '🛏️ Hasta Başı & Çizelge', 'Biyokimya & ADIME ➡️'],
+    zones: ['⬅️ Tepsi & Refakatçi', '🛏️ Hasta Başı & Çizelge', 'Bilgisayar & Order ➡️'],
     hotspots: [
-      { id: 'tray', label: '🍽️ Değişim, Menü & Tepsi', tap: [2, 63, 22, 24], pin: [13.0, 72], rx: 0.13, core: true },
-      { id: 'wife', label: '💬 Hasta & Refakatçi', tap: [21, 38, 15, 48], pin: [28.2, 57], rx: 0.28, core: true },
-      { id: 'bedside', label: '⚖️ Antropometri & Gereksinim', tap: [39, 36, 22, 36], pin: [50.0, 54], rx: 0.50, core: true },
-      { id: 'chart', label: '📋 Beslenme & GİS Çizelgesi', tap: [41, 75, 18, 24], pin: [50.0, 86.5], rx: 0.50 },
-      { id: 'ivpole', label: '📋 Asit & Siroz Referans Kartı', tap: [60.5, 25, 8.5, 42], pin: [64.6, 32], rx: 0.65 },
-      { id: 'cow_hbys', label: '💻 Biyokimya Ekranı', tap: [68, 33, 13.5, 19], pin: [74.4, 41.5], rx: 0.75 },
-      { id: 'cow_order', label: '🗄️ ADIME & Diyet Order', tap: [66.5, 53, 15, 28], pin: [74.0, 62.5], rx: 0.75, core: true },
+      { id: 'tray', label: '🍽️ Diyet & Tepsi Planı', tap: [2, 63, 22, 24], pin: [13.0, 72], rx: 0.13 },
+      { id: 'wife', label: '💬 Hasta & Refakatçi', tap: [21, 38, 15, 48], pin: [28.2, 57], rx: 0.28 },
+      { id: 'bedside', label: '⚖️ Hasta Başı Ölçüm & Hesap', tap: [39, 36, 22, 36], pin: [50.0, 54], rx: 0.50 },
+      { id: 'chart', label: '📋 Yatak Ucu Çizelgesi', tap: [41, 75, 18, 24], pin: [50.0, 86.5], rx: 0.50 },
+      { id: 'ivpole', label: '📋 Kılavuz Referans Kartı', tap: [60.5, 25, 8.5, 42], pin: [64.6, 32], rx: 0.65 },
+      { id: 'cow_hbys', label: '💻 Servis Bilgisayarı (Lab)', tap: [68, 33, 13.5, 19], pin: [74.4, 41.5], rx: 0.75 },
+      { id: 'cow_order', label: '🗄️ Order & Klinik Nütrisyon', tap: [66.5, 53, 15, 28], pin: [74.0, 62.5], rx: 0.75 },
       { id: 'door', label: '🚪 Viziti Bitir & Çıkış', tap: [83.5, 10, 15.5, 82], pin: [88.5, 46], rx: 0.92, isDoor: true }
     ],
     dock: [
+      ['wife', '💬 Hasta/Refakatçi', false],
       ['chart', '📋 Çizelge', false],
-      ['ivpole', '📋 Referans', false],
       ['cow_hbys', '💻 Biyokimya', false],
-      ['wife', '💬 1. Görüşme', true],
-      ['bedside', '⚖️ 2. Ölçüm/Hesap', true],
-      ['tray', '🍽️ 3. Değişim/Menü', true],
-      ['cow_order', '🗄️ 4. ADIME/Order', true],
+      ['bedside', '⚖️ Ölçüm/Hesap', false],
+      ['tray', '🍽️ Değişim/Tepsi', false],
+      ['cow_order', '🗄️ Order & EN', false],
+      ['ivpole', '📋 Referans', false],
       ['door', '🚪 Viziti Bitir', false]
     ]
   }
@@ -1899,6 +2007,36 @@ function openStation(id) {
 
   if (gate) { body.innerHTML = '<div class="lockcard">🔒 ' + gate + '</div>'; return; }
 
+  if (!['intro', 'guidelines', 'ivpole', 'door'].includes(id) && !st.actionLog.includes(id)) {
+    st.actionLog.push(id);
+  }
+
+  // Realistic patient/caregiver reaction if dietitian jumps to measurement before greeting!
+  const greetId = curCase === 'masld' ? 'interview' : 'wife';
+  const measureId = curCase === 'masld' ? 'scale' : 'bedside';
+  if (id === measureId && !st.visited[greetId] && !st.rushedDismissed) {
+    st.rushedBeforeGreet = true;
+    const msg = curCase === 'masld'
+      ? '<b>Ayşe Hanım koltuğundan şaşkınlıkla bakar:</b><br>“Kızım/oğlum daha bir hoş geldin demeden, ne şikâyetle geldiğimi dinlemeden hemen tartıya mı çıkıyorum? İnsan önce bir hal hatır sorar...”'
+      : '<b>Refakatçi Fatma Hanım endişeyle araya girer:</b><br>“Diyetisyenim, beyim sabahtan beri biraz dalgın yatıyor; kolunu ölçmeden önce iki gündür neden bir lokma yemediğini bir dinleseniz?”';
+    const warn = h('div', { class: 'triage-alert' },
+      msg + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<button type="button" class="btn-primary" id="btn-go-greet" style="margin:0;padding:8px 14px;font-size:12.5px">💬 Haklısınız, önce oturup sizi dinleyeyim (Görüşmeye Geç)</button>' +
+      '<button type="button" class="btn-secondary" id="btn-stay-measure" style="padding:8px 12px;font-size:12px">Önce ölçümü aradan çıkaralım</button></div>');
+    body.appendChild(warn);
+    warn.querySelector('#btn-go-greet').onclick = () => {
+      st.recoveredGreet = true;
+      openStation(greetId);
+    };
+    warn.querySelector('#btn-stay-measure').onclick = () => {
+      st.rushedDismissed = true;
+      st.trust = Math.max(25, st.trust - 12);
+      deduct(4);
+      openStation(measureId);
+    };
+    return;
+  }
+
   st.visited[id] = true;
   syncUIState();
   S.render(body);
@@ -2126,8 +2264,8 @@ function runSteps(body, steps, onDone) {
 function doneCard(id) {
   const S = CASE_STATIONS[curCase][id], st = G(), idx = st.stations.indexOf(id);
   const sealPart = idx >= 0
-    ? ` — <b>${idx + 1}. Adım Mühürü:</b> <span class="seal">${st.code[idx]}</span>`
-    : ' — <b>Otonom Klinik Değerlendirme Kaydedildi ✓</b>';
+    ? ` — <b>Dosya Mührü (${idx + 1}/4):</b> <span class="seal">${st.code[idx]}</span>`
+    : ' — <b>Klinik Değerlendirme Kaydedildi ✓</b>';
   return h('div', { class: 'done-card' },
     '✅ Tamamlandı' + sealPart +
     (S.expert ? '<div class="expert">' + S.expert() + '</div>' : ''));
@@ -2172,8 +2310,102 @@ function mountTabs(root) {
 }
 
 // ==========================================
-// 4 HANELİ ÇIKIŞ KİLİDİ -> CEVAP ANAHTARI KARNESİ
+// KAPANIŞ HASTA İTİRAZI & 4 HANELİ ÇIKIŞ MÜHRÜ -> PDF FÖY & KARNE
 // ==========================================
+function finalizeSessionExit() {
+  const st = G();
+  st.won = true;
+  $('toast-alert').classList.remove('show');
+  if (curCase === 'masld') {
+    if (!st.done.computer) deduct(8);
+    if (!st.done.phone) deduct(8);
+  } else {
+    if (!st.done.chart) deduct(8);
+    if (!st.done.cow_hbys) deduct(8);
+  }
+  const missedShifts = pendingShiftIds(st).length;
+  if (missedShifts > 0) deduct(missedShifts * 3);
+  AudioFX.unlock();
+  refreshHeaderHUD();
+  openReportCard();
+}
+
+function renderPatientObjection(b) {
+  const st = G();
+  const isM = curCase === 'masld';
+  const objCfg = isM ? {
+    taskId: 'ay_obj',
+    avatar: 'assets/ayse_hanim.jpg',
+    speaker: 'Ayşe Hanım (Kapıdan Çıkmadan Son Sorusu)',
+    quote: '“Diyetisyenim elinize sağlık, listeyi aldım ama tam çıkarken aklıma takıldı: Ben haftada iki gün belediyede öğle tatilinde vezne nöbetçisiyim; o iki gün yemekhaneye inemiyorum, kantin büfesinde de sadece beyaz ekmekli kaşarlı tost, simit ve ayran kalıyor. O günlerde diyeti bozup simit mi yiyeyim, yoksa akşama kadar hiç yemeyeyim mi?”',
+    opts: [
+      {
+        ok: true,
+        t: 'İkisini de yapmanıza gerek yok Ayşe Hanım: Nöbet günlerinizde evden çantanızda 2 ince dilim tam buğday ekmeği arasına az yağlı beyaz peynir (veya haşlanmış yumurta) + bol yeşillik sandviç ile 2 tam ceviz getirebilir, yanına kantinden 1 ayran alabilirsiniz. Evden getiremediğiniz gün ise kantinde yağ sürülmemiş kepekli/tam tahıl peynirli tost + söğüş domates-salatalık + ayran seçerek öğle EYG ve et/süt değişiminizden düşebilirsiniz.',
+        fb: '✅ Gerçekçi diyetisyen çözümü! Ayşe Hanım gülümseyerek listeyi çantasına koydu: "Tamam, çantama sandviç atmak çok kolay, sıkışırsam da kepekli tost+ayran yaparım!"'
+      },
+      {
+        ok: false, unsafe: true,
+        t: 'Nöbetçi olduğunuz günlerde öğle yemeğini tamamen atlayıp akşam 19:30\'a kadar 12 saat sadece kutu meyve suyu ve sade kahve için; böylece daha hızlı yağ yakarsınız.',
+        fb: '⛔ Hatalı! Uzun gündüz açlığı akşam aşırı yeme ataklarını tetikler; meyve suyu ise lifsiz sıvı fruktoz yüküyle kan şekeri ve trigliseriti yükseltir.'
+      },
+      {
+        ok: false,
+        t: 'Yemekhaneye inemiyorsanız yapacak bir şey yok; o iki gün diyeti tamamen bırakıp simit, cips ve kolayla geçirin, kalan beş gün telafi edersiniz.',
+        fb: '❌ Hatalı! Diyetisyen hastanın iş/nöbet engeline değişim eşdeğerleriyle uygulanabilir alternatif üretmelidir.'
+      }
+    ]
+  } : {
+    taskId: 'sr_obj',
+    avatar: 'assets/ibrahim_bey.jpg',
+    speaker: 'Refakatçi Fatma Hanım (Vizit Biterken Son Sorusu)',
+    quote: '“Diyetisyenim çok sağ olun, tam çıkarken bir şey soracağım: İbrahim yorgunluktan akşam 21:00–21:30 gibi uyuyakalıyor. Saat 22:00 gece ara öğünü için kıyamayıp hiç uyandırmasam, onun yerine sabah 08:00 kahvaltısında iki yumurta fazla yedirsem aynı hesaba gelmez mi?”',
+    opts: [
+      {
+        ok: true,
+        t: 'Aynı hesaba gelmez Fatma Hanım: Sirozlu karaciğerin glikojen deposu çok azaldığı için gece 12–13 saat aç kalırsa vücut sabaha kadar kendi kaslarını yıkıp enerji üretir ve dalgınlığı artar. Uykusundan uyandırmanıza gerek yok; uyumadan hemen önce (21:00–21:30\'da) gece ara öğününü veya yüksek proteinli ONS mamasını verin ki gece açlığı 8–9 saati aşmasın.',
+        fb: '✅ Harika klinik eğitim! Fatma Hanım rahatladı: "Tamamdır diyetisyenim, uyumadan hemen önce 21:30\'da gece öğününü mutlaka içireceğim."'
+      },
+      {
+        ok: false, unsafe: true,
+        t: 'Çok doğru düşünmüşsünüz; gece karaciğerin dinlenmesi için akşam 18:30\'dan sabah 08:30\'a kadar 14 saat hiçbir şey vermeyin, sabah kahvaltısında telafi edersiniz.',
+        fb: '⛔ Siroz Tuzağı! Sirozda 12 saati aşan gece açlığı sağlıklı bireyin 2–3 günlük açlığına benzer katabolizma ve kas yıkımı (sarkopeni) yaratır!'
+      },
+      {
+        ok: false,
+        t: 'Gece 03:00\'te uyandırıp yalnızca 1 bardak toz şekerli su içirin; gece protein vermeye gerek yoktur.',
+        fb: '❌ Hatalı! T2DM\'li siroz hastasına saf şekerli su verilmez; gece ara öğünü kompleks karbonhidrat + yeterli protein içermelidir.'
+      }
+    ]
+  };
+
+  b.innerHTML =
+    `<div class="person-banner">` +
+      `<img class="person-portrait" src="${objCfg.avatar}" alt="">` +
+      `<div class="person-meta"><h5>${objCfg.speaker}</h5>` +
+      `<div style="font-size:13.2px;color:#fef3c7">${objCfg.quote}</div></div>` +
+    `</div>` +
+    `<div class="step"><h5>Son Klinik Yüzleşme — Nasıl Yanıt Verirsin?</h5><div id="obj-opts"></div><div id="obj-fb"></div></div>`;
+
+  const wrap = b.querySelector('#obj-opts'), fb = b.querySelector('#obj-fb');
+  shuffle(objCfg.opts).forEach(opt => {
+    const d = h('div', { class: 'pick radio' }, `<span class="box"></span><div>${opt.t}</div>`);
+    d.onclick = () => {
+      if (st.objectionAns) return;
+      st.objectionAns = { ok: !!opt.ok, text: opt.t };
+      recordTaskAttempt(objCfg.taskId, !!opt.ok, opt.t, opt.unsafe ? opt.t : null);
+      wrap.querySelectorAll('.pick').forEach(el => el.classList.add('locked'));
+      d.classList.add(opt.ok ? 'ok' : 'bad');
+      if (opt.ok) { AudioFX.correct(); addRep(2); } else { deduct(opt.unsafe ? 5 : 3); }
+      fb.innerHTML =
+        `<div class="fb ${opt.ok ? 'ok' : (opt.unsafe ? 'danger' : 'warn')}">${opt.fb}</div>` +
+        `<button type="button" class="btn-primary" id="btn-finish-to-pdf" style="margin-top:12px">📋 Diyet Planı &amp; Vaka Çözüm Föyünü (A4 PDF) ve Karneyi Aç ›</button>`;
+      b.querySelector('#btn-finish-to-pdf').onclick = () => finalizeSessionExit();
+    };
+    wrap.appendChild(d);
+  });
+}
+
 let doorEntry = '';
 function renderDoorStation(b) {
   doorEntry = '';
@@ -2186,9 +2418,9 @@ function renderDoorStation(b) {
     : '';
   b.innerHTML =
     pendBanner +
-    '<div class="dialogue-box"><div class="dialogue-speaker">Seansı Sonlandırma Kontrolü</div>' +
-    '4 çekirdek diyetisyen adımının mührünü (<b>' + got + '/4</b>) girdiğinde seans kapanır ve <b>Öğretmen Cevap Anahtarı Geri Bildirim Karnen</b> oluşturulur.<br>' +
-    '<span class="small">⚠️ Dikkat: Seansı kapatmadan önce odadaki dosya, laboratuvar/HBYS, çizelge, hekim telefonu ve gelen 🔔 Nöbet çağrılarını tamamladığından emin ol!</span></div>' +
+    '<div class="dialogue-box"><div class="dialogue-speaker">Seansı Sonlandırma ve Diyet Dosyası Çıktısı</div>' +
+    '4 temel diyetisyen çıktısının mührünü (<b>' + got + '/4</b>) girdiğinde hastanın son sorusunu yanıtlayıp <b>Kendi Diyet Planını (A4 PDF Ders Föyü)</b> ve <b>Klinik Performans Karneni</b> alacaksın.<br>' +
+    '<span class="small">⚠️ Dikkat: Kapatmadan önce odadaki sevk dosyası, laboratuvar/HBYS, yatak ucu çizelgesi, hekim telefonu ve gelen 🔔 Nöbet çağrılarını kontrol ettiğinden emin ol!</span></div>' +
     '<div class="door-keypad"><div class="keypad-display" id="keypad-disp">____</div><div class="keypad-grid" id="kp"></div><div id="kp-msg"></div></div>';
   const grid = $('kp');
   ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'].forEach(k => {
@@ -2203,26 +2435,16 @@ function renderDoorStation(b) {
       else if (k === 'OK') {
         if (doorEntry.length < 4) { msg.innerHTML = '<div class="fb warn">Dört haneli mühür kodunu girmelisin.</div>'; return; }
         if (doorEntry === st.code) {
-          st.won = true;
-          $('toast-alert').classList.remove('show');
-          // Evaluate omitted unprompted dietetic checks & unanswered shift calls on exit!
-          if (curCase === 'masld') {
-            if (!st.done.computer) deduct(8);
-            if (!st.done.phone) deduct(8);
+          if (!st.objectionAns) {
+            renderPatientObjection(b);
           } else {
-            if (!st.done.chart) deduct(8);
-            if (!st.done.cow_hbys) deduct(8);
+            finalizeSessionExit();
           }
-          const missedShifts = pendingShiftIds(st).length;
-          if (missedShifts > 0) deduct(missedShifts * 3);
-          AudioFX.unlock();
-          refreshHeaderHUD();
-          openReportCard();
           return;
         }
         st.doorTries++; deduct(5); doorEntry = ''; $('keypad-disp').innerText = '____';
         if (st.doorTries % 3 === 0) { st.lockUntil = Date.now() + 20000; msg.innerHTML = '<div class="fb danger">Hatalı kod. Kilit 20 sn kapandı (−5 itibar).</div>'; }
-        else msg.innerHTML = '<div class="fb warn">Hatalı kod (−5 itibar). Rakamları üstteki 4 adım kutusundan oku.</div>';
+        else msg.innerHTML = '<div class="fb warn">Hatalı kod (−5 itibar). Rakamları üstteki 🔐 Mühür kutularından oku.</div>';
         return;
       } else if (doorEntry.length < 4) doorEntry += k;
       $('keypad-disp').innerText = doorEntry.padEnd(4, '_');
@@ -2253,15 +2475,297 @@ const AYSE_LABS = [
 ];
 
 const AYSE_IV = [
-  { id: 'supp', w: 2.5, label: 'Bitkisel detoks/zerdeçal içeriği ve DILI belirtileri', q: 'Kullandığınız kapsüllerin ve zerdeçal ekstresinin içeriğini/etiketini biliyor musunuz? Başladığınızdan beri bulantı, kaşıntı veya koyu idrar oldu mu?', a: 'Komşum internetten getirtti hocam, kutusunda bitkisel karışım yazıyor ama içinde tam ne var bilmiyorum. Bir aydır her sabah ikisini de içiyorum. Doktora söylemeye çekindim.' },
-  { id: 'canteen', w: 2, label: 'Kantin yemek alternatifleri ve taşınabilir öğün imkânı', q: 'Belediye kantininde pilav ve ekmek dışında hangi seçenekler çıkıyor? Evden kahvaltı/ara öğün taşıma imkânınız var mı?', a: 'Kantinde her gün zeytinyağlı bir sebze yemeği, çorba, salata barı ve yoğurt da çıkıyor; ben doyurucu olsun diye pilavla ekmek alıyordum. Çantamda küçük sandviç ya da peynir-ceviz taşıyabilirim.' },
-  { id: 'drinks', w: 2, label: 'Şekerli içecek tetikleyicisi ve su erişimi', q: 'Gün içinde susuzluk hissettiğinizde neden su yerine kola ve meyve suyuna yöneliyorsunuz?', a: 'Masamda su şişesi durmuyor, susayınca büfeden soğuk kola ya da meyve suyu alıyorum. Yanımda soğuk su veya ayran olsa içebilirim.' },
-  { id: 'alc', w: 1.8, label: 'Haftalık net alkol miktarı (gram/kadeh)', q: 'Hafta sonu içtiğiniz şarabın sıklığını ve kadeh ölçüsünü netleştirelim: haftalık toplam ne kadar oluyor?', a: 'Misafir gelirse cumartesi akşamı en fazla iki kadeh (toplam 2×150 mL = 300 mL kadar). Hafta içi kesinlikle içmem.' },
-  { id: 'family_press', w: 1.5, label: 'Ev içi yemek hazırlığı ve "her şey yasak" baskısı', q: 'Eşinizin "bundan sonra her şey yasak" demesi sizi nasıl etkiledi? Evde yemekleri kim hazırlıyor?', a: 'Çok moralimi bozdu hocam. Evin yemeğini ben yapıyorum; şimdi bana ayrı haşlama, onlara ayrı yemek mi yapacağım diye gözüm korktu.' },
-  { id: 'walk', w: 1, label: 'Günlük hareketsizlik ve yürüyüş penceresi', q: 'İşe gidiş-gelişte veya akşamları yürüyüş ekleyebileceğiniz bir zaman dilimi var mı?', a: 'Otobüsten iki durak erken insem sabah akşam 15-20\'şer dakika düz yolda yürüyebilirim.' },
-  { id: 'prev_diet', w: 0.4, label: 'Önceki şok diyet deneyimi', q: 'Daha önce kilo vermek için bir diyet denediniz mi?', a: 'Geçen yıl ekmeği tamamen kestiğim bir liste denedim, iki hafta dayanabildim.' },
-  { id: 'coffee', w: 0.2, label: 'Uyku saatleri', q: 'Gece kaçta yatıp sabah kaçta kalkıyorsunuz?', a: 'Gece 24:00 gibi yatıp 06:45\'te kalkıyorum.' }
+  {
+    id: 'supp', w: 2.5, critical: true, guarded: true,
+    label: 'Bitkisel ürün / takviye / ilaç kullanımı (DILI riski)',
+    keys: ['bitki', 'detoks', 'zerdecal', 'kurkumin', 'takviye', 'vitamin', 'kapsul', 'aktar', 'ekstre', 'macun', 'zayiflama cay', 'bitki cay', 'yesil cay', ' kur ', 'kuru ', ' ot ', 'otu ', 'ilac', 'hap', 'urun', 'disaridan', 'internetten', 'kullandiginiz'],
+    a: 'Şekerim için sabah akşam doktorun verdiği Metformin 1000 mg\'ı içiyorum. Bir de... doktora kızar diye söylemeye çekindim ama komşum internetten "karaciğer detoksu" kapsülüyle konsantre zerdeçal ekstresi getirtti. Kutusunda tam ne var bilmiyorum, bir aydır her sabah ikisini de aç karnına içiyorum.',
+    guardedA: 'Şekerim için doktorun yazdığı Metformin 1000 mg\'ı içiyorum sadece... Başka ekstra bir şey yok canım, doktorlar hemen kızıyor zaten öyle şeylere.'
+  },
+  {
+    id: 'canteen', w: 2.0, critical: true,
+    label: 'İş yeri / kantin yemek alternatifleri ve taşınabilir öğün imkânı',
+    keys: ['kantin', 'ogle', 'yemekhane', 'belediye', 'is yer', 'isyeri', 'ofis', 'iste ', 'disarida', 'evden', 'sefertasi', 'tasima', 'sandvic', 'calisirken'],
+    a: 'Belediye kantininde aslında her gün zeytinyağlı bir sebze yemeği, çorba, salata barı ve yoğurt da çıkıyor; ben çabuk acıkmayayım diye pilavla 3–4 dilim beyaz ekmek alıyordum. İstersem çantamda evden küçük tam buğday sandviç, haşlanmış yumurta ya da peynir-ceviz taşıyabilirim.'
+  },
+  {
+    id: 'drinks', w: 2.0, critical: true,
+    label: 'Su tüketimi ve şekerli içecek (kola / meyve suyu) alışkanlığı',
+    keys: [' su ', 'suyu', 'sivi', 'icecek', 'ne iciyor', 'ne icer', 'kola', 'mesrubat', 'gazli', 'meyve suyu', 'sekerli cay', ' cay ', 'cayi', 'kahve', 'susuz', 'susayinca', 'ayran'],
+    a: 'Günde en fazla 3–4 bardak su içiyorum, kahve alışkanlığım yok. Masamda su şişesi durmadığı için susadıkça büfeden soğuk kola ya da kutu meyve suyu alıyorum, günde 2–3 kutuyu buluyor. Sabah çayımı da iki şekerli içerim; masamda soğuk su veya ayran olsa aslında onu içerim.'
+  },
+  {
+    id: 'alc', w: 1.8, critical: true,
+    label: 'Alkol tüketim sıklığı ve miktarı',
+    keys: ['alkol', 'sarap', 'icki', 'bira', 'raki', 'kadeh', 'sigara'],
+    a: 'Sigara hiç kullanmadım. Hafta içi kesinlikle alkol almam; sadece cumartesi akşamları misafir gelirse en fazla 1–2 kadeh şarap (toplam 2×150 mL kadar) içerim.'
+  },
+  {
+    id: 'daily_meals', w: 1.5, critical: false,
+    label: 'Günlük öğün düzeni, kahvaltı, akşam ve gece atıştırması',
+    keys: ['kahvalti', 'aksam', 'ogun', 'ne yiyor', 'ne yersin', 'beslenme', 'sabahtan aksama', 'bir gun', 'gunluk', 'simit', 'makarna', 'ekmek', 'gece', 'atistir', 'cips', 'biskuvi', 'tatli', 'televizyon', ' tv ', 'istah'],
+    a: 'Sabah evden telaşla çıkıp yolda 1 simitle şekerli çay alıyorum. Öğlen kantinde etli yemek, pilav ve bol ekmek yiyorum; ikindide bisküviyle meyve suyu gidiyor. Akşam 19:30\'da köfte, tereyağlı makarna ve ekmek yiyoruz; gece 21:30\'da televizyon karşısında yorgunlukla 1 kase cips ve kola tüketiyorum.'
+  },
+  {
+    id: 'family_press', w: 1.5, critical: true,
+    label: 'Ev içi yemek hazırlığı, eşin "her şey yasak" baskısı ve düğün motivasyonu',
+    keys: ['esiniz', 'esin ', 'koca', 'aile', 'evde yemegi', 'kim pisir', 'mutfak', 'yasak', 'moral', 'stres', 'dugun', 'kizin', 'hedef', 'motivasyon', 'zorlayan'],
+    a: 'Yedi ay sonra kızımın düğünü var, üç yıldır hep beden büyütüyorum. Eşim "bundan sonra sana her şey yasak, haşlama yiyeceksin" deyince çok moralim bozuldu. Evin yemeğini ben pişiriyorum; aileye ayrı, kendime ayrı tencere kuramam diye gözüm korktu.'
+  },
+  {
+    id: 'walk', w: 1.2, critical: true,
+    label: 'Fiziksel aktivite ve günlük yürüyüş fırsatı',
+    keys: ['spor', 'yuruyus', 'yuru', 'hareket', 'egzersiz', 'fiziksel', 'aktivite', 'otobus', 'merdiven', 'adim', 'masa basi'],
+    a: 'Günde 8 saatten fazla masa başındayım, hiç spor yapmıyorum. Ama otobüsten iki durak erken insem sabah ve akşam 15–20\'şer dakika düz yolda rahatça yürüyebilirim.'
+  },
+  {
+    id: 'prev_diet', w: 0.6, critical: false,
+    label: 'Önceki şok diyet deneyimi, uyku ve GİS şikâyetleri',
+    keys: ['daha once', 'onceki diyet', 'eski diyet', 'sok diyet', 'denediniz', 'uyku', 'kacta yat', 'kacta kalk', 'bulanti', 'kasinti', 'idrar', 'kabiz', 'tuvalet', 'sikayet', 'agri'],
+    a: 'Geçen yıl ekmeği tamamen kestiğim çok katı bir liste denedim, başım döndü, iki hafta dayanabildim. Gece 24:00 gibi yatıp 06:45\'te kalkıyorum; bulantı, kaşıntı veya koyu idrar gibi bir şikâyetim olmadı.'
+  }
 ];
+
+// ==========================================
+// TÜRKÇE DOĞAL CÜMLE ANAMNEZ ÇÖZÜMLEYİCİ & GÜVEN BARI MOTORU
+// ==========================================
+function normalizeTr(s) {
+  return ' ' + String(s || '')
+    .replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i')
+    .replace(/Ş/g, 's').replace(/ş/g, 's')
+    .replace(/Ğ/g, 'g').replace(/ğ/g, 'g')
+    .replace(/Ü/g, 'u').replace(/ü/g, 'u')
+    .replace(/Ö/g, 'o').replace(/ö/g, 'o')
+    .replace(/Ç/g, 'c').replace(/ç/g, 'c')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() + ' ';
+}
+
+function matchAnamnesisTopics(rawQ, topics) {
+  const norm = normalizeTr(rawQ);
+  if (norm.trim().length < 2) return { hits: [], greetingOnly: false };
+  const scored = [];
+  topics.forEach(tp => {
+    let sc = 0;
+    tp.keys.forEach(k => {
+      if (norm.includes(k)) sc += (k.trim().length >= 7 ? 2 : 1);
+    });
+    if (sc > 0) scored.push({ tp, sc });
+  });
+  scored.sort((a, b) => b.sc - a.sc);
+  if (scored.length > 0) {
+    const top = [scored[0].tp];
+    if (scored[1] && scored[1].sc >= 1) top.push(scored[1].tp);
+    if (scored[2] && scored[2].sc >= 2) top.push(scored[2].tp);
+    return { hits: top, greetingOnly: false };
+  }
+  const greetKeys = ['merhaba', 'selam', 'nasilsin', 'iyi gunler', 'hos geldin', 'gecmis olsun'];
+  const isGreet = greetKeys.some(g => norm.includes(g));
+  return { hits: [], greetingOnly: isGreet };
+}
+
+function renderFreeAnamnesis(b, cfg) {
+  const st = G();
+  // Header banner
+  const banner = h('div', { class: 'person-banner' },
+    `<img class="person-portrait" src="${cfg.avatar}" alt="${cfg.name}">` +
+    `<div class="person-meta"><h5>${cfg.name}</h5><div style="font-size:13px;color:#e2e8f0">${cfg.openingQuote}</div></div>`
+  );
+  b.appendChild(banner);
+
+  // Live Trust Bar
+  const trustBox = h('div', { class: 'trust-bar-wrap' });
+  b.appendChild(trustBox);
+  function paintTrust() {
+    const col = st.trust >= 75 ? '#10b981' : st.trust >= 50 ? '#38bdf8' : '#ef4444';
+    const mood = st.trust >= 75 ? 'Açık ve Güveniyor' : st.trust >= 50 ? 'Temkinli' : 'Savunmada (Bazı Bilgileri Gizleyebilir!)';
+    trustBox.innerHTML =
+      `<span>🤝 <b>Hasta Güveni:</b> <b style="color:${col}">${st.trust}/100</b> <span class="small">(${mood})</span></span>` +
+      `<div class="trust-track"><div class="trust-fill" style="width:${st.trust}%;background:${col}"></div></div>`;
+  }
+  paintTrust();
+
+  const iceWrap = h('div'); b.appendChild(iceWrap);
+  const log = h('div', { class: 'ivlog' }); b.appendChild(log);
+  const repairWrap = h('div'); b.appendChild(repairWrap);
+  const askWrap = h('div'); b.appendChild(askWrap);
+  const stepWrap = h('div'); b.appendChild(stepWrap);
+
+  function addChatBubble(who, htmlText) {
+    if (who === 'you') {
+      const ry = h('div', { class: 'iv-row you' });
+      ry.appendChild(h('div', { class: 'bub you' }, htmlText));
+      log.appendChild(ry);
+    } else {
+      const rp = h('div', { class: 'iv-row pt' });
+      rp.appendChild(h('img', { class: 'iv-mini-av', src: cfg.avatar, alt: '' }));
+      rp.appendChild(h('div', { class: 'bub pt' }, htmlText));
+      log.appendChild(rp);
+    }
+    setTimeout(() => { log.scrollTop = log.scrollHeight; }, 30);
+  }
+
+  function repaintChat() {
+    log.innerHTML = '';
+    st.chatHistory.forEach(m => addChatBubble(m.who, m.text));
+  }
+  repaintChat();
+
+  function showRepairButtonIfNeeded(guardedTopic) {
+    repairWrap.innerHTML = '';
+    if (st.trust < 50) {
+      const rb = h('div', { class: 'fb warn', style: 'margin-bottom:10px' },
+        `⚠️ <b>İletişim İpucu:</b> Danışan/refakatçi çekindiği için bir detayı saklıyor olabilir.<br>` +
+        `<button type="button" class="btn-secondary" id="btn-repair-trust" style="margin-top:7px;border-color:#38bdf8;color:#7dd3fc">🤝 Empati Kur &amp; Güven Tazele: "${cfg.repairLine}"</button>`
+      );
+      repairWrap.appendChild(rb);
+      rb.querySelector('#btn-repair-trust').onclick = () => {
+        AudioFX.correct();
+        st.trust = 78;
+        st.trustRepaired = true;
+        paintTrust();
+        repairWrap.innerHTML = '';
+        st.chatHistory.push({ who: 'you', text: cfg.repairLine });
+        let reply = cfg.repairReply;
+        if (guardedTopic) {
+          if (!st.asked.includes(guardedTopic.id)) st.asked.push(guardedTopic.id);
+          reply += '<br><br>“' + guardedTopic.a + '”';
+        }
+        st.chatHistory.push({ who: 'pt', text: reply });
+        repaintChat();
+        paintAskControls();
+      };
+    }
+  }
+
+  function handleQuestionSubmit(rawText) {
+    const qText = String(rawText || '').trim();
+    if (!qText) return;
+    AudioFX.click();
+    st.chatHistory.push({ who: 'you', text: qText.replace(/</g, '&lt;') });
+
+    const res = matchAnamnesisTopics(qText, cfg.topics);
+    let triggeredGuarded = null;
+    if (res.hits.length > 0) {
+      const replies = [];
+      res.hits.forEach(tp => {
+        if (tp.guarded && st.trust < 50) {
+          triggeredGuarded = tp;
+          replies.push('“' + tp.guardedA + '”');
+        } else {
+          if (!st.asked.includes(tp.id)) st.asked.push(tp.id);
+          replies.push('“' + tp.a + '”');
+        }
+      });
+      st.chatHistory.push({ who: 'pt', text: replies.join('<br><br>') });
+    } else if (res.greetingOnly) {
+      st.chatHistory.push({ who: 'pt', text: '“' + cfg.greetReply + '”' });
+    } else {
+      st.chatHistory.push({ who: 'pt', text: '“' + cfg.fallbackReply + '”' });
+    }
+    repaintChat();
+    if (triggeredGuarded) showRepairButtonIfNeeded(triggeredGuarded);
+    paintAskControls();
+  }
+
+  function paintAskControls() {
+    askWrap.innerHTML = '';
+    if (!st.icebreaker) return;
+
+    const askedCnt = st.asked.length;
+    const infoLine = h('div', { class: 'small', style: 'margin-top:4px;color:#94a3b8' },
+      `💬 Aklına gelen soruları kendi cümlenle yazıp sorabilirsin (Aydınlatılan klinik başlık: <b style="color:#38bdf8">${askedCnt}</b>):`
+    );
+    askWrap.appendChild(infoLine);
+
+    const bar = h('div', { class: 'anamnesis-input-bar' });
+    const inp = h('input', { type: 'text', placeholder: cfg.placeholder });
+    const sbtn = h('button', { type: 'button' }, 'Sor ›');
+    bar.appendChild(inp); bar.appendChild(sbtn);
+    askWrap.appendChild(bar);
+
+    const send = () => { const v = inp.value; inp.value = ''; handleQuestionSubmit(v); };
+    sbtn.onclick = send;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+
+    // Only 2 completely neutral, non-spoiler conversation starters for mobile ease
+    const chips = h('div', { class: 'starter-chips' });
+    cfg.neutralStarters.forEach(stTxt => {
+      const c = h('button', { type: 'button', class: 'starter-chip' }, '💡 ' + stTxt);
+      c.onclick = () => handleQuestionSubmit(stTxt);
+      chips.appendChild(c);
+    });
+    askWrap.appendChild(chips);
+
+    if (!st.done[cfg.stationId]) {
+      const minNeed = 3;
+      if (askedCnt >= minNeed && !askWrap.dataset.followupOpen) {
+        const proceedBtn = h('button', {
+          type: 'button', class: 'btn-primary',
+          style: 'margin-top:6px;background:linear-gradient(135deg,#059669,#10b981)'
+        }, `✓ Anamnezi Tamamladım (${askedCnt} Başlık Sorgulandı) — Klinik Senteze Geç ›`);
+        proceedBtn.onclick = () => {
+          AudioFX.click();
+          askWrap.dataset.followupOpen = '1';
+          proceedBtn.remove();
+          mountFollowUp();
+        };
+        askWrap.appendChild(proceedBtn);
+      } else if (askedCnt < minNeed) {
+        askWrap.appendChild(h('div', { class: 'small', style: 'color:#fbbf24' },
+          `Klinik senteze geçmek için kendi cümlenle en az ${minNeed - askedCnt} farklı konuyu daha sorgula (beslenme düzeni, içecekler, ilaç/ürünler, yaşam koşulları vb.).`));
+      }
+    }
+  }
+
+  function mountFollowUp() {
+    stepWrap.innerHTML = '';
+    runSteps(stepWrap, cfg.followUpSteps(), sc => {
+      const maxW = cfg.topics.filter(t => t.critical).reduce((a, t) => a + t.w, 0) || 7;
+      const gotW = st.asked.reduce((a, id) => {
+        const obj = cfg.topics.find(x => x.id === id);
+        return a + (obj ? obj.w : 0);
+      }, 0);
+      const qScore = Math.min(1, gotW / maxW);
+      completeStation(cfg.stationId, (qScore + sc) / 2, b);
+    });
+  }
+
+  // Step 0: Icebreaker if not yet chosen
+  if (!st.icebreaker) {
+    log.style.display = 'none';
+    const card = h('div', { class: 'step' });
+    card.appendChild(h('h5', null, 'İlk Temas — Görüşmeyi Nasıl Başlatırsın?'));
+    card.appendChild(h('p', { class: 'prompt' }, 'Karşındaki danışana/refakatçiye kuracağın ilk cümleyi seç (yaklaşımın hastanın sana duyacağı güveni ve paylaşacağı bilgileri doğrudan etkiler):'));
+    shuffle(cfg.icebreakers).forEach(opt => {
+      const d = h('div', { class: 'pick radio' }, `<span class="box"></span><div>${opt.text}</div>`);
+      d.onclick = () => {
+        AudioFX.click();
+        st.icebreaker = opt.key;
+        st.trust = Math.max(25, Math.min(100, st.trust + opt.delta));
+        recordTaskAttempt(cfg.iceTaskId, opt.key === 'empathetic', opt.label, null);
+        if (opt.key === 'judgmental') deduct(4);
+        paintTrust();
+        st.chatHistory.push({ who: 'you', text: opt.text });
+        st.chatHistory.push({ who: 'pt', text: '“' + opt.reply + '”' });
+        iceWrap.innerHTML = '';
+        log.style.display = 'flex';
+        repaintChat();
+        if (st.trust < 50) showRepairButtonIfNeeded(null);
+        paintAskControls();
+      };
+      card.appendChild(d);
+    });
+    iceWrap.appendChild(card);
+  } else {
+    paintAskControls();
+    if (st.done[cfg.stationId]) {
+      b.appendChild(doneCard(cfg.stationId));
+    }
+  }
+}
 
 const EX_GROUPS = [
   { k: 'milk', name: '🥛 Süt / Yoğurt grubu', cho: 9, p: 6, f: 6 },
@@ -2356,6 +2860,123 @@ function buildExchangeStep(taskId, opts) {
   };
 }
 
+function buildDietPrescriptionStep(taskId, opts) {
+  return {
+    kind: 'custom', id: taskId,
+    run(box, cb) {
+      const st = G();
+      const T = calcExTotals(st.ex);
+      const card = h('div', { class: 'step' }); box.appendChild(card);
+      card.appendChild(h('h5', null, opts.title));
+      card.appendChild(h('p', { class: 'prompt' },
+        'Seans sonunda alacağın <b>A4 PDF Diyet Planı ve Vaka Çözüm Föyü</b> için diyetinin tam adını yaz (veya şablondan düzenle) ve hastaya vereceğin <b>4 temel Yasak/Sınırlandırma &amp; Öneri</b> ilkesini seç:'));
+
+      const lbl1 = h('div', { class: 'small', style: 'font-weight:700;color:#7dd3fc' }, '1) Diyetin Tam Adı (Kendi planına göre yaz veya şablonu düzenle):');
+      card.appendChild(lbl1);
+      const defaultTitle = opts.templateFn(T.kcal || st.targetKcal, T.p || st.targetProt);
+      const inpTitle = h('input', {
+        type: 'text', class: 'diet-text-inp',
+        placeholder: opts.placeholder,
+        value: st.dietTitle || ''
+      });
+      card.appendChild(inpTitle);
+
+      const chipRow = h('div', { class: 'starter-chips', style: 'margin-top:6px' });
+      const tplChip = h('button', { type: 'button', class: 'starter-chip' }, '✍️ BES317 Diyet Adı Şablonunu Doldur (Düzenleyebilirsin)');
+      tplChip.onclick = () => { AudioFX.click(); inpTitle.value = defaultTitle; inpTitle.focus(); };
+      chipRow.appendChild(tplChip);
+      card.appendChild(chipRow);
+
+      card.appendChild(h('div', { class: 'small', style: 'font-weight:700;color:#7dd3fc;margin:8px 0 6px' },
+        '2) Diyet Föyüne Eklenecek Yasaklar/Sınırlandırılacaklar ve Beslenme Önerileri (Doğru 4 maddeyi seç):'));
+      const list = h('div'); card.appendChild(list);
+      const sel = new Set();
+      let locked = false;
+      const rows = getOrder(taskId + '_r', opts.rules.length).map(i => {
+        const it = opts.rules[i];
+        const tag = it.cat === 'dont' ? '<b style="color:#fca5a5">[KAÇINILACAK]</b> ' : '<b style="color:#6ee7b7">[ÖNERİ]</b> ';
+        const d = h('div', { class: 'pick' }, `<span class="box"></span><div><div>${tag}${it.t}</div><div class="why" style="display:none"></div></div>`);
+        d.onclick = () => {
+          if (locked) return;
+          AudioFX.click();
+          if (sel.has(i)) sel.delete(i);
+          else { if (sel.size >= 4) return; sel.add(i); }
+          d.classList.toggle('sel', sel.has(i));
+        };
+        list.appendChild(d);
+        return { i, d };
+      });
+
+      card.appendChild(h('div', { class: 'small', style: 'font-weight:700;color:#94a3b8;margin-top:8px' },
+        '3) Hastaya Özel Ek Pratik Notun (İsteğe bağlı — PDF diyet listene aynen eklenir):'));
+      const inpAdv = h('input', {
+        type: 'text', class: 'diet-text-inp',
+        placeholder: opts.advicePlaceholder,
+        value: st.customAdvice || ''
+      });
+      card.appendChild(inpAdv);
+
+      const btn = h('button', { class: 'btn-primary', type: 'button', style: 'margin-top:12px' }, 'Diyet Adını ve Önerileri Diyet Föyüme Kaydet');
+      card.appendChild(btn);
+
+      function reveal() {
+        locked = true;
+        inpTitle.disabled = true; inpAdv.disabled = true;
+        rows.forEach(({ i, d }) => {
+          const it = opts.rules[i], s = sel.has(i), pos = it.v > 0;
+          d.classList.remove('sel'); d.classList.add('locked');
+          d.classList.add(s && pos ? 'ok' : s && !pos ? 'bad' : (!s && pos) ? 'miss' : 'locked');
+          const w = d.querySelector('.why'); w.style.display = 'block'; w.innerHTML = it.why;
+        });
+      }
+
+      btn.onclick = () => {
+        if (locked) return;
+        const tVal = inpTitle.value.trim();
+        if (tVal.length < 8) {
+          setFb(card, 'warn', 'Lütfen Diyetin Tam Adını yaz (veya üstteki şablon butonuna tıklayıp kendi enerjine göre düzenle).');
+          inpTitle.focus();
+          return;
+        }
+        const normT = normalizeTr(tVal);
+        const badTerm = (opts.badTitleStems || []).find(b => normT.includes(b.stem));
+        if (badTerm) {
+          deduct(3);
+          setFb(card, 'danger', '⛔ <b>Diyet Adı Uyarısı:</b> ' + badTerm.msg);
+          return;
+        }
+        if (sel.size < 4) {
+          setFb(card, 'warn', 'Diyet föyün için 4 doğru ilkeyi işaretlemelisin (Seçilen: ' + sel.size + '/4).');
+          return;
+        }
+        const chosen = [...sel];
+        const wrong = chosen.filter(i => opts.rules[i].v <= 0);
+        const unsafeItem = wrong.map(i => opts.rules[i]).find(x => x.unsafe);
+        const pass = wrong.length === 0;
+        const n = recordTaskAttempt(taskId, pass, tVal, unsafeItem ? unsafeItem.t : null);
+        st.dietTitle = tVal;
+        st.customAdvice = inpAdv.value.trim();
+
+        if (pass) {
+          st.rulesPicked = chosen.map(i => opts.rules[i]);
+          AudioFX.correct(); reveal();
+          setFb(card, 'ok', '✅ Diyetin adı, kaçınılacaklar ve beslenme önerileri A4 PDF Diyet Föyüne kaydedildi!');
+          btn.remove(); cb(1);
+        } else if (n >= 3) {
+          st.rulesPicked = opts.rules.filter(r => r.v > 0);
+          reveal(); deduct(2);
+          setFb(card, 'warn', 'Doğru öneri ve yasaklar A4 Diyet Föyüne işlendi.');
+          btn.remove(); cb(0.6);
+        } else {
+          deduct(3 + (unsafeItem ? 4 : 0));
+          setFb(card, unsafeItem ? 'danger' : 'warn',
+            wrong.length + ' seçimin kılavuzla çelişiyor. <i>İpucu: ' + opts.hint + '</i>');
+        }
+      };
+    }
+  };
+}
+
 // ============================================================================
 // VAKA 2 VERİLERİ (İBRAHİM BEY — YATAN HASTA BAŞI SİROZ)
 // ============================================================================
@@ -2373,12 +2994,43 @@ const SIROZ_LABS = [
 ];
 
 const SIROZ_IV = [
-  { id: 'meat_cut', w: 2.5, label: 'Refakatçinin eti/proteini ayıklaması', q: 'Fatma Hanım, tepsideki yemeklerin çoğunun kalmasının nedeni nedir? Hastaya neleri yediriyorsunuz?', a: 'Hocam geçen ay kafası karışıp uyuklayınca komşular "amonyağı etten, sütten, yumurtadan yükselir, sakın verme" dedi. Tepside tavuk ya da köfte çıkarsa önünden alıyorum; sadece hoşaf ve beyaz ekmek veriyorum.' },
-  { id: 'night_fast', w: 2.5, label: '13,5 saatlik gece açlığı süresi', q: 'Akşam yemeğinden sabah kahvaltısına kadar geçen sürede herhangi bir besin alıyor mu?', a: 'Akşam tepsisi 18:30\'da geliyor, iki kaşık alıp bırakıyor. Sabah 08:00\'e kadar karaciğeri dinlensin diye 13,5 saat hiçbir şey vermiyoruz.' },
-  { id: 'lactulose', w: 2.0, label: 'Kabızlık ve tatlı şurubu (laktüloz) bırakma yanılgısı', q: 'Sindirim ve tuvalete çıkma durumu nasıl? Düzenli kullanamadığı bir şey var mı?', a: 'Bağırsakları çalıştıran şurubu çok tatlı, "şekerimi çıkarır" diye iki gündür içmedi hocam. Neredeyse iki gündür büyük abdeste çıkmadı, dün akşamdan beri biraz dalgınlaştı.' },
-  { id: 'satiety', w: 1.5, label: 'Asit basısına bağlı erken doyma ve tuzsuz yemek reddi', q: 'İbrahim Bey, yemek yerken sizi en çok zorlayan şikâyet nedir?', a: 'Karnımdaki sıvı mideme baskı yapıyor; üç kaşık çorba içsem davul gibi geriliyorum. Bir de hastane yemeği sıfır tuzlu haşlama, saman gibi geliyor, yiyemiyorum.' },
-  { id: 'muscle', w: 1.5, label: 'Fonksiyonel güçsüzlük ve kas erimesi', q: 'Son aylarda kollarınızda ve bacaklarınızda güç kaybı fark ettiniz mi?', a: 'Karnım şişti diye kilo aldım sanıyordum ama kollarım-omuzlarım eridi, yataktan kalkarken bile eşim tutuyor.' },
-  { id: 'alcohol_hx', w: 0.4, label: 'Geçmiş beslenme ve diyabet öyküsü', q: 'Evdeyken beslenme düzeniniz ve şeker hastalığı geçmişiniz nasıldı?', a: 'On iki yıldır şeker hastasıyım, eskiden beri karaciğer yağlanmam vardı; son aylarda iştahım çok kapandı.' }
+  {
+    id: 'meat_cut', w: 2.5, critical: true,
+    label: 'Refakatçinin eti/proteini tepsiden ayıklaması yanılgısı',
+    keys: ['protein', ' et ', 'eti ', 'tavuk', 'kofte', 'balik', 'yumurta', 'sut', 'yogurt', 'peynir', 'amonyak', 'ayikla', 'tepsi', 'neden yemedi', 'ne yedir', 'ne yiyor', 'ogun', 'kisit'],
+    a: 'Diyetisyenim, geçen ay kafası karışıp uyuklayınca komşular "amonyağı etten, sütten, yumurtadan yükselir, sakın verme" dedi. Tepside tavuk, köfte ya da peynir çıkarsa korkudan önünden alıyorum; sadece hoşaf suyu ve biraz beyaz ekmek veriyorum.'
+  },
+  {
+    id: 'night_fast', w: 2.5, critical: true,
+    label: '13,5 saatlik uzun gece açlığı',
+    keys: ['gece', 'aclik', 'ac kal', 'kac saat', 'son ogun', 'aksam', '18 30', 'yatmadan', 'ara ogun', 'sabaha kadar', 'uyumadan'],
+    a: 'Akşam tepsisi saat 18:30\'da geliyor, iki-üç kaşık alıp bırakıyor. Sabah 08:00 kahvaltısına kadar "karaciğeri yorulmasın, dinlensin" diye 13,5 saat boyunca ağzına tek lokma koymuyoruz.'
+  },
+  {
+    id: 'lactulose', w: 2.0, critical: true, guarded: true,
+    label: '38 saatlik kabızlık ve tatlı şurubu (laktüloz) bırakma yanılgısı',
+    keys: ['kabiz', 'tuvalet', 'diski', 'abdest', 'bagirsak', 'gaz', 'surup', 'laktuloz', 'tatli', 'ilac', 'dalgin', 'uyukl', 'bilinc', 'kafasi', 'ensefalopati'],
+    a: 'Bağırsakları çalıştıran şurubu (laktüloz) çok tatlı diye "ben şeker hastasıyım, şekerimi fırlatır" korkusuyla iki gündür içmedi diyetisyenim... Neredeyse 38 saattir büyük tuvalete çıkamadı, dün akşamdan beri de hafif dalgınlaştı.',
+    guardedA: 'İlaçlarını hemşireler biliyor işte, biz yanlış bir şey yapmadık...'
+  },
+  {
+    id: 'satiety', w: 1.5, critical: true,
+    label: 'Asit basısına bağlı erken doyma ve katı sıfır tuzlu yemek reddi',
+    keys: ['istah', 'erken doy', 'doyma', 'siskin', 'karin', 'karni', 'asit', 'baski', 'tuz', 'tuzsuz', 'lezzet', 'tat ', 'tadi', 'baharat', 'limon', 'haslama', 'saman', 'zorlayan', 'sikayet', 'bulanti'],
+    a: 'İbrahim Bey: “Karnımdaki sıvı mideme öyle baskı yapıyor ki üç kaşık çorba içsem davul gibi geriliyorum. Bir de hastane yemeği sıfır tuzlu haşlama, hiç baharat-limon yok; saman gibi geliyor, boğazımdan geçmiyor.”'
+  },
+  {
+    id: 'muscle', w: 1.5, critical: true,
+    label: 'Sarkopeni / kas erimesi ve fonksiyonel güçsüzlük',
+    keys: ['kas', 'gucsuz', 'erime', 'zayif', 'kol', 'bacak', 'omuz', 'kalkarken', 'yuru', 'kilo', 'odem', 'sarkopeni', 'hareket'],
+    a: 'İbrahim Bey: “Karnım şişti diye kilo aldım sanıyordum ama kollarım-omuzlarım eridi gitti; yataktan doğrulurken bile eşim kolumdan tutuyor.”'
+  },
+  {
+    id: 'alcohol_hx', w: 0.6, critical: false,
+    label: 'Geçmiş T2DM öyküsü, alkol ve yutma/varis durumu',
+    keys: ['seker', 'diyabet', 'glukoz', 'gecmis', 'evde', 'alkol', 'icki', 'varis', 'endoskopi', 'yutma', 'kanama'],
+    a: 'İbrahim Bey: “On iki yıldır şeker hastasıyım, alkol kullanmam; eskiden beri karaciğer yağlanmam vardı. Yutmamda bir takılma ya da kanama yok ama son endoskopide kanamasız küçük yemek borusu varisi var dediler.”'
+  }
 ];
 
 const LES_FOODS = [
@@ -2415,33 +3067,31 @@ const CASE_STATIONS = {
   // ==================== VAKA 1: AYŞE HANIM (NAFLD / MASLD + T2DM) ====================
   masld: {
     intro: {
-      icon: '🏥', title: 'Poliklinik 317 — Vaka 1: Ayşe Hanım (52, K) · NAFLD / MASLD',
+      icon: '🏥', title: 'Beslenme ve Diyet Polikliniği — Sıra No: 14 (Ayşe H., 52 K)',
       render(b) {
         b.innerHTML =
           '<div class="person-banner">' +
             '<img class="person-portrait" src="assets/ayse_hanim.jpg" alt="Ayşe Hanım">' +
-            '<div class="person-meta"><h5>Ayşe H. (52, Kadın) · Masa Başı Ofis Çalışanı</h5>' +
-            '<div class="small">Diyabet polikliniğinden yönlendirme: "Karaciğer yağlanması (NAFLD/MASLD) + T2DM"</div>' +
-            '<div class="person-tags"><span class="ptag">NCP (ADIME) Uygulaması</span><span class="ptag warn">Esnek Klasik Hesap + Değişim &amp; Menü</span></div></div>' +
+            '<div class="person-meta"><h5>Ayşe H. (52, Kadın)</h5>' +
+            '<div class="small">Dahiliye Sevki: "USG\'de hepatosteatoz + Tip 2 DM; beslenme değerlendirmesi ve TBT istemi"</div></div>' +
           '</div>' +
-          '<p>Ayşe Hanım masanın karşısında seni bekliyor. NCP sürecine uygun olarak <b>4 çekirdek diyetisyen adımını</b> (Görüşme → Antropometri/Enerji → Değişim Tablosu &amp; Menü → PES/İzlem) tamamla.</p>' +
-          '<div class="pedagogy-note"><b>Klinik İpucu:</b> Masadaki <b>📁 Hasta Dosyası (24s tüketim kaydı)</b>, <b>💻 HBYS Biyokimya</b>, <b>📋 Duvar Panosu</b> ve <b>📲 Poliklinik Telefonu</b> (gizli takviye bildirimi) senin klinik farkındalığına bırakılmıştır!</div>' +
-          '<button class="btn-primary" id="start-masld" type="button" style="margin-top:14px">Poliklinik seansını başlat</button>';
+          '<p>Ayşe Hanım kapıyı tıklatıp içeri girdi ve masanın karşısına oturdu. Odada numaralı bir sıra yok — <b>gerçek poliklinikte olduğu gibi ilk adımı sen atacak, hangi kaynaklara bakacağına ve hastaya ne soracağına kendin karar vereceksin.</b></p>' +
+          '<button class="btn-primary" id="start-masld" type="button" style="margin-top:14px">Poliklinik Odasına Geç ›</button>';
         $('start-masld').onclick = () => { G().started = true; AudioFX.init(); closeModal(); };
       }
     },
 
     folder: {
-      icon: '📁', title: 'Hasta Dosyası ve 24 Saatlik Besin Tüketim Kaydı', wide: true,
+      icon: '📁', title: 'Poliklinik Sevk Fişi ve Ön Besin Kayıt Formu', wide: true,
       render(b) {
-        const story = '<div class="doc"><h6>A. Hekim Yönlendirme Notu ve Danışan Öyküsü</h6>' +
-          '<p><b>Yönlendirme notu:</b> <i>"Ultrasonda karaciğer yağlanması (hepatosteatoz) saptandı. 4 yıldır Tip 2 diyabet tanılı (Metformin 1000 mg 2×1). Tıbbi beslenme tedavisi için diyet polikliniğine yönlendirildi."</i></p>' +
-          '<p style="margin-top:8px"><b>Hastanın ilk beyanı:</b> “Kızım evleniyor, düğüne yedi ay var. Üç yıldır elbise beden büyütüyorum. Doktor karaciğerimde yağlanma olduğunu söyledi. Alkol kullanan biri değilim, bu nasıl olur anlamıyorum. Eşim <i>\'bundan sonra her şey yasak\'</i> diyor, komşum da <i>\'bir kür karaciğer detoksu yap, geçer\'</i> dedi. İnternetten aldığım detoks kapsüllerini ve zerdeçal ekstresini bir aydır içiyorum. Sabahları yolda simit alıyorum, öğle yemeğini belediye kantininden yiyoruz. Akşam eve gelince yemeği bol yapıyorum, ekmeksiz olmuyor. Susuzluğa dayanamıyorum, gün içinde iki üç kutu kola ya da meyve suyu içiyorum. Hafta sonları misafir gelirse bir iki kadeh şarap içerim. Yürüyüş yapmaya fırsatım yok.”</p>' +
-          '<div class="sticky-note"><b>Antropometri &amp; Yaşam Tarzı:</b> Boy 166 cm · Ağırlık 92 kg · Bel çevresi 108 cm · KB 124/78 mmHg · Günde &gt;8 saat masa başı (hafif aktif / sedanter, PAL 1,2–1,3).</div></div>';
-        const rec = '<div class="doc"><h6>24 Saatlik Beslenme Geri Çağırması</h6><table><tr><th>Saat</th><th>Öğün</th><th>Tüketilen Besinler (Ev Ölçüsü)</th></tr>' +
+        const story = '<div class="doc"><h6>A. Dahiliye Hekimi Sevk Notu ve Başvuru Bilgileri</h6>' +
+          '<p><b>Sevk Notu:</b> <i>"Üst batın USG\'de karaciğer yağlanması (hepatosteatoz) saptandı. 4 yıldır Tip 2 diyabet tanılı (Metformin 1000 mg 2×1). Tıbbi beslenme tedavisi için diyet polikliniğine yönlendirildi."</i></p>' +
+          '<p style="margin-top:8px"><b>Kayıt Masası Ön Bilgisi:</b> 52 yaşında kadın danışan, belediyede masa başı memur (&gt;8 saat oturarak çalışma). Son 3 yıldır kademeli kilo artışı tarifliyor.</p>' +
+          '<div class="sticky-note"><b>Kayıt Ölçümleri:</b> Boy 166 cm · Ağırlık 92 kg · Bel çevresi 108 cm · KB 124/78 mmHg · Fiziksel aktivite: Sedanter / hafif aktif (PAL 1,2–1,3).<br><i>Not: Ayrıntılı beslenme alışkanlıkları, sıvı/alkol tüketimi, iş yeri olanakları ve reçetesiz ürün kullanımı diyetisyen görüşmesinde sorgulanacaktır.</i></div></div>';
+        const rec = '<div class="doc"><h6>Bekleme Salonunda Doldurulan 24 Saatlik Ön Tüketim Formu</h6><table><tr><th>Saat</th><th>Öğün</th><th>Tüketilen Besinler (Ev Ölçüsü)</th></tr>' +
           AYSE_RECALL.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('') +
-          '</table><div class="sticky-note">Hafta sonu: Cumartesi akşamı 1–2 kadeh şarap. Günlük su tüketimi: 3–4 bardak. Kahve tüketimi yok.</div></div>';
-        b.innerHTML = tabsHtml('ayse_folder', [{ k: 's', label: '📄 Hasta Dosyası', html: story }, { k: 'r', label: '🍽️ 24s Hatırlatma', html: rec }]);
+          '</table></div>';
+        b.innerHTML = tabsHtml('ayse_folder', [{ k: 's', label: '📄 Hekim Sevk Fişi', html: story }, { k: 'r', label: '🍽️ 24s Ön Form', html: rec }]);
         mountTabs(b);
       }
     },
@@ -2463,36 +3113,48 @@ const CASE_STATIONS = {
       }
     },
 
-    // --- 1. ÇEKİRDEK MÜHÜR: BESLENME ANAMNEZİ VE DANIŞAN GÖRÜŞMESİ ---
+    // --- ÇEKİRDEK MÜHÜR: BESLENME ANAMNEZİ VE DANIŞAN GÖRÜŞMESİ ---
     interview: {
-      icon: '💬', short: '1. Görüşme', title: '1. Adım (NCP-A) — Beslenme Öyküsü ve Danışan Görüşmesi', wide: true,
+      icon: '💬', short: 'Ayşe Hanım', title: 'Danışan Görüşmesi ve Beslenme Anamnezi (NCP-A)', wide: true,
       render(b) {
-        const st = G();
-        b.innerHTML =
-          '<div class="person-banner">' +
-            '<img class="person-portrait" src="assets/ayse_hanim.jpg" alt="Ayşe Hanım">' +
-            '<div class="person-meta"><h5>Ayşe Hanım (52, K)</h5>' +
-            '<div style="font-size:13px;color:#e2e8f0">“Merhaba hocam. Doktor karaciğerimde yağlanma olduğunu söyledi. Alkol kullanan biri değilim, bu nasıl olur anlamıyorum. Eşim de \'artık her şey yasak\' diyor, çok bunaldım...”</div></div>' +
-          '</div>';
-        const log = h('div', { class: 'ivlog' }); b.appendChild(log);
-        const appendQ = id => {
-          const q = AYSE_IV.find(x => x.id === id);
-          const ry = h('div', { class: 'iv-row you' }); ry.appendChild(h('div', { class: 'bub you' }, q.q)); log.appendChild(ry);
-          const rp = h('div', { class: 'iv-row pt' }); rp.appendChild(h('img', { class: 'iv-mini-av', src: 'assets/ayse_hanim.jpg', alt: '' })); rp.appendChild(h('div', { class: 'bub pt' }, '“' + q.a + '”')); log.appendChild(rp);
-        };
-        st.asked.forEach(appendQ);
-        if (st.done.interview) { b.appendChild(doneCard('interview')); return; }
-
-        const qWrap = h('div'); b.appendChild(qWrap);
-        const stepWrap = h('div'); b.appendChild(stepWrap);
-
-        function renderFollowUp() {
-          qWrap.innerHTML = '';
-          runSteps(stepWrap, [
+        renderFreeAnamnesis(b, {
+          stationId: 'interview',
+          iceTaskId: 'ay_ice',
+          name: 'Ayşe Hanım (52, K)',
+          avatar: 'assets/ayse_hanim.jpg',
+          openingQuote: 'Kollarını kavuşturmuş, hafif gergin bir sesle: “İyi günler... Dahiliye doktoru ‘karaciğerin yağlanmış, diyetisyene git’ diye yolladı. Ama ben alkol ağzıma sürmem, boğazımdan da kesiyorum; su içsem yarıyor. Eşim de ‘artık sana her şey yasak, haşlama yiyeceksin’ diyor, iyice bunaldım...”',
+          icebreakers: [
+            {
+              key: 'empathetic', delta: 25, label: 'Empatik ve açık uçlu başlangıç (+25 Güven)',
+              text: 'Hoş geldiniz Ayşe Hanım, kaygınızı çok iyi anlıyorum. Karaciğer yağlanması hiç alkol almayan kişilerde de sık görülür ve çözümü "her şeyi yasaklamak" değildir. Gelin önce günlük yaşamınızı ve beslenmenizi birlikte konuşalım.',
+              reply: 'Ay çok şükür, içime su serpildi valla! İnsan yasak lafını duyunca geriliyor. Sorun diyetisyenim, ne merak ediyorsanız samimiyetle anlatayım.'
+            },
+            {
+              key: 'neutral', delta: 0, label: 'Nötr / doğrudan teknik başlangıç',
+              text: 'Geçmiş olsun Ayşe Hanım. Dosyanızda boyunuz 166 cm, kilonuz 92 kg görünüyor. Beslenme alışkanlıklarınızla ilgili birkaç soru soracağım.',
+              reply: 'Sağ olun. Buyurun sorun, elimden geldiğince cevaplayayım.'
+            },
+            {
+              key: 'judgmental', delta: -30, label: 'Yargılayıcı / dikte edici başlangıç (−30 Güven)',
+              text: 'Ayşe Hanım bilimde "su içsem yarıyor" diye bir şey yoktur; mutlaka fark etmeden tükettiğiniz hamur işleri ve şekerler vardır. Karaciğeriniz için sıkı bir yasak listesine uymanız şart.',
+              reply: 'Ben buraya azar işitmeye gelmedim... Neyse, ne soracaksanız sorun bakalım.'
+            }
+          ],
+          repairLine: 'Ayşe Hanım yargılamak için değil, karaciğerinizi olası yan etkilerden korumak için soruyorum; her şeyi rahatça paylaşabilirsiniz.',
+          repairReply: '“Haklısınız diyetisyenim, kusura bakmayın biraz çekindim...”',
+          greetReply: 'Sağ olun diyetisyenim, hoş bulduk. Sizi dinliyorum.',
+          fallbackReply: 'Tam anlayamadım diyetisyenim; günlük yeme düzenimi mi, gün içinde içtiklerimi mi, iş yerindeki öğle yemeğimi mi, kullandığım ilaç/ürünleri mi yoksa ev ve yürüyüş düzenimi mi soruyorsunuz?',
+          placeholder: 'Sorunu kendi cümlenle yaz (örn: Gün içinde ne içiyorsunuz? Kullandığınız bir ürün var mı?)',
+          neutralStarters: [
+            'Sabahtan akşama bir gününüzü anlatır mısınız?',
+            'Evde yemekleri kim yapıyor, sizi en çok ne zorluyor?'
+          ],
+          topics: AYSE_IV,
+          followUpSteps: () => [
             {
               kind: 'choice', id: 'ay_1_1', title: '1. Beslenme Değerlendirmesi Özeti (Damgalayıcı Olmayan Sentez)',
               prompt: 'Ayşe Hanım\'ın beslenme tablosunu NCP değerlendirme basamağına uygun ve yargılamadan özetleyen seçenek hangisidir?',
-              hint: 'Hem T2DM/santral obezite zeminini, hem sıvı şeker/rafine KH örüntüsünü, hem de doktordan gizlediği bitkisel ürünleri kapsamalı.',
+              hint: 'Hem T2DM/santral obezite zeminini, hem sıvı şeker/rafine KH örüntüsünü, hem de varsa reçetesiz bitkisel ürün riskini kapsamalı.',
               items: [
                 { v: 1, t: '52 yaşında, T2DM tanılı ve masa başı çalışan kadın danışan; BKİ 33,4 kg/m² ve santral obezite (108 cm) zemininde MASLD nedeniyle başvurmuştur. Besin tüketimi günde 2–3 şekerli içecek, rafine tahıl ve gece atıştırmalıkları ağırlıklı olup sebze/su tüketimi ve fiziksel aktivitesi düşüktür; ayrıca 1 aydır hekim bilgisi dışında içeriği belirsiz "detoks" kapsülü ve zerdeçal ekstresi kullanmaktadır.', why: 'Beslenme sorunlarını, yaşam tarzını ve bitkisel ürün riskini damgalamadan net özetler.' },
                 { v: 0, t: '52 yaşında iradesiz beslenen ve akşamları aşırı hamur işi/cips yediği için karaciğerini yağlandıran obez hasta; düğüne kadar sıkı bir yasak listesi uygulanmalıdır.', why: 'Suçlayıcı/damgalayıcı dil içerir ve sürdürülebilir beslenme ilkelerine aykırıdır.' },
@@ -2513,27 +3175,11 @@ const CASE_STATIONS = {
                 { v: -1, t: 'Eşiniz haklı; karaciğeriniz temizlenene kadar ekmek, baklagil, meyve ve etli tencere yemeklerinin tamamı yasak.', why: 'Kılavuz dışı, dengesiz ve yasakçı yaklaşım.' }
               ]
             }
-          ], sc => {
-            const qScore = Math.min(1, st.asked.reduce((a, id) => a + AYSE_IV.find(x => x.id === id).w, 0) / 7.0);
-            completeStation('interview', (qScore + sc) / 2, b);
-          });
-        }
-
-        function paintQuestions() {
-          const rem = 4 - st.asked.length;
-          if (rem <= 0) { renderFollowUp(); return; }
-          qWrap.innerHTML = '<div class="counter">Beslenme planını kişiselleştirmek için eksik olan <b>' + rem + '</b> soruyu seç:</div>';
-          const bank = h('div', { class: 'qbank' }); qWrap.appendChild(bank);
-          AYSE_IV.filter(q => !st.asked.includes(q.id)).forEach(q => {
-            const btn = h('button', { class: 'qbtn', type: 'button' }, q.q);
-            btn.onclick = () => { AudioFX.click(); st.asked.push(q.id); appendQ(q.id); paintQuestions(); };
-            bank.appendChild(btn);
-          });
-        }
-        paintQuestions();
+          ]
+        });
       },
       expert() {
-        return '1. Adım tamamlandı. Şimdi biyokimya sonuçlarına göz atabilir ve 2. adımda enerji/makro hedeflerini hesaplayabilirsin.';
+        return 'Danışan görüşmesi kayda alındı (İstediğin zaman tekrar açıp ek soru sorabilirsin). Odadaki laboratuvar sonuçlarını ve antropometrik hesapları tamamlamayı unutma.';
       }
     },
 
@@ -2562,21 +3208,21 @@ const CASE_STATIONS = {
       }
     },
 
-    // --- 2. ÇEKİRDEK MÜHÜR: ESNEK KLASİK ANTROPOMETRİ VE ENERJİ HESABI ---
+    // --- ÇEKİRDEK MÜHÜR: ESNEK KLASİK ANTROPOMETRİ VE ENERJİ HESABI ---
     scale: {
-      icon: '⚖️', short: '2. Ölçüm & Enerji', title: '2. Adım (NCP-AD) — Antropometri ve Klasik Enerji/Makro Planlama', wide: true,
+      icon: '⚖️', short: 'Tartı & Hesap', title: 'Antropometrik Ölçümler ve Enerji / Makro Planlama (NCP-AD)', wide: true,
       render(b) {
         const info = '<div class="doc"><h6>Antropometrik Veriler</h6>' +
           '<p><b>Ayşe H.</b> · 52 yaş, Kadın · <b>Boy:</b> 166 cm · <b>Mevcut Ağırlık:</b> 92 kg · <b>Bel çevresi:</b> 108 cm · Masa başı çalışan (PAL ≈ 1,2–1,4)</p>' +
-          '<div class="small" style="color:#475569">💡 <b>Not:</b> Derste kullandığımız klasik yöntemlerin tamamı (Mifflin fiili ağırlıkla VEYA Harris–Benedict ideal ya da düzeltilmiş ağırlıkla; −500/750 kcal açık, ≥1200 kcal) kabul edilmektedir. Burada belirlediğin diyet enerjisi bir sonraki adımda Değişim Tablosu hedefin olacaktır!</div></div>';
+          '<div class="small" style="color:#475569">💡 <b>Not:</b> Derste kullandığımız klasik yöntemlerin tamamı (Mifflin fiili ağırlıkla VEYA Harris–Benedict ideal ya da düzeltilmiş ağırlıkla; −500/750 kcal açık, ≥1200 kcal) kabul edilmektedir. Burada belirlediğin değerler Değişim Tablosuna ve A4 Diyet Föyüne aktarılacaktır.</div></div>';
         stdRender(b, 'scale', info, () => [
           {
             kind: 'num', id: 'ay_3_1_2', title: '1. BKİ, Referans Ağırlık ve Kilo Kaybı Hedefi',
             prompt: 'Mevcut BKİ\'yi, ideal veya düzeltilmiş ağırlığı ve 7 ay için karaciğer yağlanması/inflamasyonunu iyileştirecek gerçekçi kilo kaybı hedefini (%5–10 karşılığı, kg) gir.',
             fields: [
-              { short: 'BKİ', label: 'Mevcut BKİ (kg/m²)', range: [33.0, 33.8], unit: 'kg/m²' },
-              { short: 'İdeal/Formül kg', label: 'İdeal ağırlık (BKİ 22–25) veya Düzeltilmiş ağırlık (kg)', range: [60.0, 75.5], unit: 'kg' },
-              { short: 'Kayıp hedefi', label: '7 aylık kilo kaybı hedefi (%5–10 = kaç kg?)', range: [4.5, 10.5], unit: 'kg' }
+              { short: 'BKİ', label: 'Mevcut BKİ (kg/m²)', range: [33.0, 33.8], unit: 'kg/m²', onValid: x => { G().calc.bmi = fix(x, 1); } },
+              { short: 'İdeal/Formül kg', label: 'İdeal ağırlık (BKİ 22–25) veya Düzeltilmiş ağırlık (kg)', range: [60.0, 75.5], unit: 'kg', onValid: x => { G().calc.refKg = fix(x, 1); } },
+              { short: 'Kayıp hedefi', label: '7 aylık kilo kaybı hedefi (%5–10 = kaç kg?)', range: [4.5, 10.5], unit: 'kg', onValid: x => { G().calc.lossKg = fix(x, 1); } }
             ],
             hint: 'BKİ = 92 ÷ 1,66² = 33,4. 45–54 yaş ideal BKİ 24 ile ideal ağırlık 66,1 kg (düzeltilmiş ağırlık 72,6 kg). %5–10 kayıp = 4,6 – 9,2 kg.',
             solution: 'BKİ = <b>33,4 kg/m²</b> · İdeal ağırlık (BKİ 24) = <b>66,1 kg</b> (Düzeltilmiş: <b>72,6 kg</b>) · %5–10 hedefi = <b>4,6–9,2 kg</b> (7 ayda ~7–9 kg çok uygun).'
@@ -2585,13 +3231,13 @@ const CASE_STATIONS = {
             kind: 'num', id: 'ay_4_1_4', title: '2. Günlük Enerji ve Protein Gereksinimi (Klasik Hesap)',
             prompt: 'Kullandığın klasik denkleme göre BMH\'yi, −500/750 kcal açık sonrası planladığın günlük diyet enerjisini (≥1200 kcal) ve günlük protein hedefini (g/gün) gir.',
             fields: [
-              { short: 'BMH', label: 'BMH (Mifflin veya Harris–Benedict, kcal)', range: [1260, 1660], unit: 'kcal' },
+              { short: 'BMH', label: 'BMH (Mifflin veya Harris–Benedict, kcal)', range: [1260, 1660], unit: 'kcal', onValid: x => { G().calc.bmr = Math.round(x); } },
               {
                 short: 'Diyet kcal', label: 'Planladığın Diyet Enerjisi (kcal/gün)', range: [1200, 1700], unit: 'kcal',
                 trapCheck: x => x < 1180 ? 'Kadın danışanda rutin poliklinik kilo verme diyetinde 1200 kcal altına inilmez (kas ve mikrobesin kaybı riski)!' : null,
-                onValid: x => { G().targetKcal = Math.round(x); }
+                onValid: x => { G().targetKcal = Math.round(x); G().calc.kcal = Math.round(x); }
               },
-              { short: 'Protein g', label: 'Planladığın Günlük Protein (g/gün)', range: [52, 98], unit: 'g' }
+              { short: 'Protein g', label: 'Planladığın Günlük Protein (g/gün)', range: [52, 98], unit: 'g', onValid: x => { G().targetProt = Math.round(x); G().calc.prot = Math.round(x); } }
             ],
             hint: 'Fiili ağırlıkla Mifflin ≈1527 (HB ≈1603) → PAL 1,3 ile TEH ≈2000 → −500 açıkla ~1500 kcal; İdeal/düzeltilmiş ağırlıkla HB ≈1351–1413 → PAL 1,3 − 500 ile ~1250–1400 kcal. (1200–1700 kcal arası tüm tutarlı planlar kabul!). Protein: 55–95 g/gün.',
             solution: 'Kabul edilen klasik yaklaşımlar: <b>Fiili ağırlıkla Mifflin/HB → ~1500 kcal</b> veya <b>İdeal/Düzeltilmiş ağırlıkla HB → ~1250–1400 kcal</b> · Protein: <b>55–90 g/gün</b> (%15–20 veya 0,8–1,2 g/kg referans ağırlık).'
@@ -2599,15 +3245,15 @@ const CASE_STATIONS = {
         ]);
       },
       expert() {
-        return `2. Adım tamamlandı! Belirlediğin <b>${G().targetKcal} kcal</b> hedefi şimdi Değişim & Menü masasına aktarıldı.`;
+        return `Antropometri ve gereksinim hesabı tamamlandı! Belirlediğin <b>${G().targetKcal} kcal</b> hedefi Değişim & Menü masasına ve A4 Diyet Föyüne aktarıldı.`;
       }
     },
 
-    // --- 3. ÇEKİRDEK MÜHÜR: HASSAS DEĞİŞİM TABLOSU VE GÜNLÜK MENÜ PLANLAMA ---
+    // --- ÇEKİRDEK MÜHÜR: DEĞİŞİM TABLOSU, MENÜ PLANI VE DİYET REÇETESİ (AD, YASAK & ÖNERİLER) ---
     plate: {
-      icon: '🍽️', short: '3. Değişim & Menü', title: '3. Adım (NCP-I) — Değişim Tablosu ve Ev Ölçülü Menü Planlama', wide: true,
+      icon: '🍽️', short: 'Değişim & Menü', title: 'Değişim Tablosu, Menü Planı ve Diyet Reçetesi (NCP-I)', wide: true,
       render(b) {
-        const head = '<div class="dialogue-box"><div class="dialogue-speaker">Beslenme Planı ve Menü Yazımı</div>Önce kendi belirlediğin enerji hedefine (<b>' + G().targetKcal + ' kcal</b>) tam uyan <b>BES317 Değişim Tablosunu</b> oluştur; ardından bu değişimleri Ayşe Hanım\'ın günlük yaşamına (yolda kahvaltı, iş yeri kantini, akşam aile sofrası) uygun ev ölçülü menüye dönüştür.</div>';
+        const head = '<div class="dialogue-box"><div class="dialogue-speaker">Beslenme Planı, Menü ve Diyet İlkeleri</div>Kendi belirlediğin enerji hedefine (<b>' + G().targetKcal + ' kcal</b>) uyan <b>BES317 Değişim Tablosunu</b>, <b>Ev Ölçülü Günlük Menüyü</b> ve PDF çıktın için <b>Diyetin Tam Adı + Yasaklar/Öneriler</b> bölümünü oluştur.</div>';
         stdRender(b, 'plate', head, () => [
           buildExchangeStep('ay_6_ex', {
             title: '1. Günlük Besin Değişim Tablosu (Hassas Hesap)',
@@ -2632,17 +3278,36 @@ const CASE_STATIONS = {
               { v: -1, t: 'Kola yerine susadıkça günde 3 büyük bardak taze sıkılmış portakal/elma suyu içilmesi.', why: 'Meyve suyu lifsiz yüksek sıvı fruktoz içerir; MASLD ve T2DM\'de trigliserit ve kan şekerini hızla yükseltir.' },
               { v: -1, t: 'Gündüz hiçbir şey yemeyip tüm değişimlerin gece 21:30\'da tek öğünde tüketilmesi.', why: 'Glisemik regülasyonu ve öğün uyumunu bozar.' }
             ]
-          }
+          },
+          buildDietPrescriptionStep('ay_diet_rx', {
+            title: '3. Diyetin Tam Adı, Yasaklar/Sınırlandırılacaklar ve Öneriler (A4 Diyet Föyün)',
+            placeholder: 'Örn: 1450 kcal, Akdeniz Tipi, Basit Şekersiz ve Düşük Doymuş Yağlı TBT (MASLD & T2DM)',
+            templateFn: (kcal, p) => `${kcal} kcal, ${p} g Proteinli, Akdeniz Tipi, Basit Şekersiz / Düşük Doymuş Yağlı TBT (MASLD & T2DM)`,
+            badTitleStems: [
+              { stem: 'detoks', msg: 'Kanıta dayalı tıbbi beslenme tedavisinde "detoks diyeti" kavramı kullanılmaz!' },
+              { stem: 'sok diyet', msg: 'MASLD\'de şok/çok düşük kalorili diyetler safra taşı ve kas kaybı riski yaratır!' }
+            ],
+            advicePlaceholder: 'Örn: Masada 1 L su şişesi bulundurulacak, işe gidiş-gelişte 2 durak erken inilip yürünecek.',
+            hint: 'Sıvı fruktoz/alkol/bitkisel kapsül yasağını ve Akdeniz/pişirme/lif önerilerini seç.',
+            rules: [
+              { v: 1, cat: 'dont', t: 'Şekerli gazlı içecekler, hazır/taze sıkılmış meyve suları (sıvı fruktoz yükü), cips/bisküvi gibi ultra-işlenmiş gıdalar ve alkol tüketilmemelidir.', why: 'De novo lipogenez, hipertrigliseridemi ve karaciğer yağlanmasının ana besinsel sürücülerini keser.' },
+              { v: 1, cat: 'dont', t: 'Hekim onayı olmayan bitkisel "karaciğer detoks" kapsülleri ve konsantre zerdeçal/kurkumin ekstreleri hepatotoksisite (DILI) riski nedeniyle kesinlikle kullanılmamalıdır.', why: 'İlaç/bitkisel kaynaklı akut karaciğer hasarı ve transaminaz yüksekliğini önler.' },
+              { v: 1, cat: 'do', t: 'Akdeniz beslenme örüntüsü esas alınmalı; tereyağı/kızartma yerine ölçülü zeytinyağı, haftada ≥2 kez fırın/ızgara balık, kurubaklagil, sebze ve tam tahıllar tercih edilmelidir.', why: 'İnsülin duyarlılığını ve hepatik steatozu iyileştiren birinci basamak kanıtlı örüntüdür.' },
+              { v: 1, cat: 'do', t: 'Günlük su tüketimi 2–2,5 litreye çıkarılmalı, meyveler suyu sıkılmadan kabuklu/bütün porsiyon olarak tüketilmeli ve haftada ≥150 dk orta tempolu yürüyüş eklenmelidir.', why: 'Lif alımını, tokluğu ve kas koruyucu yağ kaybını destekler.' },
+              { v: -1, unsafe: true, cat: 'do', t: 'Karaciğeri temizlemek için her sabah aç karnına 2 kapsül bitkisel detoks kürü ve yarım çay bardağı zeytinyağı-limon içilmelidir.', why: 'Kanıt dışıdır; bitkisel kürler DILI riski taşır, saf yağ içmek gereksiz kalori yükler.' },
+              { v: -1, cat: 'dont', t: 'Tip 2 diyabet ve yağlanma nedeniyle tüm kurubaklagiller, yoğurt, tam tahıllar ve taze meyveler ömür boyu tamamen yasaklanmalıdır.', why: 'Kompleks KH ve posa kaynaklarını tamamen yasaklamak glisemik dengeyi ve sürdürülebilirliği bozar.' }
+            ]
+          })
         ]);
       },
       expert() {
-        return '3. Adım tamamlandı! Kurduğun değişim tablosu ve makrolar karnene kaydedildi.';
+        return 'Değişim tablosu, menü ve diyet reçetesi (ad + yasak/öneriler) A4 PDF Diyet Föyüne kaydedildi!';
       }
     },
 
-    // --- 4. ÇEKİRDEK MÜHÜR: ADIME (PES TANISI, SMART HEDEFLER VE İZLEM) ---
+    // --- ÇEKİRDEK MÜHÜR: ADIME (PES TANISI, SMART HEDEFLER VE İZLEM) ---
     archive: {
-      icon: '🗄️', short: '4. ADIME & İzlem', title: '4. Adım (NCP-D & M/E) — PES Beslenme Tanısı, Hedefler ve İzlem', wide: true,
+      icon: '🗄️', short: 'ADIME Kayıt', title: 'NCP Beslenme Tanısı (PES), SMART Hedefler ve İzlem Planı', wide: true,
       render(b) {
         const head = '<div class="dialogue-box"><div class="dialogue-speaker">NCP Kayıt ve İzlem</div>Ayşe Hanım için <b>PES beslenme tanısını</b>, <b>3 SMART davranış hedefini</b> ve <b>beslenme izlem planını</b> tamamla.</div>';
         stdRender(b, 'archive', head, () => [
@@ -2718,23 +3383,21 @@ const CASE_STATIONS = {
   // ==================== VAKA 2: İBRAHİM BEY (YATAN HASTA BAŞI DEKOMPANSE SİROZ) ====================
   siroz: {
     intro: {
-      icon: '🛏️', title: 'Gastroenteroloji Servisi Oda 412 — Vaka 2: İbrahim Bey (58, E)',
+      icon: '🛏️', title: 'Gastroenteroloji Servisi Oda 412 — Konsültasyon: İbrahim T. (58, E)',
       render(b) {
         b.innerHTML =
           '<div class="person-banner">' +
             '<img class="person-portrait" src="assets/ibrahim_bey.jpg" alt="İbrahim Bey">' +
-            '<div class="person-meta"><h5>İbrahim T. (58, Erkek) · Dekompanse Karaciğer Sirozu + T2DM</h5>' +
-            '<div class="small">Yatış tablosu: Karında orta düzey asit, ayak bileklerinde ödem, iştahsızlık ve hafif dalgınlık (Evre 1 HE)</div>' +
-            '<div class="person-tags"><span class="ptag">Servis Tartısı: 84,0 kg</span><span class="ptag warn">NCP + Siroz Değişim &amp; Gece Ara Öğünü</span></div></div>' +
+            '<div class="person-meta"><h5>İbrahim T. (58, Erkek) · Oda 412</h5>' +
+            '<div class="small">Konsültasyon İsteği: "Dekompanse karaciğer sirozu + T2DM; yatak başı beslenme değerlendirmesi ve diyet/klinik nütrisyon planı"</div></div>' +
           '</div>' +
-          '<p>Hasta başındasın. NCP akışıyla <b>4 çekirdek adımı</b> (Görüşme → Antropometri/Gereksinim → Değişim Tablosu &amp; Gece Öğünü → PES &amp; Diyet Order) tamamla.</p>' +
-          '<div class="pedagogy-note"><b>Klinik İpucu:</b> Odadaki <b>📋 Beslenme &amp; GİS Çizelgesi</b> (tepsi tüketimi ve dışkılama), <b>📋 Asit &amp; Siroz Referans Kartı</b> ve <b>💻 Biyokimya Ekranı</b> (albümin ve sodyum tuzakları) senin kendi klinik incelemene açıktır!</div>' +
-          '<button class="btn-primary" id="start-siroz" type="button" style="margin-top:14px;background:linear-gradient(135deg,#d97706,#f59e0b)">Hasta başı vizitini başlat</button>';
+          '<p>Oda 412\'ye girdin. İbrahim Bey yatakta yarı oturur pozisyonda, eşi Fatma Hanım başucunda bekliyor. Odada numaralı bir sıra yok — <b>hasta başı vizitinde ilk adımı sen atacak, hangi çizelge veya ekrana bakacağına ve hasta/refakatçiye ne soracağına kendin karar vereceksin.</b></p>' +
+          '<button class="btn-primary" id="start-siroz" type="button" style="margin-top:14px;background:linear-gradient(135deg,#d97706,#f59e0b)">Oda 412 Vizitine Başla ›</button>';
         $('start-siroz').onclick = () => { G().started = true; AudioFX.init(); closeModal(); };
       }
     },
 
-    // --- DİYETİSYEN REFERANS KARTI (İLAÇ/DİÜRETİK TABELASI YERİNE SAF BESLENME & ASİT REFERANSI!) ---
+    // --- DİYETİSYEN REFERANS KARTI ---
     ivpole: {
       icon: '📋', title: 'Siroz Beslenme İlkeleri ve Klinik Nütrisyon Referans Kartı', wide: true,
       render(b) {
@@ -2748,9 +3411,9 @@ const CASE_STATIONS = {
       }
     },
 
-    // --- OTONOM İPUCU 1: YATAK UCU BESLENME & GİS İZLEM ÇİZELGESİ (DİÜREZ HIZI YOK!) ---
+    // --- OTONOM İPUCU 1: YATAK UCU BESLENME & GİS İZLEM ÇİZELGESİ ---
     chart: {
-      icon: '📋', short: 'Beslenme & GİS çizelgesi', title: 'Yatak Ucu Beslenme Tüketim ve GİS İzlem Çizelgesi', wide: true,
+      icon: '📋', short: 'Yatak Ucu Çizelgesi', title: 'Yatak Ucu Beslenme Tüketim ve GİS İzlem Çizelgesi', wide: true,
       render(b) {
         const ch = '<div class="doc mono">============================================================\n GASTROENTEROLOJİ SERVİSİ · YATAK UCU BESLENME & GİS İZLEMİ\n Hasta: İbrahim T. (58 E) · Boy: 172 cm · Tartı: 84,0 kg\n============================================================\n GÜN        TEPSİ TÜKETİM ORANI        DIŞKILAMA / GİS NOTU\n------------------------------------------------------------\n Yatış 1.g   %35 (Köfte bırakıldı)      1 kez (sert)\n Yatış 2.g   %25 (Sadece 3 kaşık çorba) YOK\n Bugün 3.g   %25 (Ana yemek yenmedi)    YOK (38 saattir kabız!)\n------------------------------------------------------------\n Gözlem Notu: Hasta "yemekler sıfır tuzlu saman gibi, karnım\n hemen şişiyor" diyor. Ayrıca bağırsak düzenleyici tatlı\n şurubunu (laktüloz) "şekerimi yükseltir" sanıp 2 gündür içmemiş.\n============================================================</div>';
         stdRender(b, 'chart', ch, () => [
@@ -2771,64 +3434,60 @@ const CASE_STATIONS = {
       }
     },
 
-    // --- 1. ÇEKİRDEK MÜHÜR: HASTA & REFAKATÇİ GÖRÜŞMESİ ---
+    // --- ÇEKİRDEK MÜHÜR: HASTA & REFAKATÇİ GÖRÜŞMESİ ---
     wife: {
-      icon: '💬', short: '1. Görüşme', title: '1. Adım (NCP-A) — Hasta ve Refakatçi Beslenme Görüşmesi', wide: true,
+      icon: '💬', short: 'Hasta & Refakatçi', title: 'Hasta ve Refakatçi Yatak Başı Görüşmesi (NCP-A)', wide: true,
       render(b) {
-        const st = G();
-        b.innerHTML =
-          '<div class="person-banner">' +
-            '<img class="person-portrait" src="assets/ibrahim_bey.jpg" alt="İbrahim Bey">' +
-            '<div class="person-meta"><h5>İbrahim Bey &amp; Refakatçi Eşi Fatma Hanım</h5>' +
-            '<div style="font-size:13px;color:#e2e8f0">Fatma Hanım: “Hocam sabah ve öğle tepsisi neredeyse hiç yenmedi. Geçen ay dalgınlık geçirdiğinden beri yanlış bir şey yedireceğim diye korkuyorum...”</div></div>' +
-          '</div>';
-        const log = h('div', { class: 'ivlog' }); b.appendChild(log);
-        const appendQ = id => {
-          const q = SIROZ_IV.find(x => x.id === id);
-          const ry = h('div', { class: 'iv-row you' }); ry.appendChild(h('div', { class: 'bub you' }, q.q)); log.appendChild(ry);
-          const rp = h('div', { class: 'iv-row pt' }); rp.appendChild(h('img', { class: 'iv-mini-av', src: 'assets/ibrahim_bey.jpg', alt: '' })); rp.appendChild(h('div', { class: 'bub pt' }, '“' + q.a + '”')); log.appendChild(rp);
-        };
-        st.asked.forEach(appendQ);
-        if (st.done.wife) { b.appendChild(doneCard('wife')); return; }
-
-        const qWrap = h('div'); b.appendChild(qWrap);
-        const stepWrap = h('div'); b.appendChild(stepWrap);
-
-        function renderFollowUp() {
-          qWrap.innerHTML = '';
-          runSteps(stepWrap, [{
+        renderFreeAnamnesis(b, {
+          stationId: 'wife',
+          iceTaskId: 'sr_ice',
+          name: 'İbrahim Bey (58, E) & Refakatçi Eşi Fatma Hanım',
+          avatar: 'assets/ibrahim_bey.jpg',
+          openingQuote: 'Fatma Hanım endişeyle ayağa kalkar: “Hoş geldiniz diyetisyenim... İbrahim dün akşamdan beri biraz dalgın. Geçen ay da böyle olunca komşular ‘et, süt, yumurta amonyak yapar, sakın yedirme’ dedi; ben de sabah-öğle tepsisindeki yemeği hep önünden aldım. Doğru yapmışım değil mi?”',
+          icebreakers: [
+            {
+              key: 'empathetic', delta: 25, label: 'Empatik ve güven verici başlangıç (+25 Güven)',
+              text: 'Geçmiş olsun Fatma Hanım, eşinizi korumak için çok çabaladığınızı görüyorum. İyi ki bana söylediniz; aslında karaciğer sirozunda proteini kesmek kasları eritip dalgınlığı artırabiliyor. Gelin önce son günlerde ne yiyebildiğini ve şikâyetlerini birlikte konuşalım.',
+              reply: 'Allah razı olsun diyetisyenim, yanlış bir şey yapacağım diye elim ayağım titriyordu. Sorun, her şeyi anlatayım.'
+            },
+            {
+              key: 'neutral', delta: 0, label: 'Nötr / doğrudan teknik başlangıç',
+              text: 'Geçmiş olsun. Beslenme planını düzenlemek için son günlerdeki yeme düzeni ve şikâyetleriyle ilgili birkaç soru soracağım.',
+              reply: 'Sağ olun diyetisyenim, buyurun sorun.'
+            },
+            {
+              key: 'judgmental', delta: -30, label: 'Suçlayıcı / panikletici başlangıç (−30 Güven)',
+              text: 'Ne yaptınız Fatma Hanım! Komşu lafıyla siroz hastasının proteini kesilir mi, eşinizi kendi elinizle malnütrisyona sokmuşsunuz!',
+              reply: 'Ben kötülük olsun diye mi yaptım... Korkudan ne yapacağımızı şaşırdık zaten.'
+            }
+          ],
+          repairLine: 'Fatma Hanım sizi asla suçlamıyorum; eşinizin iyiliği için uğraşıyorsunuz. Eksiksiz bilirsem birlikte hızla toparlarız.',
+          repairReply: '“Sağ olun diyetisyenim, kusura bakmayın ben de çok yoruldum ve korktum...”',
+          greetReply: 'Sağ olun diyetisyenim, hoş geldiniz.',
+          fallbackReply: 'Tam anlayamadım diyetisyenim; tepsideki et-süt yemeklerini mi, akşamdan sabaha kaç saat aç kaldığını mı, tuvalet/şurup durumunu mu yoksa karın şişliği ve kas erimesini mi soruyorsunuz?',
+          placeholder: 'Sorunu kendi cümlenle yaz (örn: Akşamdan sabaha kaç saat aç kalıyor? Tuvalete çıkabiliyor mu?)',
+          neutralStarters: [
+            'Yemek yerken İbrahim Bey\'i en çok ne zorluyor?',
+            'Son dönemde kollarında ve kaslarında güç kaybı oldu mu?'
+          ],
+          topics: SIROZ_IV,
+          followUpSteps: () => [{
             kind: 'choice', id: 'sr_iv1', title: 'Refakatçi Eğitiminde Temel Beslenme Mesajı',
-            prompt: 'Fatma Hanım\'ın tepsiden eti/tavuğu ayıklaması ve 13,5 saat gece aç bırakmasına karşı en doğru diyetisyen yaklaşımı hangisidir?',
+            prompt: 'Fatma Hanım\'ın tepsiden eti/tavuğu ayıklaması ve uzun gece açlığına karşı en doğru diyetisyen yaklaşımı hangisidir?',
             hint: 'Ensefalopatide protein kısıtlamasının kas dokusu ve amonyak üzerindeki etkisini ve gecelik açlığı düşün.',
             items: [
-              { v: 1, t: 'Hepatik ensefalopatide dahi protein kısıtlanmaz (1,2–1,5 g/kg/gün verilir; süt/yoğurt, yumurta, balık, tavuk ve bitkisel proteinler güvenle kullanılır). Proteini kesmek kasları eritir; oysa iskelet kası amonyağı tutan başlıca yedek dokudur. Ayrıca 13,5 saatlik gece açlığı kas yıkımını hızlandırdığı için geç akşam ara öğünü şarttır.', why: 'ESPEN / EASL siroz hasta eğitiminin en temel iki mesajı.' },
+              { v: 1, t: 'Hepatik ensefalopatide dahi protein kısıtlanmaz (1,2–1,5 g/kg/gün verilir; süt/yoğurt, yumurta, balık, tavuk ve bitkisel proteinler güvenle kullanılır). Proteini kesmek kasları eritir; oysa iskelet kası amonyağı tutan başlıca yedek dokudur. Ayrıca uzun gece açlığı kas yıkımını hızlandırdığı için geç akşam ara öğünü şarttır.', why: 'ESPEN / EASL siroz hasta eğitiminin en temel iki mesajı.' },
               { v: 0, unsafe: true, t: 'Fatma Hanım doğru yapıyor; uyku hali geçene kadar proteini 20–30 g/gün düzeyine indirip yalnızca komposto ve beyaz ekmek vermeliyiz.', why: 'Eski ve terk edilmiş uygulama: protein kısıtlaması sarkopeniyi ve HE\'yi kötüleştirir!' }
             ]
-          }], sc => {
-            const qScore = Math.min(1, st.asked.reduce((a, id) => a + SIROZ_IV.find(x => x.id === id).w, 0) / 7.5);
-            completeStation('wife', (qScore + sc) / 2, b);
-          });
-        }
-
-        function paintQuestions() {
-          const rem = 4 - st.asked.length;
-          if (rem <= 0) { renderFollowUp(); return; }
-          qWrap.innerHTML = '<div class="counter">Beslenme sorunlarını aydınlatmak için <b>' + rem + '</b> soru sor:</div>';
-          const bank = h('div', { class: 'qbank' }); qWrap.appendChild(bank);
-          SIROZ_IV.filter(q => !st.asked.includes(q.id)).forEach(q => {
-            const btn = h('button', { class: 'qbtn', type: 'button' }, q.q);
-            btn.onclick = () => { AudioFX.click(); st.asked.push(q.id); appendQ(q.id); paintQuestions(); };
-            bank.appendChild(btn);
-          });
-        }
-        paintQuestions();
+          }]
+        });
       },
-      expert() { return '1. Adım tamamlandı.'; }
+      expert() { return 'Hasta ve refakatçi görüşmesi kaydedildi (İstediğin zaman tekrar açıp ek soru sorabilirsin).'; }
     },
 
-    // --- 2. ÇEKİRDEK MÜHÜR: ANTROPOMETRİ (KURU VEYA İDEAL AĞIRLIK) VE GEREKSİNİM ---
+    // --- ÇEKİRDEK MÜHÜR: ANTROPOMETRİ (KURU VEYA İDEAL AĞIRLIK), GEREKSİNİM VE GLIM ---
     bedside: {
-      icon: '⚖️', short: '2. Ölçüm & Hesap', title: '2. Adım (NCP-AD) — Antropometri, Kuru/İdeal Ağırlık ve Gereksinim', wide: true,
+      icon: '⚖️', short: 'Hasta Başı Ölçüm', title: 'Antropometri, Kuru/İdeal Ağırlık, Gereksinim ve RFH-NPT / GLIM (NCP-AD)', wide: true,
       render(b) {
         const doc = '<div class="doc"><h6>Hasta Başı Antropometri ve Beslenme Odaklı Fizik Bulgular</h6>' +
           '<table><tr><th>Parametre</th><th>Değer / Gözlem</th></tr>' +
@@ -2846,11 +3505,13 @@ const CASE_STATIONS = {
             fields: [
               {
                 short: 'Baz ağırlık', label: 'Kuru ağırlık veya İdeal ağırlık (kg)', range: [69.5, 75.0], unit: 'kg',
-                trapCheck: x => (x >= 81 && x <= 86) ? 'Tartıdaki 84 kg\'ı sıvı yükünü düşmeden doğrudan kullandın! Orta asit (%10) + iki taraflı ödem (%5) = %15 düşmeli veya ideal ağırlık almalısın.' : null
+                trapCheck: x => (x >= 81 && x <= 86) ? 'Tartıdaki 84 kg\'ı sıvı yükünü düşmeden doğrudan kullandın! Orta asit (%10) + iki taraflı ödem (%5) = %15 düşmeli veya ideal ağırlık almalısın.' : null,
+                onValid: x => { G().calc.dryKg = fix(x, 1); }
               },
               {
                 short: 'Gerçek BKİ', label: 'Düzeltilmiş / Gerçek BKİ (kg/m²)', range: [23.3, 25.5], unit: 'kg/m²',
-                trapCheck: x => (x >= 27.8 && x <= 29.2) ? 'Asitli tartı ağırlığıyla BKİ (28,4) hesapladın; bu değer hastayı kilolu gösterip ağır kas kaybını (sarkopeniyi) gizler!' : null
+                trapCheck: x => (x >= 27.8 && x <= 29.2) ? 'Asitli tartı ağırlığıyla BKİ (28,4) hesapladın; bu değer hastayı kilolu gösterip ağır kas kaybını (sarkopeniyi) gizler!' : null,
+                onValid: x => { G().calc.realBmi = fix(x, 1); }
               }
             ],
             hint: 'Kuru ağırlık: 84 × 0,85 = 71,4 kg (BKİ 24,1) VEYA 55–64 yaş ideal BKİ (24–25) ile ideal ağırlık: 71,0–74,0 kg.',
@@ -2858,15 +3519,16 @@ const CASE_STATIONS = {
           },
           {
             kind: 'num', id: 'sr_bd2', title: '2. Günlük Diyet Enerjisi ve Protein Hedefi',
-            prompt: 'Bu hasta için planladığın tek bir günlük hedef diyet enerjisini (kcal/gün) ve günlük protein hedefini (g/gün) gir (Belirlediğin enerji Değişim Tablosuna aktarılacak!).',
+            prompt: 'Bu hasta için planladığın tek bir günlük hedef diyet enerjisini (kcal/gün) ve günlük protein hedefini (g/gün) gir (Belirlediğin enerji Değişim Tablosuna ve A4 Diyet Föyüne aktarılacak!).',
             fields: [
               {
                 short: 'Hedef Enerji', label: 'Planladığın Diyet Enerjisi (kcal/gün)', range: [1950, 2600], unit: 'kcal',
-                onValid: x => { G().targetKcal = Math.round(x); }
+                onValid: x => { G().targetKcal = Math.round(x); G().calc.kcal = Math.round(x); }
               },
               {
                 short: 'Hedef Protein', label: 'Planladığın Günlük Protein (g/gün)', range: [82, 116], unit: 'g',
-                trapCheck: x => x < 60 ? 'Sirozda ve hepatik ensefalopatide protein kısıtlanmaz! En az 1,2–1,5 g/kg (85–110 g/gün) planlamalısın.' : null
+                trapCheck: x => x < 60 ? 'Sirozda ve hepatik ensefalopatide protein kısıtlanmaz! En az 1,2–1,5 g/kg (85–110 g/gün) planlamalısın.' : null,
+                onValid: x => { G().targetProt = Math.round(x); G().calc.prot = Math.round(x); }
               }
             ],
             hint: '71,4–74 kg üzerinden 30–35 kcal/kg (veya klasik HB×1,3 / pratik ortalama) ≈ 2050–2500 kcal/gün · Protein: 1,2–1,5 g/kg ≈ 85–110 g/gün.',
@@ -2884,18 +3546,18 @@ const CASE_STATIONS = {
           }
         ]);
       },
-      expert() { return `2. Adım tamamlandı! Malnütrisyon değerlendirmen kaydedildi ve <b>${G().targetKcal} kcal</b> hedefi 3. adımdaki Siroz Değişim Tablosuna aktarıldı.`; }
+      expert() { return `Antropometri ve GLIM değerlendirmen kaydedildi; <b>${G().targetKcal} kcal</b> hedefi Siroz Değişim Tablosuna ve A4 Diyet Föyüne aktarıldı.`; }
     },
 
-    // --- 3. ÇEKİRDEK MÜHÜR: SİROZ DEĞİŞİM TABLOSU, ÖĞÜN PLANI VE GECE ARA ÖĞÜNÜ ---
+    // --- ÇEKİRDEK MÜHÜR: SİROZ DEĞİŞİM TABLOSU, GECE ÖĞÜNÜ VE DİYET REÇETESİ ---
     tray: {
-      icon: '🍽️', short: '3. Değişim & Öğün', title: '3. Adım (NCP-I) — Siroz Değişim Tablosu ve Gece Ara Öğünü Planlama', wide: true,
+      icon: '🍽️', short: 'Diyet & Tepsi Planı', title: 'Siroz Değişim Tablosu, Gece Ara Öğünü ve Diyet Reçetesi (NCP-I)', wide: true,
       render(b) {
-        const trayDoc = '<div class="order-alert"><b>Mevcut Hatalı Tepsi Fişi:</b> <i>"40 g Düşük Protein, 0 mg Tuzsuz Haşlama, 3 Ana Öğün (08:00 / 12:30 / 18:30)"</i> — Tepsinin %75\'i yenmeden kalmış!<br>Şimdi İbrahim Bey için kendi hedef enerjine (<b>' + G().targetKcal + ' kcal</b>) ve yüksek protein hedefine uygun <b>Değişim Tablosunu</b> ve <b>Saat 22:00 Gece Ara Öğününü</b> oluştur.</div>';
+        const trayDoc = '<div class="order-alert"><b>Mevcut Hatalı Tepsi Fişi:</b> <i>"40 g Düşük Protein, 0 mg Tuzsuz Haşlama, 3 Ana Öğün (08:00 / 12:30 / 18:30)"</i> — Tepsinin %75\'i yenmeden kalmış!<br>Şimdi İbrahim Bey için kendi hedef enerjine (<b>' + G().targetKcal + ' kcal</b>) uygun <b>Değişim Tablosunu</b>, <b>Saat 22:00 Gece Ara Öğününü</b> ve PDF çıktın için <b>Diyet Adı + Yasak/Öneriler</b> bölümünü oluştur.</div>';
         stdRender(b, 'tray', trayDoc, () => [
           buildExchangeStep('sr_ex', {
             title: '1. Siroz Günlük Değişim Tablosu (Yüksek Proteinli & T2DM Uyumlu)',
-            defaultTarget: 2200,
+            defaultTarget: 2150,
             tol: 95,
             choPct: [48, 60],
             pMin: 82, pMax: 118,
@@ -2953,10 +3615,12 @@ const CASE_STATIONS = {
                 const n = recordTaskAttempt('sr_les', met === 4, sumTxt, T.na > 700 ? 'Asitli siroz hastasına yüksek sodyumlu gece öğünü (' + fix(T.na,0) + ' mg Na) seçildi' : null);
                 const ul = '<ul style="margin:6px 0 0 18px">' + crit.map(c => `<li>${c.ok ? '✅' : '❌'} ${c.t}</li>`).join('') + '</ul>';
                 if (met === 4) {
+                  G().lesFoods = sel.map(x => ({ ...x }));
                   AudioFX.correct(); locked = true;
                   setFb(card, 'ok', '✅ Gece ara öğünü doğrulandı.' + ul);
                   btn.remove(); cb(1);
                 } else if (n >= 3) {
+                  G().lesFoods = sel.map(x => ({ ...x }));
                   locked = true; deduct(2);
                   setFb(card, 'warn', 'Örnek: <b>1 sb kefir/süt + 2 id tuzsuz tam buğday ekmeği + tuzsuz lor</b> (veya <b>1 şişe yüksek proteinli ONS + 1 meyve</b>).' + ul);
                   btn.remove(); cb(met / 4);
@@ -2966,10 +3630,29 @@ const CASE_STATIONS = {
                 }
               };
             }
-          }
+          },
+          buildDietPrescriptionStep('sr_diet_rx', {
+            title: '3. Siroz Diyetinin Tam Adı, Yasaklar/Sınırlandırılacaklar ve Öneriler (A4 Diyet Föyün)',
+            placeholder: 'Örn: 2150 kcal, 90 g Yüksek Proteinli, Ilımlı Sodyum Kısıtlı (≤2000 mg Na), 6 Öğün + Gece Öğünlü TBT',
+            templateFn: (kcal, p) => `${kcal} kcal, ${p} g Yüksek Proteinli, Ilımlı Sodyum Kısıtlı (≤2000 mg Na), 6 Öğün + Gece Ara Öğünlü Siroz & T2DM Diyeti`,
+            badTitleStems: [
+              { stem: 'dusuk protein', msg: 'Sirozda ve hepatik ensefalopatide "düşük proteinli" diyet verilmez (1,2–1,5 g/kg yüksek protein gerekir)!' },
+              { stem: 'sifir tuz', msg: 'Katı "sıfır tuz" iştahı ve oral alımı bozar; ≤2000 mg Na (~5 g tuz) ılımlı kısıtlama yazılmalıdır!' }
+            ],
+            advicePlaceholder: 'Örn: Yemekler limon/kekik/nane ile lezzetlendirilecek, laktüloz şurubu kesilmeyecek (günde 2-3 yumuşak dışkılama).',
+            hint: 'Salamura/alkol/uzun açlık yasaklarını ve yüksek protein + ≤2000 mg Na lezzetlendirme önerilerini seç.',
+            rules: [
+              { v: 1, cat: 'dont', t: 'Salamura, turşu, şalgam, şarküteri, bulyon/hazır çorbalar, konserve ürünler ve alkol kesinlikle tüketilmemeli; kan sodyumu 131 mmol/L (seyrelme hiponatremisi) diye yemeklere ekstra tuz eklenmemelidir.', why: 'Asit ve sıvı tutulumunu ağırlaştıran gizli/ekstra sodyum yükünü önler.' },
+              { v: 1, cat: 'dont', t: 'Ensefalopati korkusuyla et/süt/yumurta (protein) kısıtlanmamalı, 12 saati aşan gece açlığı bırakılmamalı ve laktüloz şurubu "tatlı, şekerimi yükseltir" yanılgısıyla kesilmemelidir.', why: 'Sarkopeniyi, hiperamonemiyi ve kabızlık kaynaklı HE alevlenmesini önler.' },
+              { v: 1, cat: 'do', t: 'Günlük 1,2–1,5 g/kg protein (süt/yoğurt/kefir, yumurta, balık, tavuk, kurubaklagil) asit basısına karşı küçük hacimli 5–6 öğüne ve saat 21:30–22:00 gece ara öğününe bölünerek verilmelidir.', why: 'Kas kütlesini (amonyak detoksifikasyonunu) korur ve erken doymayı aşar.' },
+              { v: 1, cat: 'do', t: 'Sodyum ≤2000 mg/gün (~5 g tuz) düzeyinde ılımlı tutulup yemekler limon, sarımsak, soğan, kekik, nane, kimyon gibi doğal baharatlarla lezzetlendirilmeli; Na ≥125 mmol/L iken rutin su kısıtlaması yapılmamalıdır.', why: 'Tepsi tüketim oranını artırır ve böbrek perfüzyonunu korur.' },
+              { v: -1, unsafe: true, cat: 'dont', t: 'Dalgınlık tamamen geçene kadar tüm hayvansal ve bitkisel proteinler kesilmeli, günde 30 g protein ve 0 mg tuzsuz haşlama uygulanmalıdır.', why: 'Kas yıkımını ve ensefalopatiyi hızlandıran ağır klinik hatadır!' },
+              { v: -1, unsafe: true, cat: 'do', t: 'Sodyum 131 mmol/L olduğu için her öğün tuzlu ayran verilmeli ve su alımı günde 400 mL ile sınırlandırılmalıdır.', why: 'Seyrelme hiponatremisinde tuz asiti artırır, 400 mL sıvı kısıtı akut böbrek hasarı yapar!' }
+            ]
+          })
         ]);
       },
-      expert() { return '3. Adım tamamlandı.'; }
+      expert() { return 'Siroz değişim tablosu, 22:00 gece öğünü ve diyet reçetesi A4 PDF Diyet Föyüne kaydedildi!'; }
     },
 
     // --- OTONOM İPUCU 2: BİYOKİMYA TUZAKLARI (ALBÜMİN VE SEYRELME HİPONATREMİSİ) ---
@@ -2997,9 +3680,9 @@ const CASE_STATIONS = {
       expert() { return 'Biyokimya yorumun (albümin tuzağı ve sodyum yönetimi) kaydedildi!'; }
     },
 
-    // --- 4. ÇEKİRDEK MÜHÜR: NCP PES TANISI, DİYET ORDER, EN BAŞLAMA (VARİS/ASİT) VE TAKİP ---
+    // --- ÇEKİRDEK MÜHÜR: NCP PES TANISI, DİYET ORDER, EN BAŞLAMA (VARİS/ASİT) VE TAKİP ---
     cow_order: {
-      icon: '🗄️', short: '4. Order, EN & Takip', title: '4. Adım (NCP-D, I & M/E) — PES Tanısı, Diyet Order\'ı, EN Başlama (Varis/Asit) ve Klinik Nütrisyon Takibi', wide: true,
+      icon: '🗄️', short: 'Order, EN & Takip', title: 'PES Tanısı, Servis Diyet Order\'ı, EN Başlama (Varis/Asit) ve Takip (NCP-D, I & M/E)', wide: true,
       render(b) {
         const ord = '<div class="order-alert"><b>Sistemdeki Aktif Hatalı Order:</b> <code>40 g/gün Düşük Protein, 0 mg Sıfır Tuzlu Haşlama, 3 Ana Öğün</code><br><span class="small">Bu istasyonda önce hatalı servis order\'ını düzeltip ONS basamağını tanımlayacak, ardından <b>48. saat izleminde</b> oral + ONS alımı yetersiz kalan hastada <b>özofagus varisi + asit/INR</b> tablosuna göre <b>Enteral Nütrisyon (EN)</b> kararını ve klinik takip protokolünü kuracaksın.</span></div>';
         stdRender(b, 'cow_order', ord, () => [
@@ -3077,58 +3760,262 @@ function badgeHtml(status) {
   return '<span class="rbadge r">🔴 Atlandı / Hatalı</span>';
 }
 
+function printReport(mode) {
+  document.body.classList.remove('print-sheet-only', 'print-both');
+  document.body.classList.add(mode === 'both' ? 'print-both' : 'print-sheet-only');
+  window.print();
+}
+window.printReport = printReport;
+
+const STATION_LABELS = {
+  interview: '💬 Ayşe Hanım Görüşmesi', folder: '📁 Sevk Dosyası', computer: '💻 HBYS Biyokimya',
+  scale: '⚖️ Tartı & Hesap', plate: '🍽️ Değişim & Menü', archive: '🗄️ ADIME Kayıt', phone: '📲 Hekim Telefonu',
+  wife: '💬 Hasta & Refakatçi', chart: '📋 Yatak Ucu Çizelgesi', cow_hbys: '💻 Biyokimya Ekranı',
+  bedside: '⚖️ Hasta Başı Ölçüm', tray: '🍽️ Diyet & Tepsi Planı', cow_order: '🗄️ Order & EN Takip'
+};
+
+function buildDietWorksheetHtml(st, isMasld) {
+  const ex = st.ex;
+  const T = calcExTotals(ex);
+  const todayStr = new Date().toLocaleDateString('tr-TR');
+  const stuLabel = st.studentName ? st.studentName.replace(/</g, '&lt;') : '................................................';
+
+  const exRowsHtml = EX_GROUPS.map(g => {
+    const n = ex[g.k] || 0;
+    const c = n * g.cho, p = n * g.p, f = n * g.f;
+    const k = c * 4 + p * 4 + f * 9;
+    return `<tr><td><b>${g.name}</b></td><td><b>${n}</b> değişim</td><td>${c}</td><td>${p}</td><td>${f}</td><td>${k}</td></tr>`;
+  }).join('') +
+  `<tr class="tot-row"><td>TOPLAM (Günlük Dağılım)</td><td>—</td><td>${T.cho} g (%${T.pCho})</td><td>${T.p} g (%${T.pP})</td><td>${T.f} g (%${T.pF})</td><td>${T.kcal} kcal</td></tr>`;
+
+  const pickedDonts = (st.rulesPicked || []).filter(r => r.cat === 'dont').map(r => r.t);
+  const pickedDos = (st.rulesPicked || []).filter(r => r.cat === 'do').map(r => r.t);
+
+  if (isMasld) {
+    const dTitle = (st.dietTitle || `${T.kcal || st.targetKcal} kcal, ${T.p} g Proteinli, Akdeniz Tipi, Basit Şekersiz ve Düşük Doymuş Yağlı TBT (MASLD & T2DM)`).replace(/</g, '&lt;');
+    const dontList = pickedDonts.length ? pickedDonts : [
+      'Şekerli gazlı içecekler, hazır ve taze sıkılmış meyve suları (sıvı fruktoz yükü), paketli cips/bisküvi (UPF) ve alkol tüketilmemelidir.',
+      'Hekim onayı olmayan bitkisel "karaciğer detoks" kapsülleri ve konsantre zerdeçal/kurkumin ekstreleri hepatotoksisite (DILI) riski nedeniyle hemen kesilmelidir.'
+    ];
+    dontList.push('Kızartma, kavurma, tereyağı/margarin, şarküteri (sucuk/salam) ve beyaz ekmek + pirinç pilavı çiftlemelerinden kaçınılmalıdır.');
+
+    const doList = pickedDos.length ? pickedDos.slice() : [
+      'Akdeniz beslenme örüntüsü esas alınmalı; görünür yağlar azaltılıp ölçülü zeytinyağı, haftada ≥2 kez fırın/ızgara balık, kurubaklagil, sebze ve tam tahıllar tercih edilmelidir.',
+      'Günlük su tüketimi 2–2,5 litreye çıkarılmalı (masada su şişesi bulundurulmalı), meyveler suyu sıkılmadan kabuklu/bütün porsiyon olarak tüketilmeli ve haftada ≥150 dk orta tempolu yürüyüş yapılmalıdır.'
+    ];
+    doList.push('Belediyede vezne nöbeti günlerinde öğün atlanmamalı; evden tam buğday peynirli/yumurtalı sandviç + söğüş yeşillik + ceviz taşınmalı veya kantinde yağsız kepekli peynirli tost + salata + ayran seçilmelidir.');
+    if (st.customAdvice) doList.push('<b>Diyetisyen Özel Notu:</b> ' + st.customAdvice.replace(/</g, '&lt;'));
+
+    const breadSub = Math.max(1, Math.round((ex.bread || 6) / 3));
+    const meatLunch = Math.max(1, Math.floor((ex.meat || 4) / 2));
+    const meatDin = Math.max(1, (ex.meat || 4) - meatLunch - 1);
+
+    return `<div class="diet-sheet">` +
+      `<div class="diet-sheet-head">` +
+        `<div><div style="font-size:11px;font-weight:800;color:#0284c7;letter-spacing:0.5px">BES317 · YETİŞKİNLERDE BESLENME TEDAVİSİ UYGULAMASI · VAKA ÇÖZÜM FÖYÜ</div>` +
+        `<h3>Vaka 1: Ayşe H. (52, K) — NAFLD / MASLD ve Tip 2 Diyabet TBT Planı</h3></div>` +
+        `<div style="text-align:right;font-size:12px"><b>Hazırlayan:</b> <span class="sheet-stu-lbl">${stuLabel}</span><br><b>Tarih:</b> ${todayStr}</div>` +
+      `</div>` +
+
+      `<h5>1. Klinik Özet, Antropometri, Biyokimya ve NCP PES Tanısı</h5>` +
+      `<div class="ds-meta-grid">` +
+        `<div class="ds-box"><b>Antropometri &amp; Hedef:</b><br>Boy: 166 cm · Mevcut Ağırlık: 92,0 kg · Bel Çevresi: 108 cm<br>` +
+        `Hesaplanan BKİ: <b>${st.calc.bmi || '33,4'} kg/m²</b> (Obezite) · Referans/Formül Ağırlığı: <b>${st.calc.refKg || '66,1 (İA) / 72,6 (DA)'} kg</b><br>` +
+        `7 Aylık Kayıp Hedefi: <b>${st.calc.lossKg || '7–9'} kg</b> (%7–10 kademeli kayıp; haftada 0,5–1 kg)</div>` +
+        `<div class="ds-box"><b>Biyokimya &amp; Klinik Bulgular (NCP-BD):</b><br>ALT: 65 U/L (H), AST: 48 U/L (H), GGT: 58 U/L (H), Açlık Glukozu: 138 mg/dL, HbA1c: %6,8, TG: 240 mg/dL (H), HDL: 38 mg/dL (L).<br>` +
+        `<i>Yorum:</i> Sıvı fruktoz + rafine KH yükü de novo lipogenez ve TG yüksekliğini tetikliyor; 1 aylık reçetesiz detoks + zerdeçal kapsülü DILI riski nedeniyle kesilip hekime bildirildi.</div>` +
+      `</div>` +
+      `<div class="ds-box"><b>NCP Beslenme Tanısı (PES):</b> Aşırı enerji ve basit karbonhidrat/şekerli içecek alımı (P) — günde 2–3 şekerli içecek tüketimi, kantinde rafine tahıl seçimleri, gece atıştırması ve masa başı inaktiviteye bağlı olarak (E) — BKİ 33,4 kg/m², bel çevresi 108 cm, HbA1c %6,8, TG 240 mg/dL ve ALT 65 U/L ile kanıtlanan (S).</div>` +
+
+      `<h5>2. Diyetin Tam Adı ve Enerji / Makro Besin Öğesi Hesaplamaları</h5>` +
+      `<div class="ds-box" style="background:#f0f9ff;border-color:#7dd3fc;margin-bottom:8px"><b>📋 Diyetin Tam Adı:</b> ${dTitle}</div>` +
+      `<table class="ds-table">` +
+        `<tr><th>Parametre</th><th>Senin Hesabın / Diyet Planın</th><th>BES317 Referans Ders Çözümü Aralığı</th></tr>` +
+        `<tr><td><b>BMH ve Enerji Hedefi</b></td><td>BMH: <b>${st.calc.bmr || '~1410–1527'} kcal</b> → Hedef: <b>${st.targetKcal} kcal/gün</b> (Tablo: <b>${T.kcal} kcal</b>)</td><td>Mifflin (92 kg): BMH 1527, TEH ~1985 → −500 açıkla <b>~1450–1500 kcal</b> (HB İA/DA ile <b>1250–1450 kcal</b>; ≥1200 kcal)</td></tr>` +
+        `<tr><td><b>Karbonhidrat (CHO)</b></td><td><b>${T.cho} g/gün (%${T.pCho})</b> — Düşük glisemik yüklü, posadan zengin</td><td>Enerjinin <b>%45–55'i</b> (ilave şeker/sıvı fruktoz %0)</td></tr>` +
+        `<tr><td><b>Protein</b></td><td>Hedef: <b>${st.calc.prot || st.targetProt} g</b> · Tablo: <b>${T.p} g/gün (%${T.pP} · ${fix(T.p / 66.1, 2)} g/kg İA)</b></td><td>Enerjinin <b>%15–20'si</b> (~60–85 g/gün; kas kütlesini koruyucu)</td></tr>` +
+        `<tr><td><b>Yağ</b></td><td><b>${T.f} g/gün (%${T.pF})</b> — Zeytinyağı/omega-3 ağırlıklı</td><td>Enerjinin <b>%25–35'i</b> (Doymuş yağ &lt;%7–10)</td></tr>` +
+        `<tr><td><b>Sıvı ve Posa</b></td><td><b>2–2,5 L/gün su</b> · Sebze, baklagil, bütün meyve ve tam tahıl</td><td>≥25–30 g/gün diyet posası; alkolsüz, şekersiz sıvılar</td></tr>` +
+      `</table>` +
+
+      `<h5>3. Günlük Besin Değişim Tablosu (BES317 7 Grup Standardı)</h5>` +
+      `<table class="ds-table">` +
+        `<tr><th>Besin Değişim Grubu</th><th>Değişim Sayısı</th><th>CHO (g)</th><th>Protein (g)</th><th>Yağ (g)</th><th>Enerji (kcal)</th></tr>` +
+        exRowsHtml +
+      `</table>` +
+      `<div class="ds-ref-key"><b>📌 BES317 Referans Örnek Değişim Dağılımı (~1513 kcal):</b> Süt 2, Et 5, EYG 7, Sebze 3, Meyve 3, Yağ 3, Yağlı Tohum 1 → <b>1513 kcal</b> (CHO 186 g [%49], Protein 64 g [%17], Yağ 57 g [%34]). <i>(~1263 kcal için: Süt 2, Et 4, EYG 6, Sebze 3, Meyve 2, Yağ 3, Yağlı Tohum 0).</i></div>` +
+
+      `<h5>4. Öğünlere Göre Ev Ölçülü Günlük Örnek Menü Planı</h5>` +
+      `<table class="ds-table">` +
+        `<tr><th>Öğün &amp; Saat</th><th>Değişim Dağılımı</th><th>Ev Ölçülü Menü İçeriği (İş &amp; Aile Düzenine Uyumlu)</th></tr>` +
+        `<tr><td><b>Sabah (07:30)</b></td><td>1–2 Et + ${breadSub} EYG + 1 Yağ</td><td>1 adet haşlanmış yumurta + 1 dilim (30 g) az yağlı beyaz peynir, bol domates-salatalık-yeşillik, 5 adet zeytin (veya 2 tam ceviz), ${breadSub} ince dilim tam buğday ekmeği, şekersiz açık çay</td></tr>` +
+        `<tr><td><b>Kuşluk (10:30)</b></td><td>1 Meyve (+ 1 Y.Tohum)</td><td>1 orta boy elma veya armut (kabuklu bütün meyve) + ${ex.nut ? '2 tam ceviz / 6–8 çiğ badem + ' : ''}1–2 su bardağı su (kola yerine!)</td></tr>` +
+        `<tr><td><b>Öğle (12:30 Kantin)</b></td><td>1 Süt + ${meatLunch} Et/Baklagil + 1 Sebze + ${breadSub} EYG + 1 Yağ</td><td>5–6 YK zeytinyağlı sebze veya etli kurubaklagil yemeği (susuz), 3 YK bulgur pilavı + 1 ince dilim tam buğday ekmeği, 1 kase yoğurt (veya 1,5 sb ayran), bol mevsim salatası</td></tr>` +
+        `<tr><td><b>İkindi (16:00)</b></td><td>1 Süt + 1 Meyve</td><td>1 su bardağı kefir veya tarçınlı yoğurt + 1 porsiyon taze mevsim meyvesi (bisküvi + kutu meyve suyu yerine!)</td></tr>` +
+        `<tr><td><b>Akşam (19:00 Ev)</b></td><td>${Math.max(2, meatDin + 1)} Et + 1–2 Sebze + ${Math.max(1, (ex.bread || 6) - 2 * breadSub)} EYG + 1–2 Yağ</td><td>90–120 g (3–4 köfte kadar) fırın/ızgara balık, tavuk veya az yağlı köfte, 6 YK zeytinyağlı sebze yemeği, 1 TK zeytinyağlı bol salata, 1–2 ince dilim tam buğday ekmeği (veya 1 kepçe çorba)</td></tr>` +
+        `<tr><td><b>Gece (21:30)</b></td><td>0–1 Meyve / Bitki Çayı</td><td>Cips ve kola yerine şekersiz ıhlamur/rezene veya değişim hakkına göre 1 küçük meyve + 1 bardak su</td></tr>` +
+      `</table>` +
+
+      `<h5>5. Yasaklar / Sınırlandırılacaklar, Beslenme Önerileri ve İzlem (M&amp;E)</h5>` +
+      `<div class="ds-cols">` +
+        `<div class="ds-list-dont"><b style="color:#991b1b">🚫 Kaçınılacaklar &amp; Sınırlandırılacaklar</b><ul>${dontList.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+        `<div class="ds-list-do"><b style="color:#166534">✅ Beslenme ve Yaşam Tarzı Önerileri</b><ul>${doList.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+      `</div>` +
+      `<div class="ds-ref-key"><b>🩺 NCP İzleme &amp; Ekip İletişimi Planı:</b> <b>2. Hafta:</b> Menü uyumu, sıvı şekerlerin kesilmesi ve bitkisel detoks/zerdeçal kapsüllerinin bırakıldığının kontrolü (hekime DILI bilgi notu iletildi) · <b>1. Ay:</b> Tartı, bel çevresi, 3 günlük tüketim kaydı, yürüyüş süresi · <b>3. Ay:</b> Kas kütlesi korunumu ve hekim kontrolünde AST/ALT/GGT, HbA1c, TG/HDL takibi.</div>` +
+    `</div>`;
+  }
+
+  // ==================== VAKA 2: İBRAHİM BEY (SİROZ + KLİNİK NÜTRİSYON FÖYÜ) ====================
+  const dTitle = (st.dietTitle || `${T.kcal || st.targetKcal} kcal, ${T.p} g Yüksek Proteinli, Ilımlı Sodyum Kısıtlı (≤2000 mg Na), 6 Öğün + Gece Ara Öğünlü Siroz & T2DM Diyeti`).replace(/</g, '&lt;');
+  const lesDesc = (st.lesFoods && st.lesFoods.length)
+    ? st.lesFoods.map(f => `${f.n} (${f.u})`).join(' + ')
+    : '1 su bardağı kefir/süt (200 mL) + 2 ince dilim tuzsuz tam buğday ekmeği + 4 YK tuzsuz lor (veya 1 şişe 200 mL 1,5 kcal/mL yüksek proteinli ONS)';
+
+  const dontList = pickedDonts.length ? pickedDonts.slice() : [
+    'Salamura, turşu, şalgam suyu, şarküteri, bulyon/hazır çorbalar, konserve gıdalar ve alkol kesinlikle tüketilmemeli; Na 131 mmol/L (seyrelme hiponatremisi) diye yemeklere ekstra tuz eklenmemelidir.',
+    'Hepatik ensefalopati korkusuyla protein (et/süt/yumurta) kısıtlanmamalı, 12 saati aşan gece açlığı bırakılmamalı ve laktüloz şurubu "tatlı, kan şekerimi yükseltir" yanılgısıyla kesilmemelidir.'
+  ];
+  dontList.push('Orta düzey asit ve koagülopati (INR 1,65 > 1,5) varlığında peritonit, asit kaçağı ve kanama riski nedeniyle PEG açılmamalı; çalışan GİS varken doğrudan TPN\'ye atlanmamalıdır.');
+
+  const doList = pickedDos.length ? pickedDos.slice() : [
+    'Kuru/ideal ağırlık (71,4–74 kg) üzerinden 30–35 kcal/kg enerji ve 1,2–1,5 g/kg/gün yüksek protein (süt/kefir, yumurta, balık, tavuk, bitkisel protein) 6 küçük öğüne ve geç akşam öğününe bölünerek verilmelidir.',
+    'Sodyum ≤2000 mg/gün (~5 g tuz) düzeyinde tutulup yemekler limon, sarımsak, kekik, nane, kimyon ile lezzetlendirilmeli; Na ≥125 mmol/L iken rutin sıvı kısıtlaması yapılmamalıdır.'
+  ];
+  doList.push('Hasta erken uyuyorsa gece ara öğünü/ONS uykudan uyandırmaya gerek kalmadan uyumadan hemen önce (21:00–21:30) verilmeli ve gecelik açlık <8–9 saat tutulmalıdır.');
+  if (st.customAdvice) doList.push('<b>Diyetisyen Özel Notu:</b> ' + st.customAdvice.replace(/</g, '&lt;'));
+
+  return `<div class="diet-sheet">` +
+    `<div class="diet-sheet-head">` +
+      `<div><div style="font-size:11px;font-weight:800;color:#b45309;letter-spacing:0.5px">BES317 · YETİŞKİNLERDE BESLENME TEDAVİSİ UYGULAMASI · YATAN HASTA ÇÖZÜM FÖYÜ</div>` +
+      `<h3>Vaka 2: İbrahim T. (58, E) — Dekompanse Siroz, Asit ve Klinik Nütrisyon Planı</h3></div>` +
+      `<div style="text-align:right;font-size:12px"><b>Hazırlayan:</b> <span class="sheet-stu-lbl">${stuLabel}</span><br><b>Tarih:</b> ${todayStr}</div>` +
+    `</div>` +
+
+    `<h5>1. Klinik Özet, Kuru Ağırlık, RFH-NPT / GLIM ve NCP PES Tanısı</h5>` +
+    `<div class="ds-meta-grid">` +
+      `<div class="ds-box"><b>Antropometri &amp; GLIM Malnütrisyon Tanısı:</b><br>Boy: 172 cm · Asitli Tartı: 84,0 kg (Orta asit %10 + iki taraflı ödem %5)<br>` +
+      `Baz (Kuru/İdeal) Ağırlık: <b>${st.calc.dryKg || '71,4'} kg</b> · Düzeltilmiş BKİ: <b>${st.calc.realBmi || '24,1'} kg/m²</b><br>` +
+      `<b>RFH-NPT &amp; GLIM:</b> Yüksek risk → Fenotipik (MUAC 21,5 cm &lt;5p, El kavrama 19 kg, NFPE kas erimesi) + Etiyolojik (&gt;1–2 hf &lt;%50 alım [%25 tepsi] + kronik hastalık inflamasyonu) = <b>Ağır Malnütrisyon + Sarkopeni</b>.</div>` +
+      `<div class="ds-box"><b>Biyokimya &amp; Yatak Ucu Bulguları (NCP-BD):</b><br>Albümin: 2,6 g/dL (sentez kaybı; tek başına beslenme göstergesi değildir), Na: 131 mmol/L (seyrelme hiponatremisi), INR: 1,65 (H), Fosfat: 2,4 mg/dL (L — Refeeding riski!), Glukoz: 134 mg/dL, Vit D: 12 ng/mL, Çinko: 54 µg/dL.<br>` +
+      `<i>GİS İzlemi:</i> 38 saattir kabız (emilmeyen disakkarit laktülozu şeker korkusuyla bırakmış → Evre 1 HE tetikleyicisi).</div>` +
+    `</div>` +
+    `<div class="ds-box"><b>NCP Beslenme Tanısı (PES):</b> Yetersiz oral protein-enerji alımı (P) — asite bağlı erken doyma, lezzetsiz katı sıfır tuzlu diyet ve refakatçinin yanlış yönlendirmeli protein kısıtlamasına bağlı olarak (E) — tepsinin yalnızca %25'ini tüketme, 13,5 saat gece açlığı, MUAC 21,5 cm ve el kavrama gücü 19 kg ile kanıtlanan (S).</div>` +
+
+    `<h5>2. Diyetin Tam Adı ve Enerji / Makro Besin Öğesi Hesaplamaları</h5>` +
+    `<div class="ds-box" style="background:#fffbeb;border-color:#fcd34d;margin-bottom:8px"><b>📋 Servis Diyet Order Adı:</b> ${dTitle}</div>` +
+    `<table class="ds-table">` +
+      `<tr><th>Parametre</th><th>Senin Hesabın / Diyet Planın</th><th>ESPEN / EASL &amp; BES317 Referans Çözümü</th></tr>` +
+      `<tr><td><b>Baz Ağırlık &amp; Enerji</b></td><td>Baz: <b>${st.calc.dryKg || '71,4'} kg</b> → Hedef: <b>${st.targetKcal} kcal/gün</b> (Tablo: <b>${T.kcal} kcal</b>)</td><td>71,4 kg kuru (veya 71–74 kg ideal) × 30–35 kcal/kg = <b>2140–2500 kcal/gün</b></td></tr>` +
+      `<tr><td><b>Protein (HE Dahil!)</b></td><td>Hedef: <b>${st.calc.prot || st.targetProt} g</b> · Tablo: <b>${T.p} g/gün (%${T.pP} · ${fix(T.p / 71.4, 2)} g/kg)</b></td><td><b>1,2–1,5 g/kg/gün (86–107 g/gün)</b> — Ensefalopatide dahi kısıtlanmaz!</td></tr>` +
+      `<tr><td><b>Karbonhidrat &amp; Yağ</b></td><td>CHO: <b>${T.cho} g (%${T.pCho})</b> · Yağ: <b>${T.f} g (%${T.pF})</b></td><td>CHO %50–60 (T2DM uyumlu kompleks CHO) · Yağ %25–30</td></tr>` +
+      `<tr><td><b>Sodyum ve Sıvı</b></td><td><b>≤2000 mg Na/gün (~5 g tuz)</b> · Na 131 (≥125) → Su kısıtlanmaz</td><td>80 mmol/gün (~2000 mg Na); limon/baharatla lezzetlendirme; sıvı kısıtı yalnızca Na &lt;120–125 mmol/L ise</td></tr>` +
+    `</table>` +
+
+    `<h5>3. Günlük Besin Değişim Tablosu (BES317 7 Grup Standardı)</h5>` +
+    `<table class="ds-table">` +
+      `<tr><th>Besin Değişim Grubu</th><th>Değişim Sayısı</th><th>CHO (g)</th><th>Protein (g)</th><th>Yağ (g)</th><th>Enerji (kcal)</th></tr>` +
+      exRowsHtml +
+    `</table>` +
+    `<div class="ds-ref-key"><b>📌 BES317 Referans Siroz Değişim Dağılımı (~2125 kcal / 88 g Protein):</b> Süt 3, Et 7, EYG 12, Sebze 2, Meyve 4, Yağ 4, Yağlı Tohum 0 → <b>2125 kcal</b> (CHO 279 g [%53], Protein 88 g [1,23 g/kg · %17], Yağ 73 g [%31]).</div>` +
+
+    `<h5>4. Öğünlere Göre Küçük Hacimli 6 Öğün Servis Menüsü + Saat 22:00 Gece Öğünü</h5>` +
+    `<table class="ds-table">` +
+      `<tr><th>Öğün &amp; Saat</th><th>Değişim Özeti</th><th>Küçük Hacimli, Yüksek Proteinli &amp; ≤2000 mg Na Menü İçeriği</th></tr>` +
+      `<tr><td><b>Sabah (08:00)</b></td><td>1 Süt + 2 Et + 2 EYG + 1 Yağ</td><td>1 haşlanmış yumurta + 30 g tuzsuz/az tuzlu beyaz peynir (veya 4 YK tuzsuz lor), 1 çay bardağı süt, 1 TK zeytinyağı + kekikli domates, 2 ince dilim tuzsuz tam buğday ekmeği</td></tr>` +
+      `<tr><td><b>Kuşluk (10:30)</b></td><td>1 Meyve + 1 EYG</td><td>1 küçük muz veya fırın elma + 2 yemek kaşığı yulaf / 2 adet tuzsuz etimek</td></tr>` +
+      `<tr><td><b>Öğle (12:30)</b></td><td>2–3 Et + 1 Sebze + 3 EYG + 1 Yağ</td><td>90 g fırın/haşlama limonlu-kekikli tavuk veya balık, 4 YK zeytinyağlı sebze yemeği, 4 YK bulgur pilavı + 1 ince dilim tuzsuz tam buğday ekmeği (öğün içi aşırı sıvı almadan)</td></tr>` +
+      `<tr><td><b>İkindi (15:30)</b></td><td>1 Süt + 1 Meyve + 1 EYG</td><td>1 kase az yağlı yoğurt + 1 porsiyon taze meyve + 1 ince dilim tuzsuz tam buğday ekmeği / galeta</td></tr>` +
+      `<tr><td><b>Akşam (18:30)</b></td><td>2 Et + 1 Sebze + 3 EYG + 1–2 Yağ</td><td>1 kase mercimek/yayla çorbası + 60 g yumuşak fırın köfte veya kıymalı sebze/baklagil yemeği, 3 YK bulgur/makarna, 1 ince dilim tuzsuz ekmek, limonlu salata</td></tr>` +
+      `<tr><td><b>Gece Ara Öğünü (21:30–22:00)</b></td><td>CHO 30–50g + P ≥12–18g (≤350 mg Na)</td><td><b>Seçtiğin Gece Öğünü:</b> ${lesDesc} <i>(Gece glukoneogenezini ve kas yıkımını durdurur!)</i></td></tr>` +
+    `</table>` +
+
+    `<h5>5. Yasaklar / Sınırlandırılacaklar, Öneriler ve Klinik Nütrisyon (EN &amp; Takip) Protokolü</h5>` +
+    `<div class="ds-cols">` +
+      `<div class="ds-list-dont"><b style="color:#991b1b">🚫 Kaçınılacaklar &amp; Klinik Tuzaklar</b><ul>${dontList.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+      `<div class="ds-list-do"><b style="color:#166534">✅ Yatak Başı Beslenme Önerileri</b><ul>${doList.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+    `</div>` +
+    `<div class="ds-ref-key"><b>🩺 Siroz Klinik Nütrisyon (EN Başlama ve Takip) Protokolü (ESPEN Öneri 62–64):</b><br>` +
+    `1) <b>Erişim Yolu:</b> 48. saatte oral + ONS alımı &lt;%50 (%35) kaldığında çalışan GİS varken PN'ye geçilmez; <b>kanamasız Evre 1 özofagus varisi ince çaplı (8–10 Fr) NG tüp için kontrendikasyon değildir</b> (orta asit + INR 1,65 &gt; 1,5 nedeniyle <b>PEG kontrendikedir</b>).<br>` +
+    `2) <b>Ürün &amp; Refeeding Önlemi:</b> Sıvı/asit yükünü artırmamak için <b>≥1,5 kcal/mL yüksek proteinli, düşük sodyumlu standart polimerik formül</b> seçilir (yalnızca dirençli aşikar HE'de BCAA formülü). Sınırda düşük fosfat (2,4 mg/dL) ve ağır malnütrisyon nedeniyle beslenme öncesi <b>Tiamin (B1)</b> verilir, düşük hızda kademeli başlanır ve ilk 72 saatte <b>Fosfat (P), Potasyum (K), Magnezyum (Mg) ve kan şekeri</b> yakından izlenir.<br>` +
+    `3) <b>Uygulama &amp; Günlük İzlem:</b> Yatak başı <b>30–45°</b> tutulur, ilaçlar mamaya karıştırılmadan önce/sonra <b>30 mL suyla</b> tüp yıkanır; günlük oral+EN toplam alım, karın çevresi/asit ağırlığı, laktüloz uyumuyla <b>günde 2–3 yumuşak dışkılama</b> ve HE bilinci takip edilir.</div>` +
+  `</div>`;
+}
+
 function openReportCard() {
   const st = G();
   const ov = $('modal-overlay'), body = $('modal-body');
   $('modal-win').classList.add('wide');
-  $('modal-title').innerHTML = '<span>📊</span><h4>Klinik Geri Bildirim Karnesi &amp; Öğretmen Cevap Anahtarı</h4>';
+  $('modal-title').innerHTML = '<span>📋</span><h4>BES317 Vaka Çözüm Föyü (A4 Diyet Planı PDF) &amp; Klinik Performans Karnesi</h4>';
   body.innerHTML = ''; body.scrollTop = 0;
   ov.classList.add('active');
 
   let checklist = [], rubric = [], autoGood = [], autoMiss = [], discNote = '';
+  const isMasld = curCase === 'masld';
+  const seqText = st.actionLog.length ? st.actionLog.map(id => STATION_LABELS[id] || id).join(' → ') : '—';
 
-  if (curCase === 'masld') {
-    // Autonomous awareness audit for Ayşe Hanım (NAFLD/MASLD)
-    if (st.visited.folder) autoGood.push('Yönlendirme beklemeden <b>📁 Hasta Dosyası ve 24s Besin Tüketim Kaydı</b> formunu inceledin.');
-    else autoMiss.push('<b>📁 Hasta Dosyası ve 24s Tüketim Kaydını</b> açmadan karar verdin!');
+  // First-Step & Clinical Order Evaluation
+  const greetStation = isMasld ? 'interview' : 'wife';
+  const docStation = isMasld ? 'folder' : 'chart';
+  if (!st.rushedBeforeGreet && (st.actionLog[0] === greetStation || st.actionLog[0] === docStation)) {
+    autoGood.push(`<b>Doğru İlk Adım &amp; Klinik Sıra:</b> Odaya girdiğinde numaralı yönlendirme olmadan önce tanışma/dosya incelemesiyle başladın (${seqText}).`);
+  } else if (st.rushedBeforeGreet && st.recoveredGreet) {
+    autoGood.push('Önce doğrudan ölçüme yöneldin ancak hastanın/refakatçinin tepkisini fark edip hemen görüşmeye dönerek iletişimi toparladın.');
+  } else if (st.rushedBeforeGreet) {
+    autoMiss.push('Hastayla tanışıp öyküsünü dinlemeden doğrudan antropometrik ölçüme geçtin (hasta güveni düştü).');
+  }
+
+  // Rapport / Trust Evaluation
+  if (st.icebreaker === 'empathetic') {
+    autoGood.push(`<b>Empatik İlk Temas:</b> Yargılamayan açılış cümlenle yüksek hasta güveni (<b>${st.trust}/100</b>) kurdun; hasta çekindiği detayları saklamadan paylaştı.`);
+  } else if (st.icebreaker === 'judgmental' && st.trustRepaired) {
+    autoMiss.push('İlk temasta yargılayıcı/suçlayıcı başladın (hasta başlangıçta bilgi gizledi), sonrasında empati kurarak güveni onardın.');
+  } else if (st.icebreaker === 'judgmental') {
+    autoMiss.push(`İlk temasta yargılayıcı/otoriter dil kullandın (Hasta Güveni: <b>${st.trust}/100</b>); bu yaklaşım kritik öykü bilgilerinin gizlenmesine yol açar!`);
+  }
+
+  if (isMasld) {
+    if (st.visited.folder) autoGood.push('Yönlendirme beklemeden <b>📁 Poliklinik Sevk Fişi ve 24s Ön Formu</b> inceledin.');
+    else autoMiss.push('<b>📁 Poliklinik Sevk Fişini</b> açmadan karar verdin!');
 
     if (st.done.computer) autoGood.push('Yönlendirme beklemeden <b>💻 HBYS Biyokimya</b> ekranını açıp TG (240), HbA1c (%6,8) ve ALT/AST/GGT bulgularını beslenmeyle ilişkilendirdin.');
     else autoMiss.push('<b>💻 HBYS Biyokimya</b> ekranını incelemeden seansı kapattın (−8 itibar)!');
 
     if (st.done.phone && st.firstTry.ay_7_3 && st.firstTry.ay_7_3.ok) {
-      autoGood.push('Dışarıdan uyarı almadan <b>📲 Poliklinik Telefonu</b>ndan hastanın gizlediği bitkisel detoks/zerdeçal kapsüllerini ve TBT planını hekime bildirdin.');
+      autoGood.push('Dışarıdan uyarı almadan <b>📲 Dahili Telefon</b>dan hastanın gizlediği bitkisel detoks/zerdeçal kapsüllerini ve TBT planını hekime bildirdin.');
     } else if (!st.done.phone) {
-      autoMiss.push('Hastanın hekimden gizlediği 1 aylık bitkisel detoks + zerdeçal kapsülü kullanımını <b>📲 Poliklinik Telefonu</b> üzerinden hekime bildirmedin (−8 itibar).');
+      autoMiss.push('Hastanın hekimden gizlediği 1 aylık bitkisel detoks + zerdeçal kapsülü kullanımını <b>📲 Dahili Telefon</b> üzerinden hekime bildirmedin (−8 itibar).');
     } else {
       autoMiss.push('Hekime geri bildirim notunda ilk denemede hata yaptın, ipucuyla düzelttin.');
     }
 
-    ['supp', 'canteen', 'drinks', 'family_press'].forEach(qid => {
+    ['supp', 'canteen', 'drinks', 'alc', 'family_press', 'walk'].forEach(qid => {
       const qObj = AYSE_IV.find(x => x.id === qid);
-      if (st.asked.includes(qid)) autoGood.push('Görüşmede <b>' + qObj.label + '</b> başlığını kendin sorguladın.');
-      else autoMiss.push('Görüşmede <b>' + qObj.label + '</b> sorusunu sormadın.');
+      if (st.asked.includes(qid)) autoGood.push('Serbest anamnezde kendi cümlenle <b>' + qObj.label + '</b> başlığını sorguladın.');
+      else autoMiss.push('Serbest anamnezde <b>' + qObj.label + '</b> konusunu hiç sormadın!');
     });
 
     const T = calcExTotals(st.ex);
     const ex = st.ex;
 
     checklist = [
+      { t: 'Empatik ilk temas & güven kuruldu', s: statusOfTask(st, 'ay_ice', 'interview') },
       { t: 'BKİ ve kilo hedefi doğru kuruldu', s: statusOfTask(st, 'ay_3_1_2', 'scale') },
       { t: 'Klasik enerji ve protein planlandı', s: statusOfTask(st, 'ay_4_1_4', 'scale') },
       { t: 'Biyokimya (TG/HbA1c/ALT) yorumlandı', s: statusOfTask(st, 'ay_hbys_bd', 'computer') },
       { t: 'Değişim tablosu hedef enerjiyle uyumlu', s: statusOfTask(st, 'ay_6_ex', 'plate') },
-      { t: 'Ev ölçülü 6 öğün menü kuruldu', s: statusOfTask(st, 'ay_6_menu', 'plate') },
+      { t: 'Ev ölçülü menü & Diyet Adı/İlkeleri', s: combineStatus(statusOfTask(st, 'ay_6_menu', 'plate'), statusOfTask(st, 'ay_diet_rx', 'plate')) },
       { t: 'Şekerli içecek, UPF ve takviye kesildi', s: statusOfTask(st, 'ay_1_3_7', 'interview') },
-      { t: 'NCP PES cümlesi ve izlem doğru', s: (statusOfTask(st, 'ay_5_1', 'archive') === 'pass' && statusOfTask(st, 'ay_8_izlem', 'archive') === 'pass') ? 'pass' : 'retry' },
-      { t: 'Gizli bitkisel takviye hekime bildirildi', s: statusOfTask(st, 'ay_7_3', 'phone') }
+      { t: 'NCP PES cümlesi ve izlem doğru', s: combineStatus(statusOfTask(st, 'ay_5_1', 'archive'), statusOfTask(st, 'ay_8_izlem', 'archive')) },
+      { t: 'Gizli bitkisel takviye hekime bildirildi', s: statusOfTask(st, 'ay_7_3', 'phone') },
+      { t: 'Kapanış nöbet günü kantin itirazı çözüldü', s: st.firstTry.ay_obj ? (st.firstTry.ay_obj.ok ? 'pass' : 'fail') : 'fail' }
     ];
 
     rubric = [
       {
-        title: '1 · NCP Değerlendirme (Öykü, Beslenme Danışmanlığı ve Gizli Takviye)',
-        s: (statusOfTask(st, 'ay_1_1', 'interview') === 'pass' && statusOfTask(st, 'ay_1_3_7', 'interview') === 'pass') ? 'pass' : 'retry',
-        you: `Sorduğun sorular: ${st.asked.map(id => AYSE_IV.find(x => x.id === id).label).join(', ') || '—'}<br>İlk deneme danışmanlık: ${st.firstTry.ay_1_3_7 ? st.firstTry.ay_1_3_7.val : '—'}`,
-        key: '<b>Beklenen:</b> Damgalayıcı dil ve katı "yasak listesi" kullanılmaz. İçeriği belirsiz bitkisel detoks kapsülü ve konsantre zerdeçal ekstresi karaciğer hasarı (DILI) riski nedeniyle hemen bıraktırılır; kantin alternatifleri ve sıvı şeker tetikleyicileri sorgulanır.'
+        title: '1 · İlk Temas, Serbest Anamnez ve Beslenme Danışmanlığı',
+        s: combineStatus(statusOfTask(st, 'ay_1_1', 'interview'), statusOfTask(st, 'ay_1_3_7', 'interview')),
+        you: `İlk temas güveni: <b>${st.trust}/100</b> · Kendi sorduğun başlıklar (${st.asked.length}): ${st.asked.map(id => AYSE_IV.find(x => x.id === id).label).join('; ') || '—'}`,
+        key: '<b>Beklenen:</b> Empatik girişle güven kurulur; hazır buton olmadan sıvı şeker, kantin olanakları, alkol ve reçetesiz bitkisel detoks/zerdeçal kapsülleri sorgulanıp DILI riski nedeniyle hemen bıraktırılır.'
       },
       {
         title: '2 · Biyokimya Yorumu (NCP-BD: ALT/AST, HbA1c, Trigliserit/HDL)',
@@ -3138,73 +4025,75 @@ function openReportCard() {
       },
       {
         title: '3 · Antropometri ve Klasik Enerji / Makro Hesabı',
-        s: (statusOfTask(st, 'ay_3_1_2', 'scale') === 'pass' && statusOfTask(st, 'ay_4_1_4', 'scale') === 'pass') ? 'pass' : 'retry',
+        s: combineStatus(statusOfTask(st, 'ay_3_1_2', 'scale'), statusOfTask(st, 'ay_4_1_4', 'scale')),
         you: (st.saved.ay_3_1_2 || '—') + '<br>' + (st.saved.ay_4_1_4 || '—'),
         key: '<b>Kabul Edilen Klasik Yaklaşımlar:</b> BKİ = <b>33,4 kg/m²</b>; 7 ayda <b>%5–10 (4,6–9,2 kg)</b> kayıp hedefi. İdeal ağırlık (66,1 kg), düzeltilmiş ağırlık (72,6 kg) veya fiili ağırlıkla Mifflin/Harris–Benedict üzerinden −500/750 kcal açıkla <b>1200–1650 kcal/gün</b> ve <b>55–95 g protein</b>.'
       },
       {
-        title: '4 · Hassas Değişim Tablosu ve Ev Ölçülü Menü Planı (NCP-I)',
-        s: (statusOfTask(st, 'ay_6_ex', 'plate') === 'pass' && statusOfTask(st, 'ay_6_menu', 'plate') === 'pass') ? 'pass' : 'retry',
-        you: `Hedefin: <b>${st.targetKcal} kcal</b> · Kurduğun tablo: Süt ${ex.milk}, Et ${ex.meat}, EYG ${ex.bread}, Sebze ${ex.veg}, Meyve ${ex.fruit}, Yağ ${ex.fat}, Y.Tohum ${ex.nut||0} → <b>${T.kcal} kcal</b> (CHO ${T.cho}g [%${T.pCho}], P ${T.p}g [%${T.pP}], Yağ ${T.f}g [%${T.pF}])`,
-        key: '<b>Beklenen:</b> Değişim tablosunun öğrencinin kendi belirlediği hedef enerjiyi (±85 kcal) ve BES317 makro oranlarını (CHO %45–60, P %12–22, Yağ %20–35) tam tutturması; menüde simit/kola/pilav+beyaz ekmek/gece cipsinin Akdeniz tipi ev ölçülü öğünlerle değiştirilmesi.'
+        title: '4 · Diyetin Adı, Değişim Tablosu, Menü ve Yasak/Öneriler (NCP-I)',
+        s: combineStatus(combineStatus(statusOfTask(st, 'ay_6_ex', 'plate'), statusOfTask(st, 'ay_6_menu', 'plate')), statusOfTask(st, 'ay_diet_rx', 'plate')),
+        you: `<b>Diyet Adı:</b> ${(st.dietTitle || '—').replace(/</g, '&lt;')}<br>Tablo: Süt ${ex.milk}, Et ${ex.meat}, EYG ${ex.bread}, Sebze ${ex.veg}, Meyve ${ex.fruit}, Yağ ${ex.fat}, Y.Tohum ${ex.nut||0} → <b>${T.kcal} kcal</b> (CHO ${T.cho}g [%${T.pCho}], P ${T.p}g [%${T.pP}], Yağ ${T.f}g [%${T.pF}])`,
+        key: '<b>Beklenen:</b> Değişim tablosunun öğrencinin hedef enerjisini (±85 kcal) ve makro oranlarını tutturması; diyet adının enerji + Akdeniz/düşük basit şeker ilkesini içermesi ve vezne nöbeti günü için taşınabilir sandviç / kepekli tost+ayran eşdeğeri üretilmesi.'
       },
       {
         title: '5 · PES Beslenme Tanısı, SMART Hedefler, İzlem ve Hekim Notu',
-        s: (statusOfTask(st, 'ay_5_1', 'archive') === 'pass' && statusOfTask(st, 'ay_8_izlem', 'archive') === 'pass') ? 'pass' : 'retry',
+        s: combineStatus(statusOfTask(st, 'ay_5_1', 'archive'), statusOfTask(st, 'ay_8_izlem', 'archive')),
         you: `PES: ${st.firstTry.ay_5_1 && st.firstTry.ay_5_1.ok ? 'Doğru' : 'İpucuyla'} · İzlem: ${st.firstTry.ay_8_izlem && st.firstTry.ay_8_izlem.ok ? 'Doğru' : 'İpucuyla'} · Hekim bildirimi: ${st.done.phone ? 'Yapıldı' : 'Yapılmadı'}`,
         key: '<b>NCP:</b> PES\'te tıbbi tanı yazılmaz; 2 hf → 1 ay → 3 ay beslenme/antropometri/biyokimya izlemi kurulur ve hastanın doktordan gizlediği detoks/zerdeçal kapsülleri yönlendiren hekime bildirilir.'
       }
     ];
 
-    discNote = '<b>📘 BES317 Pratik Özeti:</b> Karaciğer yağlanmasında (NAFLD/MASLD) diyetisyenin temel odağı tıbbi evreleme değil; <b>NCP değerlendirmesi, gizli bitkisel/takviye ve şekerli içecek yükünü yakalama, gerçekçi enerji açığıyla (%5–10 kayıp) kas koruyucu değişim tablosu ve sürdürülebilir Akdeniz menüsü</b> oluşturmaktır.';
+    discNote = '<b>📘 Ders Çıktısı Notu:</b> Üstteki <b>"📋 Diyet Planım &amp; Vaka Çözüm Föyü"</b> sekmesinden kendi hesaplarını, değişim tablonu, menünü ve yasak/önerilerini içeren tam ders çözüm föyünü A4 PDF olarak indirebilirsin.';
   } else {
-    // Autonomous awareness audit for Bedside Cirrhosis (İbrahim Bey)
-    if (st.done.chart) autoGood.push('Yönlendirme beklemeden <b>📋 Beslenme &amp; GİS Çizelgesini</b> inceleyip %25 tepsi tüketimini ve 38 saatlik kabızlık/laktüloz yanılgısını yakaladın.');
+    if (st.done.chart) autoGood.push('Yönlendirme beklemeden <b>📋 Yatak Ucu Çizelgesini</b> inceleyip %25 tepsi tüketimini ve 38 saatlik kabızlık/laktüloz yanılgısını yakaladın.');
     else autoMiss.push('Yatak ucundaki <b>📋 Beslenme &amp; GİS Çizelgesini</b> açmadın; %25 tepsi tüketimi ve kabızlık ipucunu kaçırdın (−8 itibar)!');
 
-    if (st.visited.ivpole) autoGood.push('<b>📋 Siroz Beslenme ve Asit Referans Kartını</b> kontrol ettin.');
-    else autoMiss.push('Odadaki <b>📋 Siroz Beslenme &amp; Asit Referans Kartına</b> bakmadın.');
+    if (st.visited.ivpole) autoGood.push('<b>📋 Siroz Beslenme ve Klinik Nütrisyon Referans Kartını</b> kontrol ettin.');
+    else autoMiss.push('Odadaki <b>📋 Siroz Referans Kartına</b> bakmadın.');
 
     if (st.done.cow_hbys) autoGood.push('Yönlendirme beklemeden <b>💻 Biyokimya Ekranında</b> albümin yanılgısını ve seyrelme hiponatremisinde (Na 131) tuz eklememe kuralını doğruladın.');
     else autoMiss.push('<b>💻 Biyokimya Ekranını</b> tamamlamadan viziti bitirdin (−8 itibar)!');
 
-    if (st.firstTry.sr_bd1 && st.firstTry.sr_bd1.ok) autoGood.push('Tartıdaki asitli 84 kg tuzağına düşmeden <b>kuru veya ideal ağırlığı (71–74 kg)</b> ilk denemede doğru belirledin.');
-    else autoMiss.push('Baz ağırlık hesabında ilk denemede hata yaptın (asitli 84 kg doğrudan kullanılmaz).');
+    ['meat_cut', 'night_fast', 'lactulose', 'satiety', 'muscle'].forEach(qid => {
+      const qObj = SIROZ_IV.find(x => x.id === qid);
+      if (st.asked.includes(qid)) autoGood.push('Serbest anamnezde kendi cümlenle <b>' + qObj.label + '</b> başlığını sorguladın.');
+      else autoMiss.push('Serbest anamnezde <b>' + qObj.label + '</b> konusunu sormadın!');
+    });
 
     const T = calcExTotals(st.ex);
     const ex = st.ex;
 
     checklist = [
+      { t: 'Empatik ilk temas & HE protein eğitimi', s: combineStatus(statusOfTask(st, 'sr_ice', 'wife'), statusOfTask(st, 'sr_iv1', 'wife')) },
       { t: 'Kuru/ideal ağırlık (71–74 kg) seçildi', s: statusOfTask(st, 'sr_bd1', 'bedside') },
       { t: 'RFH-NPT & GLIM ağır malnütrisyon tanısı', s: statusOfTask(st, 'sr_glim', 'bedside') },
-      { t: 'HE\'de protein kısıtlaması reddedildi', s: statusOfTask(st, 'sr_iv1', 'wife') },
       { t: '%25 tüketim & kabızlık ipucu yakalandı', s: statusOfTask(st, 'sr_ch1', 'chart') },
       { t: 'Yüksek protein (1,2–1,5 g/kg) planlandı', s: statusOfTask(st, 'sr_bd2', 'bedside') },
-      { t: 'Siroz değişim tablosu & 22:00 gece öğünü', s: combineStatus(statusOfTask(st, 'sr_ex', 'tray'), statusOfTask(st, 'sr_les', 'tray')) },
+      { t: 'Değişim, 22:00 öğünü & Diyet Adı/İlkeleri', s: combineStatus(combineStatus(statusOfTask(st, 'sr_ex', 'tray'), statusOfTask(st, 'sr_les', 'tray')), statusOfTask(st, 'sr_diet_rx', 'tray')) },
       { t: 'Albümin & Na 131 tuzakları doğru okundu', s: statusOfTask(st, 'sr_hb1', 'cow_hbys') },
       { t: 'PES ve yeni servis diyet order\'ı doğru', s: combineStatus(statusOfTask(st, 'sr_or1', 'cow_order'), statusOfTask(st, 'sr_or2', 'cow_order')) },
       { t: 'EN yolu: Kanamasız variste NG / Asitte PEG yok', s: statusOfTask(st, 'sr_en_route', 'cow_order') },
-      { t: 'EN ürün (1,5 kcal/mL), Refeeding & takip', s: statusOfTask(st, 'sr_en_follow', 'cow_order') }
+      { t: 'EN ürün (1,5 kcal/mL), Refeeding & kapanış', s: combineStatus(statusOfTask(st, 'sr_en_follow', 'cow_order'), st.firstTry.sr_obj ? (st.firstTry.sr_obj.ok ? 'pass' : 'fail') : 'fail') }
     ];
 
     rubric = [
       {
-        title: '1 · Hasta & Refakatçi Eğitimi: Ensefalopatide Protein Kısıtlaması Yanılgısı',
-        s: statusOfTask(st, 'sr_iv1', 'wife'),
-        you: st.firstTry.sr_iv1 ? st.firstTry.sr_iv1.val : '—',
-        key: '<b>ESPEN / EASL Anahtarı:</b> Hepatik ensefalopatide protein kısıtlanmaz (<code>1,2–1,5 g/kg/gün</code>). İskelet kası amonyağı temizleyen yedek dokudur; proteini kesmek ve 13,5 saat gece aç bırakmak kas yıkımını hızlandırır.'
+        title: '1 · İlk Temas, Serbest Anamnez ve Ensefalopatide Protein Eğitimi',
+        s: combineStatus(statusOfTask(st, 'sr_ice', 'wife'), statusOfTask(st, 'sr_iv1', 'wife')),
+        you: `İlk temas güveni: <b>${st.trust}/100</b> · Kendi sorduğun başlıklar (${st.asked.length}): ${st.asked.map(id => SIROZ_IV.find(x => x.id === id).label).join('; ') || '—'}`,
+        key: '<b>ESPEN / EASL Anahtarı:</b> Refakatçi suçlanmadan güven kurulur; protein ayıklama, 13,5s gece açlığı ve tatlı laktülozu bırakma yanılgısı ortaya çıkarılır. HE\'de protein kısıtlanmaz (<code>1,2–1,5 g/kg/gün</code>).'
       },
       {
         title: '2 · Kuru / İdeal Ağırlık, Enerji-Protein ve RFH-NPT / GLIM Malnütrisyon Tanısı',
         s: combineStatus(combineStatus(statusOfTask(st, 'sr_bd1', 'bedside'), statusOfTask(st, 'sr_bd2', 'bedside')), statusOfTask(st, 'sr_glim', 'bedside')),
         you: (st.saved.sr_bd1 || '—') + '<br>' + (st.saved.sr_bd2 || '—') + '<br>RFH-NPT &amp; GLIM: ' + (st.firstTry.sr_glim ? (st.firstTry.sr_glim.ok ? 'İlk denemede doğru' : 'İpucuyla düzeltildi') : '—'),
-        key: '<b>Beklenen:</b> 84,0 kg\'dan %15 sıvı düşülerek <b>71,4 kg kuru ağırlık</b> (veya <b>71–74 kg ideal ağırlık</b>) baz alınır; enerji <b>30–35 kcal/kg (~2100–2500 kcal)</b>, protein <b>1,2–1,5 g/kg (~86–110 g/gün)</b>. Sıvı tutulumunu hesaba katan <b>RFH-NPT</b> ile tarama yapılır; tartı BKİ\'si ve albümin tuzağına düşmeden sıvıdan bağımsız kas kaybı (<b>MUAC 21,5 cm, el kavrama 19 kg</b>) + <b>&lt;%50 alım ve kronik inflamasyon</b> eşleştirilerek GLIM Ağır Malnütrisyon tanısı konur.'
+        key: '<b>Beklenen:</b> 84,0 kg\'dan %15 sıvı düşülerek <b>71,4 kg kuru ağırlık</b> (veya <b>71–74 kg ideal ağırlık</b>) baz alınır; enerji <b>30–35 kcal/kg (~2100–2500 kcal)</b>, protein <b>1,2–1,5 g/kg (~86–110 g/gün)</b>. RFH-NPT + sıvıdan bağımsız kas kaybı (MUAC 21,5 cm, el kavrama 19 kg) + &lt;%50 alım ve inflamasyon ile GLIM Ağır Malnütrisyon konur.'
       },
       {
-        title: '3 · Siroz Değişim Tablosu ve Saat 22:00 Gece Ara Öğünü (NCP-I)',
-        s: combineStatus(statusOfTask(st, 'sr_ex', 'tray'), statusOfTask(st, 'sr_les', 'tray')),
-        you: `Hedefin: <b>${st.targetKcal} kcal</b> · Değişim: Süt ${ex.milk}, Et ${ex.meat}, EYG ${ex.bread}, Sebze ${ex.veg}, Meyve ${ex.fruit}, Yağ ${ex.fat}, Y.Tohum ${ex.nut||0} → <b>${T.kcal} kcal, ${T.p}g P</b><br>22:00 Gece Öğünü: ${st.saved.sr_les || '—'}`,
-        key: '<b>Beklenen:</b> Değişim tablosunun hedef enerjiyi (±95 kcal) ve yüksek proteini (≥82 g) sağlaması; ayrıca gece glukoneogenezini/kas yıkımını durdurmak için saat 22:00\'ye CHO + protein içeren düşük sodyumlu (≤350 mg Na) ara öğün veya ONS eklenmesi.'
+        title: '3 · Siroz Diyet Adı, Değişim Tablosu, 22:00 Gece Öğünü ve Yasak/Öneriler',
+        s: combineStatus(combineStatus(statusOfTask(st, 'sr_ex', 'tray'), statusOfTask(st, 'sr_les', 'tray')), statusOfTask(st, 'sr_diet_rx', 'tray')),
+        you: `<b>Diyet Adı:</b> ${(st.dietTitle || '—').replace(/</g, '&lt;')}<br>Değişim: Süt ${ex.milk}, Et ${ex.meat}, EYG ${ex.bread}, Sebze ${ex.veg}, Meyve ${ex.fruit}, Yağ ${ex.fat}, Y.Tohum ${ex.nut||0} → <b>${T.kcal} kcal, ${T.p}g P</b><br>22:00 Öğünü: ${st.saved.sr_les || '—'}`,
+        key: '<b>Beklenen:</b> Yüksek proteinli, ≤2000 mg Na ılımlı kısıtlı 6 öğün + uyumadan hemen önce (21:00–22:00) CHO + protein içeren gece ara öğünü/ONS ile gece açlığının &lt;8–9 saatte tutulması.'
       },
       {
         title: '4 · Yatak Ucu Çizelgesi ve Biyokimya Tuzakları (Albümin & Sodyum 131)',
@@ -3213,35 +4102,27 @@ function openReportCard() {
         key: '<b>Beklenen:</b> Tepsinin %25 yenmesi ve 38s kabızlık/laktüloz yanılgısı yakalanır. Albümin (2,6) tek başına beslenme göstergesi değildir; Na 131 seyrelme hiponatremisinde yemeğe ekstra tuz eklenmez (≤2000 mg Na sürer), Na ≥125 iken su kısıtlanmaz.'
       },
       {
-        title: '5 · PES Beslenme Tanısı ve İlk Basamak Hastane Diyet / ONS Order\'ı',
-        s: combineStatus(statusOfTask(st, 'sr_or1', 'cow_order'), statusOfTask(st, 'sr_or2', 'cow_order')),
-        you: `PES: ${st.firstTry.sr_or2 ? (st.firstTry.sr_or2.ok ? 'Doğru' : 'İpucuyla') : '—'} · Order: ${st.firstTry.sr_or1 ? (st.firstTry.sr_or1.ok ? 'Doğru' : 'İpucuyla') : '—'}`,
-        key: '<b>Beklenen:</b> 40 g düşük proteinli sıfır tuzlu order iptal edilip; yüksek proteinli (86–110 g), ≤2000 mg Na (baharat/limonla lezzetlendirilmiş), 6 öğün + 22:00 gece öğünü ve oral tüketim &lt;%60 kalırsa ONS basamağı tanımlanır.'
-      },
-      {
-        title: '6 · Klinik Nütrisyon: EN Başlama (Varis & Asit/INR Kuralları), Ürün Seçimi ve Takip',
-        s: combineStatus(statusOfTask(st, 'sr_en_route', 'cow_order'), statusOfTask(st, 'sr_en_follow', 'cow_order')),
-        you: `EN Yolu (48. saat): ${st.firstTry.sr_en_route ? st.firstTry.sr_en_route.val : '—'}<br>Ürün &amp; Takip: ${st.firstTry.sr_en_follow ? st.firstTry.sr_en_follow.val : '—'}`,
-        key: '<b>ESPEN Klinik Nütrisyon Anahtarı:</b> Oral + ONS ile alım yetersiz kaldığında (&lt;%50–60) çalışan GİS varken TPN\'ye atlanmaz; <b>kanamasız özofagus varisi ince çaplı NG tüpe engel değildir</b> (ESPEN Öneri 62–63), ancak <b>asit ve INR &gt;1,5 varlığında PEG kontrendikedir</b> (ESPEN Öneri 64). Asit nedeniyle <b>≥1,5 kcal/mL</b> yüksek proteinli düşük sodyumlu polimerik ürün seçilir (dirençli HE\'de BCAA); beslenme öncesi <b>Tiamin (B1)</b> + kademeli hız + <b>P, K, Mg, kan şekeri</b> (Refeeding), <b>30–45° yatak başı</b>, ayrı 30 mL su yıkaması ve <b>günde 2–3 yumuşak dışkılama / HE</b> izlenir.'
+        title: '5 · PES Tanısı, Servis Order\'ı ve Klinik Nütrisyon (EN Varis/Asit & Takip)',
+        s: combineStatus(combineStatus(statusOfTask(st, 'sr_or1', 'cow_order'), statusOfTask(st, 'sr_en_route', 'cow_order')), statusOfTask(st, 'sr_en_follow', 'cow_order')),
+        you: `EN Yolu (48. saat): ${st.firstTry.sr_en_route ? (st.firstTry.sr_en_route.ok ? 'İnce çaplı NG (Doğru)' : 'İpucuyla') : '—'} · Ürün &amp; Refeeding Takibi: ${st.firstTry.sr_en_follow ? st.firstTry.sr_en_follow.val : '—'}`,
+        key: '<b>ESPEN Klinik Nütrisyon Anahtarı:</b> Kanamasız özofagus varisi ince çaplı NG tüpe engel değildir (ESPEN 62–63); asit + INR &gt;1,5\'te PEG kontrendikedir (ESPEN 64). ≥1,5 kcal/mL yüksek proteinli düşük Na ürün, beslenme öncesi Tiamin (B1) + kademeli hız + P/K/Mg/glukoz (Refeeding), 30–45° yatak başı, ayrı 30 mL su yıkaması ve günde 2–3 yumuşak dışkılama/HE izlenir.'
       }
     ];
 
-    discNote = '<b>📘 Sirozda Klinik Nütrisyon ve NCP Özeti:</b> Yatan siroz hastasında diyetisyen <b>RFH-NPT &amp; GLIM malnütrisyon değerlendirmesini</b> (tartı/albümin tuzağına düşmeden MUAC + el kavramayla), <b>kuru/ideal ağırlık ve yüksek proteinli değişim + 22:00 gece öğününü</b>, <b>Oral → ONS → ince çaplı NG ile EN</b> basamağını (kanamasız variste NG güvenli, asit/INR&gt;1,5\'te PEG kontrendike) ve <b>≥1,5 kcal/mL ürün + Tiamin/Refeeding + GİS/HE takibini</b> bütüncül yönetir.';
+    discNote = '<b>📘 Ders Çıktısı Notu:</b> Üstteki <b>"📋 Diyet Planım &amp; Vaka Çözüm Föyü"</b> sekmesinden kendi siroz diyet planını, değişim tablonu, 6 öğün menünü ve EN takip protokolünü A4 PDF olarak indirebilirsin.';
   }
 
   const passCount = checklist.filter(x => x.s === 'pass').length;
-  const retryCount = checklist.filter(x => x.s === 'retry').length;
   const shiftList = st.shiftFired.length ? st.shiftFired : st.shiftDeck;
   const shiftOkCount = shiftList.filter(id => st.shiftAns[id] && st.shiftAns[id].ok).length;
-  const otherCase = curCase === 'masld' ? 'siroz' : 'masld';
-  const otherLbl = curCase === 'masld' ? '🛏️ Vaka 2\'ye Geç: Yatan Hasta Başı Siroz ›' : '🏥 Vaka 1\'e Geç: Poliklinik MASLD ›';
+  const otherCase = isMasld ? 'siroz' : 'masld';
+  const otherLbl = isMasld ? '🛏️ Vaka 2\'ye Geç: Yatan Hasta Başı Siroz ›' : '🏥 Vaka 1\'e Geç: Poliklinik MASLD ›';
 
   const shiftReportHtml =
     '<h5 style="margin:16px 0 8px">4. 🏥 Gerçek Nöbet Akışı &amp; Dönem Tekrarı Kriz Yönetimi</h5>' +
     shiftList.map((id, idx) => {
       const ev = SHIFT_EVENTS[id];
       const ans = st.shiftAns[id];
-      const stCode = !ans ? 'fail' : (ans.ok ? 'pass' : 'fail');
       const badge = !ans
         ? '<span class="rbadge r">⏳ Yanıtlanmadı</span>'
         : (ans.ok ? '<span class="rbadge g">🟢 Doğru Klinik Refleks</span>' : '<span class="rbadge r">🔴 Tuzak / Hatalı</span>');
@@ -3258,61 +4139,91 @@ function openReportCard() {
     ? '<div class="fb danger" style="margin-bottom:14px"><b>⛔ Seans Sırasında Yakalanan Hasta Güvenliği / Klinik Tuzak Hataların:</b><ul style="margin:6px 0 0 18px">' + st.redFlags.map(r => `<li>${r}</li>`).join('') + '</ul></div>'
     : '<div class="fb ok" style="margin-bottom:14px"><b>🛡️ Hasta Güvenliği:</b> Seans boyunca tehlikeli bir güvenlik hatası (Red Flag) yapmadın.</div>';
 
+  const sheetHtml = buildDietWorksheetHtml(st, isMasld);
+
   body.innerHTML =
     '<div class="student-id-bar no-print">' +
-      '<input type="text" id="stu-name-inp" placeholder="Ad Soyad / Öğrenci No (PDF veya çıktı için isteğe bağlı)" value="' + (st.studentName || '') + '">' +
-      '<button class="btn-secondary" type="button" onclick="window.print()">🖨️ PDF Kaydet / Yazdır</button>' +
-    '</div>' +
-    '<div class="report-hero">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-        '<div><div class="small">BES317 KLİNİK GERİ BİLDİRİM KARNESİ · GERÇEK NÖBET MODU</div><h3 style="color:#fff;font-size:18px">' + (curCase === 'masld' ? 'Vaka 1: Ayşe Hanım (52, K) — Poliklinik MASLD' : 'Vaka 2: İbrahim Bey (58, E) — Yatan Hasta Başı Siroz') + '</h3></div>' +
-        '<div id="print-stu-label" style="font-weight:700;color:#7dd3fc;font-size:13px">' + (st.studentName || '') + '</div>' +
-      '</div>' +
-      '<div class="report-kpis">' +
-        '<div class="kpi-card"><b style="color:#10b981">' + st.rep + '/100</b><span>Klinik İtibar Puanı</span></div>' +
-        '<div class="kpi-card"><b style="color:#38bdf8">' + passCount + '/' + checklist.length + '</b><span>Ana Vaka İlk Deneme</span></div>' +
-        '<div class="kpi-card"><b style="color:#fbbf24">' + shiftOkCount + '/' + shiftList.length + '</b><span>Nöbet &amp; Dönem Tekrarı</span></div>' +
-        '<div class="kpi-card"><b>' + $('elapsed-time').innerText + '</b><span>Tamamlama Süresi</span></div>' +
-      '</div>' +
+      '<input type="text" id="stu-name-inp" placeholder="Ad Soyad / Öğrenci No (PDF ders föyü başlığı için yazın)" value="' + (st.studentName || '').replace(/"/g, '&quot;') + '">' +
+      '<button class="btn-primary" type="button" style="width:auto;margin:0;padding:9px 14px;font-size:12.5px" onclick="printReport(\'sheet\')">🖨️ Diyet Planı &amp; Vaka Föyü PDF İndir</button>' +
+      '<button class="btn-secondary" type="button" style="padding:9px 12px;font-size:12px" onclick="printReport(\'both\')">🖨️ Föy + Karne Birlikte PDF</button>' +
     '</div>' +
 
-    '<h5 style="margin-bottom:6px">1. Cevap Anahtarı Kontrol Listesi</h5>' +
-    '<div class="checklist-grid">' +
-      checklist.map(c => `<div class="chk-pill ${c.s}"><span>${c.s === 'pass' ? '✅' : c.s === 'retry' ? '🟡' : '❌'}</span><span>${c.t}</span></div>`).join('') +
+    '<div class="report-tabs no-print">' +
+      '<button type="button" class="rtab-btn active" id="rtab-sheet">📋 1. Kendi Diyet Planım &amp; Detaylı Vaka Çözüm Föyü (Ders Çıktısı)</button>' +
+      '<button type="button" class="rtab-btn" id="rtab-karne">📊 2. Klinik Performans &amp; Öz-Değerlendirme Karnesi (' + passCount + '/' + checklist.length + ')</button>' +
     '</div>' +
 
-    redFlagsHtml +
+    '<div class="rpane active" id="rpane-sheet">' + sheetHtml + '</div>' +
 
-    '<h5 style="margin-bottom:8px">2. Otonom Klinik Farkındalık (Kendin Fark Ettiklerin vs. Gözden Kaçanlar)</h5>' +
-    '<div class="awareness-cols">' +
-      '<div class="aw-box"><h6 style="color:#34d399">✅ Kendiliğinden Doğru Yaptıkların</h6><ul>' + (autoGood.length ? autoGood.map(x => `<li>${x}</li>`).join('') : '<li>Otonom inceleme kaydı yok.</li>') + '</ul></div>' +
-      '<div class="aw-box"><h6 style="color:#fca5a5">⚠️ Gözünden Kaçanlar / Yönlendirmeyle Düzelenler</h6><ul>' + (autoMiss.length ? autoMiss.map(x => `<li>${x}</li>`).join('') : '<li>Hiçbir kritik klinik adımı atlamadın, tebrikler!</li>') + '</ul></div>' +
-    '</div>' +
-
-    '<h5 style="margin-bottom:8px">3. Madde Madde Öğretmen Cevap Anahtarı Karşılaştırması</h5>' +
-    rubric.map(r =>
-      '<div class="rubric-item">' +
-        '<div class="rubric-head"><span class="rubric-title">' + r.title + '</span>' + badgeHtml(r.s) + '</div>' +
-        '<div class="rubric-compare">' +
-          '<div class="rc-you"><span class="rc-lbl">Senin Yanıtın / Aksiyonun</span>' + r.you + '</div>' +
-          '<div class="rc-key"><span class="rc-lbl">Öğretmen Cevap Anahtarı</span>' + r.key + '</div>' +
+    '<div class="rpane" id="rpane-karne">' +
+      '<div class="report-hero">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+          '<div><div class="small">BES317 KLİNİK PERFORMANS VE ÖZ-DEĞERLENDİRME KARNESİ</div><h3 style="color:#fff;font-size:18px">' + (isMasld ? 'Vaka 1: Ayşe Hanım (52, K) — Poliklinik MASLD' : 'Vaka 2: İbrahim Bey (58, E) — Yatan Hasta Başı Siroz') + '</h3></div>' +
+          '<div id="print-stu-label" style="font-weight:700;color:#7dd3fc;font-size:13px">' + (st.studentName || '').replace(/</g, '&lt;') + '</div>' +
         '</div>' +
-      '</div>'
-    ).join('') +
+        '<div class="report-kpis">' +
+          '<div class="kpi-card"><b style="color:#10b981">' + st.rep + '/100</b><span>Klinik İtibar Puanı</span></div>' +
+          '<div class="kpi-card"><b style="color:#38bdf8">' + passCount + '/' + checklist.length + '</b><span>Ana Vaka İlk Deneme</span></div>' +
+          '<div class="kpi-card"><b style="color:#a78bfa">' + st.trust + '/100</b><span>Hasta Güveni &amp; İletişim</span></div>' +
+          '<div class="kpi-card"><b style="color:#fbbf24">' + shiftOkCount + '/' + shiftList.length + '</b><span>Nöbet &amp; Dönem Tekrarı</span></div>' +
+          '<div class="kpi-card"><b>' + $('elapsed-time').innerText + '</b><span>Tamamlama Süresi</span></div>' +
+        '</div>' +
+      '</div>' +
 
-    shiftReportHtml +
+      '<h5 style="margin-bottom:6px">1. Cevap Anahtarı Kontrol Listesi</h5>' +
+      '<div class="checklist-grid">' +
+        checklist.map(c => `<div class="chk-pill ${c.s}"><span>${c.s === 'pass' ? '✅' : c.s === 'retry' ? '🟡' : '❌'}</span><span>${c.t}</span></div>`).join('') +
+      '</div>' +
 
-    '<div class="pedagogy-note" style="margin-top:14px">' + discNote + '</div>' +
+      redFlagsHtml +
+
+      '<h5 style="margin-bottom:8px">2. Otonom Klinik Farkındalık, İlk Adım Sırası ve Serbest Anamnez Karnesi</h5>' +
+      '<div class="awareness-cols">' +
+        '<div class="aw-box"><h6 style="color:#34d399">✅ Kendiliğinden Doğru Yaptıkların</h6><ul>' + (autoGood.length ? autoGood.map(x => `<li>${x}</li>`).join('') : '<li>Otonom inceleme kaydı yok.</li>') + '</ul></div>' +
+        '<div class="aw-box"><h6 style="color:#fca5a5">⚠️ Gözünden Kaçanlar / Yönlendirmeyle Düzelenler</h6><ul>' + (autoMiss.length ? autoMiss.map(x => `<li>${x}</li>`).join('') : '<li>Hiçbir kritik klinik adımı veya anamnez sorusunu atlamadın, tebrikler!</li>') + '</ul></div>' +
+      '</div>' +
+
+      '<h5 style="margin-bottom:8px">3. Madde Madde Öğretmen Cevap Anahtarı Karşılaştırması</h5>' +
+      rubric.map(r =>
+        '<div class="rubric-item">' +
+          '<div class="rubric-head"><span class="rubric-title">' + r.title + '</span>' + badgeHtml(r.s) + '</div>' +
+          '<div class="rubric-compare">' +
+            '<div class="rc-you"><span class="rc-lbl">Senin Yanıtın / Aksiyonun</span>' + r.you + '</div>' +
+            '<div class="rc-key"><span class="rc-lbl">Öğretmen Cevap Anahtarı</span>' + r.key + '</div>' +
+          '</div>' +
+        '</div>'
+      ).join('') +
+
+      shiftReportHtml +
+      '<div class="pedagogy-note" style="margin-top:14px">' + discNote + '</div>' +
+    '</div>' +
+
     '<div class="btn-row no-print" style="margin-top:16px">' +
       '<button class="btn-secondary" type="button" onclick="closeModal()">Sahneye Dön (Eksikleri İncele)</button>' +
       '<button class="btn-primary" type="button" onclick="closeModal();selectCase(\'' + otherCase + '\')">' + otherLbl + '</button>' +
     '</div>';
+
+  const btnSheet = $('rtab-sheet'), btnKarne = $('rtab-karne');
+  const paneSheet = $('rpane-sheet'), paneKarne = $('rpane-karne');
+  btnSheet.onclick = () => {
+    AudioFX.click();
+    btnSheet.classList.add('active'); btnKarne.classList.remove('active');
+    paneSheet.classList.add('active'); paneKarne.classList.remove('active');
+  };
+  btnKarne.onclick = () => {
+    AudioFX.click();
+    btnKarne.classList.add('active'); btnSheet.classList.remove('active');
+    paneKarne.classList.add('active'); paneSheet.classList.remove('active');
+  };
 
   const inp = $('stu-name-inp');
   if (inp) {
     inp.oninput = () => {
       st.studentName = inp.value;
       $('print-stu-label').innerText = inp.value;
+      body.querySelectorAll('.sheet-stu-lbl').forEach(el => {
+        el.innerText = inp.value.trim() || '................................................';
+      });
     };
   }
 }
